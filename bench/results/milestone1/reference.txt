@@ -1,0 +1,11 @@
+/Users/user/Projects/llm-engine/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Tokenizer: 56 reference cases passed
+Logits case 0: max abs error 6.56481e-06, 0 violations
+Logits case 1: max abs error 1.98766e-05, 0 violations
+Logits case 2: max abs error 4.54075e-05, 0 violations
+Logits case 3: max abs error 6.39952e-05, 0 violations
+Logits case 4: max abs error 1.73967e-05, 0 violations
+Supplementary HF F32 case 5: {'required': False, 'max_abs_error': 0.002826690673828125, 'violations': 1, 'max_tolerance_fraction': 1.0097077956487985, 'hf_fp32_vs_fp64_max_abs_error': 0.0027502073401421967}
+Logits case 5: max abs error 0.000501421, 0 violations
+PASS: 5628784 logits match HF F64; original short HF F32 checks and both greedy references pass

@@ -1,0 +1,29 @@
+#pragma once
+#include "engine/float_view.hpp"
+#include <filesystem>
+#include <memory>
+#include <span>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+namespace engine {
+struct TensorView {
+    std::vector<std::size_t> shape;
+    FloatView values;
+};
+
+// Views borrow the mapping: the SafeTensors owner must outlive every view.
+class SafeTensors {
+public:
+    explicit SafeTensors(const std::filesystem::path& path);
+    ~SafeTensors();
+    SafeTensors(const SafeTensors&) = delete;
+    SafeTensors& operator=(const SafeTensors&) = delete;
+    const TensorView& at(const std::string& name) const;
+    const std::unordered_map<std::string, TensorView>& tensors() const;
+private:
+    struct Impl;
+    std::unique_ptr<Impl> impl_;
+};
+}

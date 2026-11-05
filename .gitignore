@@ -1,0 +1,12 @@
+/build/
+/models/
+/.venv/
+/.cache/
+/tools/.bootstrap/
+__pycache__/
+*.pyc
+.DS_Store
+*.safetensors
+*.bin
+*.gguf
+/bench/runs/

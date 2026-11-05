@@ -1,0 +1,7 @@
+Verified config.json
+Verified merges.txt
+Verified model.safetensors
+Verified tokenizer_config.json
+Verified vocab.json
+Verified README.md
+Verified LICENSE

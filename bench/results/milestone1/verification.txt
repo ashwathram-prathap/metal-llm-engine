@@ -1,0 +1,149 @@
+WARNING: The directory '/Users/user/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
+Verified config.json
+Verified merges.txt
+Verified model.safetensors
+Verified tokenizer_config.json
+Verified vocab.json
+Verified README.md
+Verified LICENSE
+Executing workflow step 1 of 3: configure preset "reference"
+
+-- Using the multi-header code from /Users/user/Projects/llm-engine/build/reference/_deps/json-src/include/
+-- 
+-- 
+-- PCRE2-10.46 configuration summary:
+-- 
+--   Install prefix .................... : /usr/local
+--   C compiler ........................ : /usr/bin/cc
+--   C compiler flags .................. : -O3 -DNDEBUG
+-- 
+--   Build type ........................ : Release
+--   Build 8 bit PCRE2 library ......... : ON
+--   Build 16 bit PCRE2 library ........ : OFF
+--   Build 32 bit PCRE2 library ........ : OFF
+--   Include debugging code ............ : IfDebugBuild
+--   Enable JIT compiling support ...... : OFF
+--   Use SELinux allocator in JIT ...... : IGNORE
+--   Enable Unicode support ............ : ON
+--   Newline char/sequence ............. : LF
+--   \R matches only ANYCRLF ........... : OFF
+--   \C is disabled .................... : OFF
+--   EBCDIC coding ..................... : OFF
+--   EBCDIC coding with NL=0x25 ........ : OFF
+--   Rebuild char tables ............... : OFF
+--   Internal link size ................ : 2
+--   Maximum variable lookbehind ....... : 255
+--   Parentheses nest limit ............ : 250
+--   Heap limit ........................ : 20000000
+--   Match limit ....................... : 10000000
+--   Match depth limit ................. : MATCH_LIMIT
+--   Build shared libs ................. : OFF
+--   Build static libs ................. : ON
+--      with PIC enabled ............... : OFF
+--   Build pcre2grep ................... : OFF
+--   Enable JIT in pcre2grep ........... : ON
+--   Enable callouts in pcre2grep ...... : ON
+--   Enable callout fork in pcre2grep .. : ON
+--   Buffer size for pcre2grep ......... : 20480
+--   Build tests (implies pcre2test .... : OFF
+--                and pcre2grep)
+--   Link pcre2grep with libz .......... : ON
+--   Link pcre2grep with libbz2 ........ : ON
+--   Link pcre2test with libeditline ... : OFF
+--   Link pcre2test with libreadline ... : ON
+--   Support Valgrind .................. : OFF
+--   Use %zu and %td ................... : AUTO
+-- 
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/user/Projects/llm-engine/build/reference
+
+Executing workflow step 2 of 3: build preset "reference"
+
+[ 73%] Built target pcre2-8-static
+[ 78%] Built target pcre2-posix-static
+[ 90%] Built target engine
+[100%] Built target llm
+[100%] Built target engine_tests
+
+Executing workflow step 3 of 3: test preset "reference"
+
+Test project /Users/user/Projects/llm-engine/build/reference
+    Start 1: components
+1/2 Test #1: components .......................   Passed    0.01 sec
+    Start 2: reference
+2/2 Test #2: reference ........................   Passed   11.41 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =  11.41 sec
+Executing workflow step 1 of 3: configure preset "sanitize"
+
+-- Using the multi-header code from /Users/user/Projects/llm-engine/build/sanitize/_deps/json-src/include/
+-- 
+-- 
+-- PCRE2-10.46 configuration summary:
+-- 
+--   Install prefix .................... : /usr/local
+--   C compiler ........................ : /usr/bin/cc
+--   C compiler flags .................. : -g
+-- 
+--   Build type ........................ : Debug
+--   Build 8 bit PCRE2 library ......... : ON
+--   Build 16 bit PCRE2 library ........ : OFF
+--   Build 32 bit PCRE2 library ........ : OFF
+--   Include debugging code ............ : IfDebugBuild
+--   Enable JIT compiling support ...... : OFF
+--   Use SELinux allocator in JIT ...... : IGNORE
+--   Enable Unicode support ............ : ON
+--   Newline char/sequence ............. : LF
+--   \R matches only ANYCRLF ........... : OFF
+--   \C is disabled .................... : OFF
+--   EBCDIC coding ..................... : OFF
+--   EBCDIC coding with NL=0x25 ........ : OFF
+--   Rebuild char tables ............... : OFF
+--   Internal link size ................ : 2
+--   Maximum variable lookbehind ....... : 255
+--   Parentheses nest limit ............ : 250
+--   Heap limit ........................ : 20000000
+--   Match limit ....................... : 10000000
+--   Match depth limit ................. : MATCH_LIMIT
+--   Build shared libs ................. : OFF
+--   Build static libs ................. : ON
+--      with PIC enabled ............... : OFF
+--   Build pcre2grep ................... : OFF
+--   Enable JIT in pcre2grep ........... : ON
+--   Enable callouts in pcre2grep ...... : ON
+--   Enable callout fork in pcre2grep .. : ON
+--   Buffer size for pcre2grep ......... : 20480
+--   Build tests (implies pcre2test .... : OFF
+--                and pcre2grep)
+--   Link pcre2grep with libz .......... : ON
+--   Link pcre2grep with libbz2 ........ : ON
+--   Link pcre2test with libeditline ... : OFF
+--   Link pcre2test with libreadline ... : ON
+--   Support Valgrind .................. : OFF
+--   Use %zu and %td ................... : AUTO
+-- 
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/user/Projects/llm-engine/build/sanitize
+
+Executing workflow step 2 of 3: build preset "sanitize"
+
+[ 73%] Built target pcre2-8-static
+[ 78%] Built target pcre2-posix-static
+[ 90%] Built target engine
+[100%] Built target llm
+[100%] Built target engine_tests
+
+Executing workflow step 3 of 3: test preset "sanitize"
+
+Test project /Users/user/Projects/llm-engine/build/sanitize
+    Start 1: components
+1/1 Test #1: components .......................   Passed    0.06 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.06 sec

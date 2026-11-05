@@ -1,0 +1,154 @@
+{
+  "recorded_at_utc": "2026-11-05T07:01:51Z",
+  "hardware": {
+    "chip": "Apple M5",
+    "model": "Mac17,4",
+    "machine": "MacBook Air",
+    "memory": "24 GB",
+    "cpu_topology": "proc 10:4:0:6",
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2\nBuildVersion:\t\t26B123",
+    "architecture": "arm64"
+  },
+  "toolchain": {
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "cmake": "cmake version 4.4.5\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "ruby": "ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin26]",
+    "python": "Python 3.9.6",
+    "build": "Release, C++20, compiler default -O3 -DNDEBUG, -ffp-contract=off; no fast-math"
+  },
+  "git_parent": "24bd914dd430a7f27ce17cc899e46e4a4cf056bf",
+  "git_status_at_measurement": "M AGENTS.md\n?? .github/\n?? .gitignore\n?? CMakeLists.txt\n?? CMakePresets.json\n?? DESIGN.md\n?? LEARNING.md\n?? PROGRESS.md\n?? bench/\n?? include/\n?? src/\n?? tests/\n?? tools/",
+  "source_sha256": {
+    ".github/workflows/cpu.yml": "c7775559489b236f6f47cd7fcbe9545f54cb556ef31ffeaebbe9a4de93e59cec",
+    "CMakeLists.txt": "3575086b39be775ee3af2c6e7ad5796a89773dcc772b610c10fa87bcf65b7b78",
+    "CMakePresets.json": "e24afce95563b55c93d0bdd5229e04d586c1c15622ea891414cd9232a48429e6",
+    "bench/measure.rb": "688724fba480be0bf0b56a4177300709fd9f4398a093ac29a538bea297aa3e6b",
+    "bench/run.sh": "89687e4570bf891f7ca907936bfd8c3abc418b76a2895b76aec622d55f4576b6",
+    "include/engine/float_view.hpp": "a992a90ea21669693894d857716ee44646579636ad8492fd0eba536b7553877e",
+    "include/engine/gpt2.hpp": "99a81181e9e84f649f48de326621dba93fcd165ae080cf65d1ed287aaca8634d",
+    "include/engine/math.hpp": "9cdc180f4da7d5fbe2999a711d668f583b36e56c741a83c7a5dd662378f069bd",
+    "include/engine/safetensors.hpp": "b11171f179047fc01ed9af5563ff54708aacbd464a826cea828404a724a2067b",
+    "include/engine/tokenizer.hpp": "370367aabe0b9bf2e7bee699c138f88cba69d40f03ce28eae66cecb8ef1c47cb",
+    "src/gpt2.cpp": "0df2c2287da24f466fac8154f2b85f6ee174d1169c4fbecfed744b8578e32cd6",
+    "src/main.cpp": "b5b4f4fc8c91562e9e2f28254fada6f936bb0751e84f695e97a4cf8db53d3e9d",
+    "src/math.cpp": "d0c17894635915aa6dff51008775a42a67851d49f5b517ca2fbc17b151f193ea",
+    "src/safetensors.cpp": "cd4f03c941bef52a966b9c08d41e70a67623f82e0ba7bf6b27cf0b46c714247a",
+    "src/tokenizer.cpp": "0a0ae42cb2c8ed5bffa78c75df2315a8e29c8920a890aefc9827b19d9a03a689",
+    "tests/unit.cpp": "777002219fac6b1f2b51baba762ff21ab3188f7ece9b4ae54821935c85a507af",
+    "tools/check_stop_token.py": "7e9f9ed95bfe8c9c5d96ababf4799c8c031bba0f30fbd7c6bd064e5122990e2b",
+    "tools/download_model.sh": "f7641042b8cd1ed2bb6960be4b89b83c2ca759be48fb1000832bdd873a41e661",
+    "tools/gpt2-manifest.json": "f8ed9f7331ae2acd640ffe46cf1f761f36ed2dc492f129e6638f4f9a36748ab5",
+    "tools/reference.py": "cbf91f3730b5f8aa01f7a18980c3164d3bdaa223fd67d0b3df490a0d36b4e8be",
+    "tools/requirements.lock": "e4598b255f5f45c5003d502332531f60d09980bcf3bfa904a31b75a855c9656c",
+    "tools/requirements.txt": "6f82c147e0f916ba3654e02b37b737c8888df35a2419b12fdf5793715a829f22",
+    "tools/setup_reference.sh": "b764c7c7af1ae159953609198e21fbd1d9cf0a36efe0d87baedd5b717070f903",
+    "tools/test_all.sh": "b20bb660d9e362643aeda2aa66576fa758a8625080d7dca6bcdabae075ac1eb0"
+  },
+  "engine_binary_sha256": "94f7e6d7bb65de39332be2cb932964455166c3b050fc887f696482e42133f686",
+  "model": {
+    "model": "openai-community/gpt2",
+    "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "license": "MIT",
+    "precision": "F32",
+    "files": {
+      "config.json": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+      "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "model.safetensors": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+      "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+      "vocab.json": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783",
+      "README.md": "0fcd631078093c2aa1d93438b898320b8a1167784e2a1ab37b8016e9de8b3c2e"
+    },
+    "license_url": "https://raw.githubusercontent.com/openai/gpt-2/9b63575ef42771a015060c964af2c3da4cf7c8ab/LICENSE",
+    "license_sha256": "0dbeda4bc78823b1d67ec0ee414d8690ee4cad826bc9c147b215adc3af202436"
+  },
+  "model_config": {
+    "activation_function": "gelu_new",
+    "architectures": [
+      "GPT2LMHeadModel"
+    ],
+    "attn_pdrop": 0.1,
+    "bos_token_id": 50256,
+    "embd_pdrop": 0.1,
+    "eos_token_id": 50256,
+    "initializer_range": 0.02,
+    "layer_norm_epsilon": 1.0e-05,
+    "model_type": "gpt2",
+    "n_ctx": 1024,
+    "n_embd": 768,
+    "n_head": 12,
+    "n_layer": 12,
+    "n_positions": 1024,
+    "resid_pdrop": 0.1,
+    "summary_activation": null,
+    "summary_first_dropout": 0.1,
+    "summary_proj_to_labels": true,
+    "summary_type": "cls_index",
+    "summary_use_proj": true,
+    "task_specific_params": {
+      "text-generation": {
+        "do_sample": true,
+        "max_length": 50
+      }
+    },
+    "vocab_size": 50257
+  },
+  "parameter_count": 124439808,
+  "weight_file_bytes": 548105171,
+  "loader_regression": {
+    "payload_offset_bytes": 14291,
+    "aligned_for_float_pointer": false,
+    "mapped_byte_view_load_succeeded": true
+  },
+  "quantization": {
+    "scheme": "none",
+    "group_size": null,
+    "per_tensor_precision": "all F32"
+  },
+  "reduction_precision": "F64",
+  "backend": "naive_cpu",
+  "engine_threads": 1,
+  "kv_cache": false,
+  "prompt": "The capital of France is",
+  "prompt_ids": [
+    464,
+    3139,
+    286,
+    4881,
+    318
+  ],
+  "prompt_tokens": 5,
+  "generated_tokens": 8,
+  "context_capacity": 1024,
+  "sampling": "greedy, fixed length; EOS ignored for bench",
+  "warmups": 1,
+  "warmup_policy": "one prompt forward before measured samples",
+  "repeats": 3,
+  "thermal_soak": false,
+  "power_and_temperature": "not controlled or measured",
+  "timing_scope": "model load/tokenization excluded; each output token recomputes the full prefix; no KV cache",
+  "command": [
+    "/Users/user/Projects/llm-engine/build/release/llm",
+    "bench",
+    "--model",
+    "/Users/user/Projects/llm-engine/models/gpt2",
+    "--prompt",
+    "The capital of France is",
+    "--max-new-tokens",
+    "8",
+    "--repeat",
+    "3",
+    "--warmup",
+    "1"
+  ],
+  "reference_report": "reference.json",
+  "raw_cpu_report": "cpu.json",
+  "summary": {
+    "median_tokens_per_second": 11.229053856316485,
+    "min_tokens_per_second": 11.220368797757763,
+    "max_tokens_per_second": 11.24093085738136,
+    "median_first_token_ms": 59.47875,
+    "median_decode_tokens_per_second": 10.720533405959333,
+    "peak_rss_bytes": 510230528
+  }
+}

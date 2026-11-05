@@ -1,0 +1,111 @@
+#include "engine/safetensors.hpp"
+#include <algorithm>
+#include <bit>
+#include <cerrno>
+#include <cstring>
+#include <fcntl.h>
+#include <limits>
+#include <nlohmann/json.hpp>
+#include <stdexcept>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <unordered_set>
+
+namespace engine {
+namespace {
+struct Mapping {
+    const std::byte* data = nullptr;
+    std::size_t size = 0;
+    explicit Mapping(const std::filesystem::path& path) {
+        const int fd = open(path.c_str(), O_RDONLY);
+        if (fd < 0) throw std::runtime_error("open " + path.string() + ": " + std::strerror(errno));
+        struct stat info{};
+        if (fstat(fd, &info) != 0 || info.st_size < 8 || !S_ISREG(info.st_mode)) {
+            close(fd);
+            throw std::runtime_error("safetensors: expected a regular file of at least 8 bytes");
+        }
+        size = static_cast<std::size_t>(info.st_size);
+        void* address = mmap(nullptr, size, PROT_READ, MAP_PRIVATE, fd, 0);
+        const int error = errno;
+        close(fd); // The mapping keeps its own reference to the underlying file.
+        if (address == MAP_FAILED) throw std::runtime_error(std::string("mmap: ") + std::strerror(error));
+        data = static_cast<const std::byte*>(address);
+    }
+    ~Mapping() { if (data) munmap(const_cast<std::byte*>(data), size); }
+    Mapping(const Mapping&) = delete;
+    Mapping& operator=(const Mapping&) = delete;
+};
+std::size_t nonnegative(const nlohmann::json& v) {
+    if (!v.is_number_integer() || (v.is_number_integer() && !v.is_number_unsigned() && v.get<std::int64_t>() < 0))
+        throw std::runtime_error("safetensors: expected nonnegative integer");
+    const auto n = v.get<std::uint64_t>();
+    if (n > std::numeric_limits<std::size_t>::max()) throw std::runtime_error("safetensors: integer overflow");
+    return static_cast<std::size_t>(n);
+}
+}
+struct SafeTensors::Impl {
+    Mapping mapping;
+    std::unordered_map<std::string, TensorView> tensors;
+    explicit Impl(const std::filesystem::path& path) : mapping(path) {
+        static_assert(std::endian::native == std::endian::little);
+        static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559);
+        std::uint64_t header_length = 0;
+        std::memcpy(&header_length, mapping.data, 8);
+        if (header_length == 0 || header_length > 100'000'000 || header_length > mapping.size - 8)
+            throw std::runtime_error("safetensors: invalid header length");
+        const auto begin = reinterpret_cast<const char*>(mapping.data + 8);
+        if (*begin != '{') throw std::runtime_error("safetensors: header must begin with an object");
+        std::vector<std::unordered_set<std::string>> keys;
+        const auto header = nlohmann::json::parse(begin, begin + header_length,
+            [&keys](int, nlohmann::json::parse_event_t event, nlohmann::json& value) {
+                using E = nlohmann::json::parse_event_t;
+                if (event == E::object_start) keys.emplace_back();
+                if (event == E::key && !keys.back().insert(value.get<std::string>()).second)
+                    throw std::runtime_error("safetensors: duplicate JSON key");
+                if (event == E::object_end) keys.pop_back();
+                return true;
+            });
+        const auto offset = 8 + static_cast<std::size_t>(header_length);
+        const auto available = mapping.size - offset;
+        std::vector<std::pair<std::size_t, std::size_t>> ranges;
+        for (const auto& [name, item] : header.items()) {
+            if (name == "__metadata__") {
+                if (!item.is_object()) throw std::runtime_error("safetensors: invalid metadata");
+                for (const auto& value : item) if (!value.is_string()) throw std::runtime_error("safetensors: metadata values must be strings");
+                continue;
+            }
+            if (item.at("dtype") != "F32") throw std::runtime_error("safetensors: only F32 is supported in milestone 1");
+            if (!item.at("shape").is_array() || !item.at("data_offsets").is_array() || item.at("data_offsets").size() != 2)
+                throw std::runtime_error("safetensors: invalid shape/offsets");
+            std::size_t count = 1;
+            std::vector<std::size_t> shape;
+            for (const auto& dimension : item.at("shape")) {
+                const auto n = nonnegative(dimension);
+                if (n != 0 && count > std::numeric_limits<std::size_t>::max() / n)
+                    throw std::runtime_error("safetensors: shape overflow");
+                count *= n;
+                shape.push_back(n);
+            }
+            const auto first = nonnegative(item.at("data_offsets")[0]);
+            const auto last = nonnegative(item.at("data_offsets")[1]);
+            if (last < first || last > available || count > std::numeric_limits<std::size_t>::max() / sizeof(float)
+                || last - first != count * sizeof(float))
+                throw std::runtime_error("safetensors: invalid tensor range");
+            tensors.emplace(name, TensorView{std::move(shape), {mapping.data + offset + first, count}});
+            ranges.emplace_back(first, last);
+        }
+        std::sort(ranges.begin(), ranges.end());
+        std::size_t cursor = 0;
+        for (const auto& [first, last] : ranges) {
+            if (first != cursor) throw std::runtime_error("safetensors: overlapping tensors or data holes");
+            cursor = last;
+        }
+        if (cursor != available) throw std::runtime_error("safetensors: unclaimed trailing data");
+    }
+};
+SafeTensors::SafeTensors(const std::filesystem::path& path) : impl_(std::make_unique<Impl>(path)) {}
+SafeTensors::~SafeTensors() = default;
+const TensorView& SafeTensors::at(const std::string& name) const { return impl_->tensors.at(name); }
+const std::unordered_map<std::string, TensorView>& SafeTensors::tensors() const { return impl_->tensors; }
+}
