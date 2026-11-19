@@ -8,7 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Release build and CPU component tests
-        run: cmake --workflow --preset build
+        run: |
+          cmake --preset release -DENGINE_METAL=OFF
+          cmake --build --preset release
+          ctest --preset release
       - name: Address and undefined behavior sanitizers
         run: |
           cmake --preset sanitize

@@ -9,6 +9,18 @@ std::size_t product(std::size_t a, std::size_t b) {
     if (a && b > std::numeric_limits<std::size_t>::max() / a) throw std::invalid_argument("matrix size overflow");
     return a * b;
 }
+struct RopeRotation { float cosine, sine; };
+RopeRotation rope_rotation(std::size_t position, std::size_t d, std::size_t head_dim, float theta) {
+    // Keep the original CPU F32 operation order, including pow and angle rounding.
+    // Metal consumes these host values instead of evaluating its own transcendentals.
+    const float frequency = 1.0F / std::pow(theta, static_cast<float>(2 * d) / static_cast<float>(head_dim));
+    const float angle = static_cast<float>(position) * frequency;
+    return {std::cos(angle), std::sin(angle)};
+}
+void check_rope_positions(std::size_t offset, std::size_t rows) {
+    if (rows && offset > std::numeric_limits<std::size_t>::max() - (rows - 1))
+        throw std::invalid_argument("RoPE position overflow");
+}
 }
 std::vector<float> linear_transposed(std::span<const float> x, std::size_t rows,
         std::size_t in, FloatView weights, std::size_t out, FloatView bias) {
@@ -37,18 +49,27 @@ std::vector<float> rms_norm(std::span<const float> x, std::size_t width, FloatVi
     }
     return result;
 }
+void rope_table(std::span<float> table, std::size_t head_dim, std::size_t offset, float theta) {
+    if (!head_dim || head_dim % 2 || table.size() % head_dim || !std::isfinite(theta) || theta <= 0)
+        throw std::invalid_argument("RoPE table shape/theta mismatch");
+    const auto rows = table.size() / head_dim, half = head_dim / 2;
+    check_rope_positions(offset, rows);
+    for (std::size_t t = 0; t < rows; ++t) for (std::size_t d = 0; d < half; ++d) {
+        const auto [cosine, sine] = rope_rotation(offset + t, d, head_dim, theta);
+        table[t * head_dim + d] = cosine;
+        table[t * head_dim + half + d] = sine;
+    }
+}
 void rope(std::span<float> x, std::size_t heads, std::size_t head_dim, std::size_t offset, float theta) {
     if (!heads || !head_dim || head_dim % 2 || x.size() % product(heads, head_dim)
         || !std::isfinite(theta) || theta <= 0) throw std::invalid_argument("RoPE shape/theta mismatch");
     const auto rows = x.size() / (heads * head_dim);
     const auto half = head_dim / 2;
+    check_rope_positions(offset, rows);
     for (std::size_t t = 0; t < rows; ++t) {
         for (std::size_t d = 0; d < half; ++d) {
             // Qwen rotates matching channels in the two halves, not adjacent pairs.
-            // Frequencies/angles are F32, matching HF's RoPE computation policy.
-            const float frequency = 1.0F / std::pow(theta, static_cast<float>(2 * d) / static_cast<float>(head_dim));
-            const float angle = static_cast<float>(offset + t) * frequency;
-            const float cosine = std::cos(angle), sine = std::sin(angle);
+            const auto [cosine, sine] = rope_rotation(offset + t, d, head_dim, theta);
             for (std::size_t h = 0; h < heads; ++h) {
                 const auto i = (t * heads + h) * head_dim + d;
                 const float a = x[i], b = x[i + half];

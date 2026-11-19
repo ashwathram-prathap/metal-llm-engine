@@ -1,0 +1,10 @@
+.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Traceback (most recent call last):
+  File "tools/metal_reference.py", line 122, in <module>
+    main()
+  File "tools/metal_reference.py", line 62, in main
+    run("metal", "logits", "--ids", ids_file, "--output", logits_file)
+  File "tools/metal_reference.py", line 41, in run
+    raise RuntimeError(result.stderr.strip().replace(str(Path.cwd()) + "/", ""))
+RuntimeError: error: Metal GPU unavailable: MTLCreateSystemDefaultDevice returned null (no CPU fallback)

@@ -47,8 +47,9 @@ std::size_t nonnegative(const nlohmann::json& v) {
 struct SafeTensors::Impl {
     std::unique_ptr<Mapping> mapping;
     std::unordered_map<std::string, std::vector<float>> expanded;
+    std::vector<std::shared_ptr<void>> allocated;
     std::unordered_map<std::string, TensorView> tensors;
-    explicit Impl(const std::filesystem::path& path) : mapping(std::make_unique<Mapping>(path)) {
+    explicit Impl(const std::filesystem::path& path, const TensorAllocator& allocate) : mapping(std::make_unique<Mapping>(path)) {
         static_assert(std::endian::native == std::endian::little);
         static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559);
         std::uint64_t header_length = 0;
@@ -97,14 +98,27 @@ struct SafeTensors::Impl {
                 || last - first != count * element_bytes)
                 throw std::runtime_error("safetensors: invalid tensor range");
             const auto* data = mapping->data + offset + first;
-            if (dtype == "BF16") {
-                auto& values = expanded[name];
-                values.resize(count);
-                for (std::size_t i = 0; i < count; ++i) {
-                    std::uint16_t bits;
-                    std::memcpy(&bits, data + 2 * i, 2);
-                    values[i] = std::bit_cast<float>(static_cast<std::uint32_t>(bits) << 16U);
+            if (dtype == "BF16" || allocate) {
+                std::span<float> values;
+                if (allocate) {
+                    auto storage = allocate(name, count);
+                    if (!storage.owner || storage.values.size() != count || (count && !storage.values.data()))
+                        throw std::runtime_error("safetensors: invalid backend allocation");
+                    values = storage.values;
+                    allocated.push_back(std::move(storage.owner));
+                } else {
+                    auto& owned = expanded[name];
+                    owned.resize(count);
+                    values = owned;
                 }
+                if (dtype == "F32") {
+                    if (count) std::memcpy(values.data(), data, count * sizeof(float));
+                }
+                else for (std::size_t i = 0; i < count; ++i) {
+                        std::uint16_t bits;
+                        std::memcpy(&bits, data + 2 * i, 2);
+                        values[i] = std::bit_cast<float>(static_cast<std::uint32_t>(bits) << 16U);
+                    }
                 tensors.emplace(name, TensorView{std::move(shape), FloatView(values)});
             } else {
                 borrows_mapping = true;
@@ -123,7 +137,8 @@ struct SafeTensors::Impl {
         if (!borrows_mapping) mapping.reset();
     }
 };
-SafeTensors::SafeTensors(const std::filesystem::path& path) : impl_(std::make_unique<Impl>(path)) {}
+SafeTensors::SafeTensors(const std::filesystem::path& path, TensorAllocator allocate)
+    : impl_(std::make_unique<Impl>(path, allocate)) {}
 SafeTensors::~SafeTensors() = default;
 const TensorView& SafeTensors::at(const std::string& name) const { return impl_->tensors.at(name); }
 const std::unordered_map<std::string, TensorView>& SafeTensors::tensors() const { return impl_->tensors; }

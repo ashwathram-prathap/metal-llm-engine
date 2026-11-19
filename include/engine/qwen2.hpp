@@ -10,6 +10,8 @@ struct Qwen2Config {
     float epsilon, theta;
     bool tied;
 };
+Qwen2Config read_qwen2_config(const std::filesystem::path& path);
+void validate_qwen2_weights(const Qwen2Config& config, const SafeTensors& weights);
 class Qwen2 {
 public:
     explicit Qwen2(const std::filesystem::path& directory);
@@ -20,6 +22,5 @@ public:
 private:
     Qwen2Config config_;
     SafeTensors weights_;
-    void require_shape(const std::string& name, std::vector<std::size_t> shape) const;
 };
 }

@@ -1,0 +1,124 @@
+{
+  "milestone": 3,
+  "complete": false,
+  "status": "gpu_acceptance_blocked",
+  "verified": {
+    "release_warning_count": 0,
+    "cpu_acceptance_passed": true,
+    "full_test_all_passed": false,
+    "native_metal_passed": false,
+    "metal_reference_passed": false,
+    "kernel_timings_measured": false,
+    "frame_capture_recorded": false,
+    "frame_capture_reviewed": false,
+    "human_review": "pending",
+    "hands_on_change": "pending",
+    "quiz": "pending"
+  },
+  "gpu_probe": {
+    "default_device_available": false,
+    "enumerated_devices": 0,
+    "error": "No Metal GPU is exposed to this process; GPU tests/benchmarks cannot execute",
+    "passed": false
+  },
+  "gpt2_reproduction": {
+    "historical_result": "bench/results/milestone1/metadata.json",
+    "historical_median_tokens_per_second": 11.229053856316485,
+    "current_median_tokens_per_second": 11.245779966595787,
+    "current_min_tokens_per_second": 11.237328156670829,
+    "current_max_tokens_per_second": 11.246602729926963,
+    "current_over_historical_ratio": 1.0014895386996379,
+    "same_rate_when_rounded_to_two_decimals": false,
+    "historical_median_inside_current_sample_range": false,
+    "cause_of_difference": "not established; historical power and temperature were not recorded"
+  },
+  "benchmarks": [
+    {
+      "name": "gpt2-short-uncached-cpu",
+      "status": "measured",
+      "file": "gpt2-short-uncached-cpu.json",
+      "model": "openai-community/gpt2",
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "prompt_tokens": 5,
+      "output_tokens": 8,
+      "summary": {
+        "median_tokens_per_second": 11.245779966595787,
+        "min_tokens_per_second": 11.237328156670829,
+        "max_tokens_per_second": 11.246602729926963,
+        "median_first_token_ms": 59.468792,
+        "median_decode_tokens_per_second": 10.737865859530128,
+        "peak_rss_bytes": 518701056
+      }
+    },
+    {
+      "name": "qwen-short-cpu",
+      "status": "measured",
+      "file": "qwen-short-cpu.json",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "summary": {
+        "median_tokens_per_second": 2.9380947342117727,
+        "min_tokens_per_second": 2.935490357639448,
+        "max_tokens_per_second": 2.9386842947929672,
+        "median_first_token_ms": 7703.02475,
+        "median_decode_tokens_per_second": 4.473524497816084,
+        "peak_rss_bytes": 3009560576
+      }
+    },
+    {
+      "name": "qwen-short-metal",
+      "status": "blocked",
+      "reason": "No Metal GPU is exposed to this process; GPU tests/benchmarks cannot execute",
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    },
+    {
+      "name": "qwen-long-cpu",
+      "status": "measured",
+      "file": "qwen-long-cpu.json",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "summary": {
+        "median_tokens_per_second": 1.113476526632946,
+        "min_tokens_per_second": 1.1102875165531103,
+        "max_tokens_per_second": 1.114251738119789,
+        "median_first_token_ms": 85384.619917,
+        "median_decode_tokens_per_second": 4.292421810265275,
+        "peak_rss_bytes": 3009560576
+      }
+    },
+    {
+      "name": "qwen-long-metal",
+      "status": "blocked",
+      "reason": "No Metal GPU is exposed to this process; GPU tests/benchmarks cannot execute",
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    }
+  ],
+  "hardware": {
+    "chip": "Apple M5",
+    "machine": "MacBook Air",
+    "model": "Mac17,4",
+    "memory": "24 GB",
+    "cpu_topology": "proc 10:4:0:6",
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2\nBuildVersion:\t\t26B123",
+    "architecture": "arm64"
+  },
+  "initial_power": {
+    "at_utc": "2026-11-19T04:29:40Z",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t76%; charging; 1:10 remaining present: true",
+    "low_power_mode": "lowpowermode         0",
+    "on_battery": false,
+    "low_power_mode_enabled": false
+  },
+  "qwen_compared_logits_cpu_hf": 51810176,
+  "qwen_cpu_max_abs_error": 0.000675201416015625
+}

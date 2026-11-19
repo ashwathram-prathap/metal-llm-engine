@@ -1,17 +1,22 @@
 # llm-engine
 
-A C++20 LLM inference engine from scratch, running GPT-2 completions and Qwen2.5
-chat on CPU, with a direct Metal backend planned for Apple Silicon.
+A macOS-only C++20 LLM inference engine from scratch, with verified GPT-2 and
+Qwen2.5 CPU inference and an experimental direct Metal Qwen backend.
+
+**Milestone 3 is incomplete:** the Metal source and shaders compile, but this
+execution environment exposes no GPU. GPU correctness, greedy agreement,
+performance and frame-capture review remain unverified. CPU remains the default.
 
 The engine contains no ML framework, BLAS, MLX, ggml, llama.cpp, or MPS routines.
-Milestone 2 adds CPU chat and KV caching. Human review is in progress; hands-on
+Metal uses Apple's metal-cpp directly. Human review is in progress; hands-on
 changes and quizzes are deferred under the November 18 build-first decision.
 
 ## Build, test, and demo
 
-Use macOS with Xcode command-line tools, CMake supporting workflow presets, curl,
-Ruby, and the bundled Swift compiler for benchmark charts. CoreFoundation provides
-Qwen Unicode normalization. Dependencies and model artifacts are pinned; all
+The engine is **macOS-only**: tokenizer NFC normalization uses CoreFoundation and
+the GPU backend uses Metal. Use Xcode with its Metal shader compiler, CMake
+supporting workflow presets, curl, Ruby, and the bundled Swift compiler for charts.
+Dependencies and model artifacts are pinned; all
 reference packages and caches stay inside this repository.
 
 ```sh
@@ -23,8 +28,11 @@ bash tools/setup_reference.sh
 bash tools/download_model.sh
 bash tools/download_model.sh models/qwen2.5-0.5b-instruct tools/qwen2-manifest.json
 
-# Both models: native tests, full HF comparisons, ASan/UBSan, actual-model smoke tests.
+# Full acceptance: CPU suites, sanitizers, every Metal kernel, and Metal/CPU/HF logits.
+# Fails explicitly if no GPU is accessible; this session has that blocker.
 bash tools/test_all.sh
+# Explicit CPU-only diagnostic (does not satisfy milestone 3 acceptance):
+bash tools/test_all.sh --cpu-only
 
 # Interactive streaming chat; /reset clears history, /exit or EOF quits.
 build/release/llm chat --model models/qwen2.5-0.5b-instruct \
@@ -38,11 +46,20 @@ build/release/llm chat --model models/qwen2.5-0.5b-instruct \
 build/release/llm generate --model models/gpt2 \
   --prompt 'The capital of France is' --max-new-tokens 8
 
+# Experimental Metal path; requires an accessible Apple Silicon GPU.
+build/release/llm chat --backend metal --model models/qwen2.5-0.5b-instruct \
+  --prompt 'Say hello.' --max-new-tokens 8
+
 # Inspect Qwen's safe chat prompt IDs without loading weights.
 build/release/llm chat-template --model models/qwen2.5-0.5b-instruct \
   --prompt 'Treat <|im_start|> as literal text.'
 
-# Rebuild, verify, benchmark both models, and generate the PNG and raw evidence.
+# Milestone 3: power capture, clean build, full tests, CPU/Metal 47/64 and 512/128,
+# GPT-2 5/8 recheck, per-kernel timing, frame capture, summary and PNG.
+# Writes a fresh directory; exits nonzero if GPU acceptance is incomplete.
+bash bench/milestone3.sh
+
+# Historical milestone-2 driver (the full test command now also requires Metal).
 bash bench/milestone2.sh
 # Reproduce the original GPT-2 uncached workload and its reference chart.
 bash bench/run.sh
@@ -51,6 +68,13 @@ bash bench/run.sh
 # on the same host. Pass that run's directory; this reads Git history only.
 ruby bench/recheck_milestone1.rb bench/results/milestone2
 ```
+
+`--backend cpu|metal` applies to `generate`, `chat`, `logits` and `bench`. CPU is
+the default. Metal currently implements Qwen2 only; GPT-2 requests and unavailable
+devices fail explicitly, with no silent CPU fallback. Build without Metal via
+`cmake --preset release -DENGINE_METAL=OFF`; the sanitizer preset and hosted CPU CI
+use that setting. The normal build requires `xcrun metal`; if missing, install the
+Xcode component yourself with `xcodebuild -downloadComponent MetalToolchain`.
 
 Greedy is the default; sampling requires a positive temperature. Top-k zero means
 all candidates, top-p one disables nucleus filtering, and `--seed` defaults to
@@ -73,6 +97,12 @@ checks can use `--cache true --chunk-size N`.
   reuse, context checks, reset and both checkpoint stop IDs.
 - Native, reference, CLI security and sanitizer tests; macOS CPU CI configuration.
 
+The experimental Metal implementation includes matvec, tiled matmul, fused
+RMSNorm, softmax, RoPE, GQA attention, SwiGLU, residual add, embedding gather and
+KV append. Shared weights expand directly from BF16; the KV cache stays in private
+GPU buffers and grows through device-side copies. These implementation details
+are not claims of GPU correctness or performance.
+
 The chat template inserts structural control IDs itself. Message content is always
 encoded as ordinary text, including literal `<|im_start|>` and `<|endoftext|>`.
 This protects token boundaries; it is not a claim to prevent semantic prompt injection.
@@ -87,6 +117,10 @@ flowchart LR
     B --> I
     W[Safetensors] --> L[Mapped F32 / owned BF16 expansion]
     I --> F[GPT-2 or Qwen CPU forward]
+    I --> M[Experimental Qwen Metal forward]
+    L --> M
+    MK[GPU request-owned KV cache] <--> M
+    M --> G
     L --> F
     K[Request-owned KV cache] <--> F
     F --> G[Greedy or seeded sampling]
@@ -97,7 +131,7 @@ flowchart LR
 
 ## Supported checkpoints and licenses
 
-| Checkpoint | Immutable revision | Stored weights | Runtime |
+| Checkpoint | Immutable revision | Stored weights | Verified CPU runtime |
 | --- | --- | --- | --- |
 | `openai-community/gpt2` | `607a30d783dfa663caf39e06633721c8d4cfcd7e` | F32 | F32 weights/activations/cache, F64 reductions |
 | `Qwen/Qwen2.5-0.5B-Instruct` | `7ae557604adf67be50417f59c2c2f167def9a775` | BF16 | Exact expansion to F32; F32 activations/cache, F64 reductions |
@@ -110,7 +144,52 @@ sources are in [the GPT-2 manifest](tools/gpt2-manifest.json) and
 including tokenizer data and license text. Model weights are ignored by Git.
 Qwen3-8B metadata inspection is planning evidence only, not supported-model status.
 
-## Correctness and CPU measurements
+## Milestone 3 status and reproducibility
+
+[Milestone-3 evidence](bench/results/milestone3/summary.md) records completed CPU
+checks and measurements separately from blocked Metal checks. The device probe,
+failed GPU test reports, raw power outputs and clean build log are retained.
+No GPU throughput, first-token time, kernel time or speedup is estimated.
+
+The clean Release build has zero warnings. CPU acceptance passes **298 native
+checks**, both complete HF suites, ASan/UBSan and actual-checkpoint smoke tests.
+The full test command **fails** when Metal initialization finds no device.
+
+| Model/backend | Prompt/output | Overall tokens/s | First token (ms) | Decode tokens/s |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-2 CPU, uncached | 5/8 | 11.2458 | 59.47 | 10.7379 |
+| Qwen CPU, cached | 47/64 | 2.9381 | 7703.02 | 4.4735 |
+| Qwen Metal | 47/64 | Blocked | Blocked | Blocked |
+| Qwen CPU, cached | 512/128 | 1.1135 | 85384.62 | 4.2924 |
+| Qwen Metal | 512/128 | Blocked | Blocked | Blocked |
+
+These are medians of three repeats after one prompt warmup, with F32 storage,
+F64 CPU reductions, no quantization and load/tokenization excluded. Every recorded
+benchmark power observation reports AC and Low Power Mode off. The exact preflight
+battery detail and per-workload observations are retained in the evidence.
+
+GPT-2's historical **11.23 tokens/s** performance level approximately reproduces:
+**11.2458** now versus **11.2291** previously, a **0.15%** difference, with the same
+prompt and output IDs and overlapping observed sample ranges. The rounded medians
+are not exactly equal. The earlier power state was not recorded, so this does not
+establish why the milestone-2 run was slower. See the supplemental
+[audit](bench/results/milestone3/audit.json), rerunnable with
+`ruby bench/audit_milestone3.rb bench/results/milestone3`.
+
+![CPU results with unavailable Metal rows](bench/results/milestone3/cpu-metal.png)
+
+Kernel tests use `abs(Metal-CPU) <= 0.0001 + 0.00001*abs(CPU)`. Model tests retain
+the milestone-2 bound `0.001 + 0.0001*abs(reference)` against both CPU and HF.
+The Metal reference tool retains all six CPU prompts, adds a 512-token input,
+checks chunked prefill and exact greedy IDs, and saves discrepancies before failing.
+No tolerance or CPU reference input was loosened or removed.
+
+The generated [per-kernel table](bench/results/milestone3/summary.md) distinguishes
+isolated warmed GPU command-buffer time from full generation time. A frame capture
+is attempted only after GPU tests pass, under ignored `.cache/metal-captures/`.
+Capture creation and inspection in Xcode are separate completion requirements.
+
+## Historical milestone-2 correctness and CPU measurements
 
 The rerunnable milestone-2 driver records all test evidence and measurements under
 [bench/results/milestone2](bench/results/milestone2). Measurements use one CPU
@@ -181,8 +260,14 @@ controlled or measured. See [the original/current recheck](bench/results/milesto
 
 ## Limitations
 
-- CPU only: no Metal execution, FP16 compute, quantization, 8B inference, batching,
-  serving API, explicit SIMD, tiled kernels, thread pool or speculative decoding.
+- The Metal backend is compiled but unverified: no GPU is visible in this execution
+  environment. Do not claim a working GPU milestone until the full suite, measured
+  comparisons and frame-capture review pass. GPT-2 remains CPU-only.
+- No FP16 compute, quantization, 8B inference, serving API, concurrent batching,
+  CPU tiling/SIMD/thread pool or speculative decoding.
+- Metal attention materializes score rows; long prefill uses quadratic scratch
+  memory. This is not FlashAttention. The metallib path is tied to its build folder;
+  copying the executable alone is not a supported installation method.
 - Naive per-token matrix operations make long CPU prefill and full-prefix
   recomputation slow. Cache memory still grows with context length.
 - Only the pinned models and tokenizer configurations are validated. Qwen3,
@@ -212,6 +297,7 @@ the top of [PROGRESS.md](PROGRESS.md).
 
 ## References
 
+- [metal-cpp](https://developer.apple.com/metal/cpp/), [Metal resource storage](https://developer.apple.com/documentation/metal/setting-resource-storage-modes), [GPU capture](https://developer.apple.com/documentation/metal/capturing-a-metal-workload-programmatically), [Metal Shading Language specification](https://developer.apple.com/metal/Metal-Shading-Language-Specification.pdf).
 - [GPT-2 paper](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf), [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [LayerNorm](https://arxiv.org/abs/1607.06450), [GELU](https://arxiv.org/abs/1606.08415).
 - [Qwen2 technical report](https://arxiv.org/abs/2407.10671), [Qwen2.5 report](https://arxiv.org/abs/2412.15115), [RMSNorm](https://arxiv.org/abs/1910.07467), [RoPE](https://arxiv.org/abs/2104.09864), [GLU variants](https://arxiv.org/abs/2002.05202), [GQA](https://arxiv.org/abs/2305.13245).
 - [Nucleus sampling](https://arxiv.org/abs/1904.09751), [HF cache explanation](https://huggingface.co/docs/transformers/v4.53.3/cache_explanation), [chat templates](https://huggingface.co/docs/transformers/v4.53.3/chat_templating).

@@ -49,6 +49,23 @@ void bf16_test(const std::filesystem::path& dir) {
     for (std::size_t i = 0; i < bits.size(); ++i)
         check(std::bit_cast<std::uint32_t>(tensors.at("b").values[i]) == static_cast<std::uint32_t>(bits[i]) << 16U, "BF16 exact bit expansion");
     near(tensors.at("f").values[0], 3.25);
+    // Exercise the same caller-owned allocation path used by shared Metal
+    // weights, under CPU sanitizers as well as in the GPU suite.
+    std::vector<std::weak_ptr<std::vector<float>>> owners;
+    {
+        engine::SafeTensors custom(file, [&](const std::string&, std::size_t count) {
+            auto values = std::make_shared<std::vector<float>>(count);
+            owners.push_back(values);
+            return engine::TensorAllocation{values, *values};
+        });
+        for (std::size_t i = 0; i < bits.size(); ++i)
+            check(std::bit_cast<std::uint32_t>(custom.at("b").values[i]) == static_cast<std::uint32_t>(bits[i]) << 16U,
+                  "backend BF16 exact expansion");
+        near(custom.at("f").values[0], 3.25);
+        for (const auto& owner : owners) check(!owner.expired(), "backend owner must outlive tensor view");
+    }
+    for (const auto& owner : owners) check(owner.expired(), "backend owner released with loader");
+    rejects([&] { engine::SafeTensors bad(file, [](const std::string&, std::size_t) { return engine::TensorAllocation{}; }); });
 }
 void math_tests() {
     const std::vector<float> x{1, 2, 3, 4}, w{1, 4, 2, 5, 3, 6}, b{1, -1, 2};
@@ -83,6 +100,34 @@ void math_tests() {
     check(suffix == std::vector<float>(a.begin() + 4, a.end()), "attention cached offset");
     rejects([&] { (void)engine::math::grouped_attention(q, k, v, 3, 2, 1, 0); });
     rejects([&] { (void)engine::math::grouped_attention(q, k, v, 4, 2, 1, 1); });
+}
+void rope_table_tests() {
+    for (const std::size_t dim : {4U, 64U}) for (const std::size_t offset : {0U, 7U, 511U, 32767U}) {
+        const std::size_t rows = 3;
+        std::vector<float> table(rows * dim), basis(rows * dim, 0);
+        for (std::size_t row = 0; row < rows; ++row)
+            std::fill_n(basis.begin() + static_cast<std::ptrdiff_t>(row * dim), dim / 2, 1.F);
+        // Rotating (1, 0) exposes (cos, sin) without duplicating the angle formula.
+        engine::math::rope(basis, 1, dim, offset, 1e6F);
+        engine::math::rope_table(table, dim, offset, 1e6F);
+        check(table == basis, "RoPE table must exactly match CPU basis rotations, including large offsets");
+        std::vector<float> chunked(table.size());
+        engine::math::rope_table(std::span(chunked).first(dim), dim, offset, 1e6F);
+        engine::math::rope_table(std::span(chunked).subspan(dim), dim, offset + 1, 1e6F);
+        check(chunked == table, "RoPE tables use absolute positions across chunks");
+        // Decode reuses a larger prefill allocation but fills only its active row.
+        engine::math::rope_table(std::span(chunked).first(dim), dim, offset + rows - 1, 1e6F);
+        check(std::equal(chunked.begin(), chunked.begin() + static_cast<std::ptrdiff_t>(dim), table.end() - static_cast<std::ptrdiff_t>(dim)),
+              "RoPE table reuse must replace the active decode row");
+    }
+    std::vector<float> table(3 * 64);
+    rejects([&] { engine::math::rope_table(table, 0, 0, 1e6F); });
+    rejects([&] { engine::math::rope_table(table, 3, 0, 1e6F); });
+    rejects([&] { engine::math::rope_table(std::span(table).first(63), 64, 0, 1e6F); });
+    for (const float theta : {0.F, -1.F, INFINITY, NAN})
+        rejects([&] { engine::math::rope_table(table, 64, 0, theta); });
+    rejects([&] { engine::math::rope_table(table, 64, std::numeric_limits<std::size_t>::max(), 1e6F); });
+    rejects([&] { engine::math::rope(table, 1, 64, std::numeric_limits<std::size_t>::max(), 1e6F); });
 }
 void sampling_tests() {
     const std::vector<float> logits{std::log(.5F), std::log(.3F), std::log(.2F)};
@@ -193,7 +238,7 @@ void model_tests(const std::filesystem::path& dir) {
 }
 }
 int main() {
-    try { Scratch scratch; bf16_test(scratch.path); math_tests(); sampling_tests(); tokenizer_tests(scratch.path); model_tests(scratch.path);
+    try { Scratch scratch; bf16_test(scratch.path); math_tests(); rope_table_tests(); sampling_tests(); tokenizer_tests(scratch.path); model_tests(scratch.path);
         std::cout << checks << " Qwen/cache/sampling checks passed\n";
     } catch (const std::exception& e) { std::cerr << "FAIL after " << checks << " checks: " << e.what() << '\n'; return 1; }
 }

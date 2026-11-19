@@ -6,9 +6,12 @@ The current engine implements GPT-2 and Qwen2.5 inference on one CPU thread. C++
 tokenization, model arithmetic, and generation. nlohmann/json parses JSON; PCRE2
 only performs Unicode pre-tokenization. Neither is an ML library. PyTorch and
 Transformers are isolated in `tools/reference.py`; the engine never links them.
-Metal, quantization, and parallel execution remain subsequent work. The sections
+A direct Metal Qwen path is compiled. An external GPU run passed the model checks
+but exposed a large-position RoPE mismatch; its correction awaits a GPU rerun.
+This sandbox still has no GPU access. Quantization remains subsequent work. The sections
 through "Sources" record the milestone-1 design; the milestone-2 section below
-supersedes its original cache, precision-format and architecture boundaries.
+supersedes its original cache, precision-format and architecture boundaries. The
+milestone-3 section records the experimental GPU implementation and its unverified status.
 
 ## Mapped weights and ownership
 
@@ -247,3 +250,182 @@ RMSNorm, bias-free attention projections, untied output weights, checkpoint shar
 and a different chat template before it can be supported. See the pinned metadata
 inspection in `bench/results/milestone2/next-model-inspection.json`. No 8B inference,
 quantization, Metal implementation or Qwen3 correctness claim belongs to milestone 2.
+
+## Milestone 3: direct Metal Qwen implementation, GPU verification pending
+
+Ashwathram's November 19 run outside the sandbox (`bench/runs/gpu-check-1.txt`)
+found an Apple M5 and passed the Metal/CPU/HF model checks and greedy agreement.
+The native suite stopped at the large-position RoPE case; the correction below
+still needs a GPU rerun. This sandbox has no GPU access. CPU remains the default
+until GPU acceptance passes. No numerical bound has been relaxed and no CPU
+reference input was removed.
+
+### Explicit architecture and backend selection
+
+`Model` replaces the CLI-only `CpuModel` facade. It owns exactly one GPT-2 CPU,
+Qwen2 CPU or Qwen2 Metal implementation. `--backend metal` rejects GPT-2 and fails
+on unavailable devices; a CPU fallback would mislabel both tests and benchmarks.
+The Qwen configuration parser and tensor-shape validation are shared by CPU and
+GPU. Their tensor arithmetic remains separate; RoPE coefficient generation is
+now shared explicitly to remove backend-specific phase differences. HF remains
+an external model oracle. A generic graph executor was rejected:
+there are still only two architectures and one GPU architecture implementation.
+
+The macOS-only build uses pinned Apple metal-cpp headers and the Metal/Foundation
+frameworks directly. It calls no MPS, BLAS or ML framework. The shader compiler
+produces AIR and links the metallib; both stages use the `metal` driver, which also
+works with the installed toolchain that does not expose `xcrun metallib`. Module
+caches and dependencies stay in the checkout. CPU CI and sanitizers explicitly
+disable the GPU build. The full local acceptance command always attempts GPU
+validation and treats an unavailable device as a failure, never a skip.
+
+### Ownership and unified memory
+
+`SafeTensors` accepts an optional allocation callback returning both a writable
+F32 span and an owning object. The Metal backend supplies shared `MTL::Buffer`
+allocations. BF16 bits expand directly into those buffers, and F32 fixtures copy
+once from the validated byte mapping. No intermediate CPU F32 model or second
+persistent weight copy is created. The mapping is released after loading when no
+view borrows it. CPU loading behavior remains unchanged. Native sanitizer tests
+cover the allocation callback, lifetime, exact BF16 bits and malformed allocation.
+
+Weights and activations use shared storage on an Apple unified-memory device.
+CPU/GPU visibility does not grant permission to race: CPU writes token IDs and
+the RoPE table before submission and reads final logits only after command-buffer completion. Sampling
+and terminal streaming remain on CPU. Only selected logits are copied into the
+existing vector-returning API; no per-layer activation or KV state is copied to
+CPU. All-position exports intentionally read every logit for reference tests.
+
+Each request owns GPU-private key/value buffers, with compact KV-head layout.
+Capacity starts at at least 128 positions, doubles on demand, and is capped by the
+model context limit. Growth blits only the committed prefix between GPU buffers;
+it never downloads the cache. Reset changes logical length while retaining
+capacity. The next append overwrites reused positions, and causal attention never
+reads the stale suffix. An exception clears logical state and discards device
+state, including allocations whose growth blits were encoded but never submitted.
+Model identity and token/context validation happen before mutation. Caches are
+move-only so a copied handle cannot accidentally alias another request's GPU state.
+
+### Kernels and submission
+
+Single-row projections use one SIMD group per output, with four outputs per
+threadgroup. Prefill uses a 16-by-16 tiled matrix multiply in threadgroup memory;
+partial rows, columns and reduction tiles load zero and still reach every barrier.
+The output-projection input offset selects the final row without a gather/copy.
+RMSNorm fuses square reduction, inverse-root normalization and learned scaling.
+Softmax subtracts a row maximum, exponentiates and reduces before division. All
+threads participate in its barriers, including rows shorter than a threadgroup.
+
+RoPE rotates matching channels in the two halves at absolute cache positions,
+using the CPU-generated coefficients described below.
+Attention comprises QK score computation, causal masking before softmax, and a
+probability/value reduction. Query heads map to KV heads without duplicating K/V.
+This materializes `[new_tokens, query_heads, total_tokens]` scratch; it is simpler
+to inspect than a streaming fused attention kernel but has quadratic prefill
+memory growth. FlashAttention is outside this milestone. SwiGLU and residual add
+operate in place where each thread owns its element. Embedding gather and KV
+append also run on the GPU.
+
+A forward records all layers and vocabulary projection in one command buffer,
+using a serial compute encoder and tracked resources. A cache-growth blit precedes
+compute. The runtime retains command-buffer resources and waits once at the
+sampling/API boundary; waiting after each kernel was rejected because it would
+add repeated submission and CPU/GPU synchronization costs. Scratch buffers belong
+to the request and are reused across layers and decode calls.
+
+The kernel ABI uses a shared scalar-only parameter header and checks flattened
+indices fit uint32. Pipelines require the Apple 32-lane SIMD width and support
+for 256-thread groups. No implicit FMA contraction or fast-math is enabled. Metal
+reductions are F32 because Apple GPU shader arithmetic does not provide the CPU
+oracle's F64 policy. Native kernel bounds are `1e-4 + 1e-5*abs(CPU)`; model bounds
+remain `1e-3 + 1e-4*abs(reference)`. The first external run met the model bounds
+but failed one kernel case. Plausible text or shader compilation cannot replace
+passing every required check.
+
+### Large-position RoPE: shared CPU coefficients (November 19 correction)
+
+The original shader independently evaluated `pow`, `sin` and `cos` with Metal's
+F32 math functions, while CPU RoPE used the C++ float overloads. Identical formulas
+and disabled fast-math do not make different math libraries return identical
+bits. For pair index `d`, the original CPU sequence is:
+
+```text
+frequency = 1.0F / pow(theta, float(2*d) / float(head_dim))
+angle     = float(offset + row) * frequency
+cosine    = cos(angle)
+sine      = sin(angle)
+```
+
+Large positions amplify small frequency errors into phase errors; trigonometric
+argument reduction can differ even for identical large F32 angles. The observed
+`rope-offset-32767` failure had 70 violations among 2,688 values and maximum
+absolute error `0.0005545616149902344` against `1e-4 + 1e-5*abs(CPU)`. The log
+identifies the RoPE discrepancy, but does not isolate how much came from `pow`,
+angle rounding or trigonometric argument reduction. The defect was allowing the
+two backends to generate their rotation coefficients independently under these
+strict agreement bounds; the fix removes all those sources of phase divergence.
+
+`src/qwen_math.cpp` now has one `rope_rotation` helper with that unchanged F32
+operation order. CPU `math::rope` calls it directly, without a new allocation.
+`math::rope_table` calls the same helper to fill `[new_tokens, head_dim]` floats:
+each row stores `head_dim/2` cosines followed by `head_dim/2` sines. Its row zero
+represents the absolute cache offset, not position zero. Shape, theta and absolute
+position overflow are validated on the host.
+
+The request owns a shared `MTL::Buffer` for this table, with scratch capacity
+reused across calls. Each forward fills only its active rows directly in shared
+memory before submission. Q and K, despite different head counts, use the same
+coefficients in every layer. The table remains immutable until `batch.finish()`;
+the next call can then refill it, including after cache reset or a shorter decode
+step. The shader receives `x` at buffer 0, the table at buffer 1 and shape
+parameters at buffer 2. It performs only `a*c-b*s` and `b*c+a*s`, preserving the
+original split-half pairing and disabled FMA contraction. No activation readback,
+temporary upload copy or per-layer CPU/GPU fence is added.
+
+The cost is host coefficient preparation plus `new_tokens * head_dim * sizeof(float)`
+active shared storage; retained capacity follows the largest chunk in the request.
+This avoids regenerating coefficients per head/layer or storing a full context
+table for every request. Replacing the CPU formula with F64 angles or reducing
+angles modulo a host constant was rejected because it changes the existing CPU
+rounding policy; relying on a different GPU trig variant still leaves independent
+frequency computation. Looser bounds and dropping the failing case were rejected.
+No speed improvement is claimed before measurement.
+
+CPU regression tests compare tables exactly with CPU basis rotations at offsets
+0, 7, 511 and 32767, check chunk equivalence and decode reuse, and reject malformed
+tables/positions. The original GPU case retains its name, inputs, shape and bounds;
+additional cases reuse its table for KV heads. Full model/HF checks retain their
+inputs and tolerances. Shared coefficient tests establish agreement, while the
+HF suite checks the model semantics independently. GPU validation of this change
+must be run outside the sandbox; compilation and CPU tests alone cannot prove it.
+
+References: [RoPE](https://arxiv.org/abs/2104.09864),
+[Metal Shading Language math functions and accuracy](https://developer.apple.com/metal/Metal-Shading-Language-Specification.pdf),
+[shared resource storage](https://developer.apple.com/documentation/metal/setting-resource-storage-modes).
+
+### Measurement and profiling contract
+
+`bench/milestone3.sh` clean-builds, checks warnings, runs the full acceptance
+command and records explicit failure status. CPU completion must be observed
+before it proceeds to any CPU-only measurements after a GPU block. It captures
+`pmset` at preflight and before/after each workload. The Qwen CPU/Metal workloads
+share exact prompt IDs (47/64 and 512/128); all repetitions and both backends must
+produce identical greedy IDs. GPT-2's uncached 5/8 recheck uses the unchanged
+checkpoint and prompt. No claim about a historical speed difference follows from
+power observations alone, since historical power was not recorded.
+
+`metal_bench` measures isolated warmed kernels at those prefill shapes and at the
+first decode position. Each GPU timestamp spans a command buffer repeating one
+operation, then divides by dispatch count. Host submit/wait timings are recorded
+separately. These are microbenchmarks with synthetic F32 buffers, not a sum of
+per-dispatch timings inside real inference. In-place kernels operate repeatedly
+on their prior outputs; input-dependent performance is not characterized.
+The RoPE microbenchmark fills its CPU coefficient table before timing, and records
+that exclusion in its JSON. End-to-end model latency includes table preparation.
+
+A programmatic Metal frame capture labels kernels and records a real prompt
+forward only after GPU correctness passes. The ignored trace path and capture
+status are recorded; inspecting it in Xcode is a separate pending step. This
+session has no capture and no GPU timing table values. Large trace artifacts are
+not committed. No installation outside the checkout, Git metadata write, commit,
+merge, push, quantization or milestone-4 work belongs to this session.

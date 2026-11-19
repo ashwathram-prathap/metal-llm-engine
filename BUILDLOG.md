@@ -1,5 +1,86 @@
 # Build log
 
+## November 18, 2026 — Metal implementation compiled; GPU acceptance blocked
+
+Milestone 3 is **not complete**. Codex implemented the direct metal-cpp Qwen path,
+its kernels, private GPU KV cache, validation suite and measurement driver. CPU
+remains the default. The shader compiler and host build work, but this execution
+environment returns no Metal device. No GPU kernel, logit comparison, greedy
+sequence, performance result or frame capture has been verified here.
+
+| Before this session | Current result |
+| --- | --- |
+| CPU-only engine implementation. | An explicit Qwen Metal implementation compiles; GPU execution is blocked and must not be advertised as working. |
+| CPU-owned BF16 expansion only. | A checked allocation callback expands weights directly into shared Metal storage; CPU ownership/lifetime tests pass under sanitizers. |
+| No backend selector or device-specific cache. | `--backend cpu|metal`, GPU-private cache growth, and clear unsupported-model/device errors; no silent fallback. |
+| Historical benchmarks lacked power records. | Preflight and per-workload power outputs are retained; the old GPT-2 workload is rerun without inferring a cause for historical variation. |
+
+Verification: clean Release build with **zero warnings**, **298 native CPU checks**,
+both unchanged HF reference suites, CPU ASan/UBSan and real-checkpoint sanitizer
+smoke tests pass. Qwen still passes **51,810,176** logit comparisons with maximum
+absolute error **0.000675201416**; GPT-2 still passes **5,628,784** comparisons with
+maximum error **0.000501421**. The historical supplementary GPT-2 F32 discrepancy
+remains documented. No tolerance or input was dropped. The full
+`bash tools/test_all.sh` returns nonzero when native Metal validation reaches the
+unavailable device; this is a blocked acceptance result, not an all-tests pass.
+
+Conditions: Apple M5 MacBook Air, 24 GB, macOS 27.2; one CPU engine thread, F32
+storage/cache, F64 CPU reductions, no quantization. Qwen expands the pinned BF16
+checkpoint. Preflight reports AC Power and Low Power Mode 0, with a battery-detail
+line also saying discharging; the later benchmark captures report AC and charging.
+Raw observations are retained without a power or thermal diagnosis. Timings exclude
+loading/tokenization and use one prompt warmup plus three repetitions.
+
+GPT-2 uncached 5/8 measures **11.2458 tokens/s**, close to the historical
+**11.2291 tokens/s** (the published 11.23). It reproduces that performance level,
+not the exact rounded median. Prompt and generated IDs match the historical run.
+The historical/current timing difference does not establish a cause: milestone 1
+recorded no power state. First-token time is **59.47 ms**. Qwen CPU at 47/64
+measures **2.9381 tokens/s**, **7703.02 ms** first-token time and **4.4735 decode
+tokens/s**. The 512/128 CPU run measures **1.1135 tokens/s**, **85384.62 ms** first-token time
+and **4.2924 decode tokens/s**. The generated [summary](bench/results/milestone3/summary.md)
+retains raw-sample links and blocked Metal rows.
+
+| Model/backend | Prompt/output | Overall tokens/s | First token (ms) | Decode tokens/s |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-2 CPU, uncached | 5/8 | 11.2458 | 59.47 | 10.7379 |
+| Qwen CPU, cached | 47/64 | 2.9381 | 7703.02 | 4.4735 |
+| Qwen Metal | 47/64 | Blocked | Blocked | Blocked |
+| Qwen CPU, cached | 512/128 | 1.1135 | 85384.62 | 4.2924 |
+| Qwen Metal | 512/128 | Blocked | Blocked | Blocked |
+
+The [supplemental audit](bench/results/milestone3/audit.json) confirms the same
+GPT-2 IDs, overlapping observed sample ranges and a **0.15%** difference between
+current and historical medians. Reproduce the audit with
+`ruby bench/audit_milestone3.rb bench/results/milestone3`. The audit establishes
+evidence consistency; it does not mark GPU acceptance complete.
+
+The rerunnable driver is `bash bench/milestone3.sh`, with selected evidence in
+`bench/results/milestone3/`. It preserves failed GPU reports, metadata, model
+revisions, exact prompt/output lengths, raw samples and power captures. GPU table
+entries are blocked, not zero or estimated. Per-kernel timings and a real frame
+capture must be collected and inspected before milestone 3 can be accepted.
+The pinned models are unchanged: GPT-2 revision
+`607a30d783dfa663caf39e06633721c8d4cfcd7e` and Qwen revision
+`7ae557604adf67be50417f59c2c2f167def9a775`.
+
+![Recorded CPU results and blocked GPU measurements](bench/results/milestone3/cpu-metal.png)
+
+Suggested 25-second recording: show the clean-build result and CPU acceptance
+summary, then the device-probe failure and the measured chart. Label Metal
+“compiled, GPU validation pending.” This is a suggestion for an honest progress
+update, not a recorded GPU demo. Nothing was recorded or published.
+
+Suggested factual post: “I have a direct Metal Qwen backend compiled, but GPU
+access is blocked in this execution environment, so I cannot claim it works yet.
+CPU reference tests and sanitizers pass. The original GPT-2 workload now measures
+11.25 tokens/sec under recorded power conditions, close to the earlier 11.23.
+Codex wrote the implementation and tests; my review is in progress.”
+
+Hands-on work, quiz answers and human review remain pending. No milestone-4 work,
+Git metadata write, commit or push was performed by Codex.
+
+
 ## November 18, 2026 — Qwen CPU chat and KV caching
 
 The engine now loads the pinned BF16 Qwen2.5-0.5B-Instruct checkpoint into F32 and

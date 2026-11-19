@@ -1,15 +1,125 @@
 {
   "version": 6,
   "configurePresets": [
-    {"name":"release","generator":"Unix Makefiles","binaryDir":"${sourceDir}/build/release","cacheVariables":{"CMAKE_BUILD_TYPE":"Release"}},
-    {"name":"sanitize","inherits":"release","binaryDir":"${sourceDir}/build/sanitize","cacheVariables":{"CMAKE_BUILD_TYPE":"Debug","ENGINE_SANITIZE":"ON"}},
-    {"name":"reference","inherits":"release","binaryDir":"${sourceDir}/build/reference","cacheVariables":{"ENGINE_REFERENCE_TESTS":"ON","Python3_EXECUTABLE":"${sourceDir}/.venv/bin/python"}}
+    {
+      "name": "release",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "sanitize",
+      "inherits": "release",
+      "binaryDir": "${sourceDir}/build/sanitize",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ENGINE_SANITIZE": "ON",
+        "ENGINE_METAL": "OFF"
+      }
+    },
+    {
+      "name": "reference",
+      "inherits": "release",
+      "binaryDir": "${sourceDir}/build/reference",
+      "cacheVariables": {
+        "ENGINE_REFERENCE_TESTS": "ON",
+        "Python3_EXECUTABLE": "${sourceDir}/.venv/bin/python"
+      }
+    }
   ],
-  "buildPresets": [{"name":"release","configurePreset":"release","jobs":4},{"name":"sanitize","configurePreset":"sanitize","jobs":4},{"name":"reference","configurePreset":"reference","jobs":4}],
-  "testPresets": [{"name":"release","configurePreset":"release","output":{"outputOnFailure":true}},{"name":"sanitize","configurePreset":"sanitize","output":{"outputOnFailure":true}},{"name":"reference","configurePreset":"reference","output":{"outputOnFailure":true}}],
+  "buildPresets": [
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "jobs": 4
+    },
+    {
+      "name": "sanitize",
+      "configurePreset": "sanitize",
+      "jobs": 4
+    },
+    {
+      "name": "reference",
+      "configurePreset": "reference",
+      "jobs": 4
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "sanitize",
+      "configurePreset": "sanitize",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "reference",
+      "configurePreset": "reference",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ],
   "workflowPresets": [
-    {"name":"build","steps":[{"type":"configure","name":"release"},{"type":"build","name":"release"},{"type":"test","name":"release"}]},
-    {"name":"verify","steps":[{"type":"configure","name":"reference"},{"type":"build","name":"reference"},{"type":"test","name":"reference"}]},
-    {"name":"build-sanitize","steps":[{"type":"configure","name":"sanitize"},{"type":"build","name":"sanitize"},{"type":"test","name":"sanitize"}]}
+    {
+      "name": "build",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "release"
+        },
+        {
+          "type": "build",
+          "name": "release"
+        },
+        {
+          "type": "test",
+          "name": "release"
+        }
+      ]
+    },
+    {
+      "name": "verify",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "reference"
+        },
+        {
+          "type": "build",
+          "name": "reference"
+        },
+        {
+          "type": "test",
+          "name": "reference"
+        }
+      ]
+    },
+    {
+      "name": "build-sanitize",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "sanitize"
+        },
+        {
+          "type": "build",
+          "name": "sanitize"
+        },
+        {
+          "type": "test",
+          "name": "sanitize"
+        }
+      ]
+    }
   ]
 }

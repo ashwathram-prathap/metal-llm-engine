@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.25)
 project(llm_engine VERSION 0.1.0 LANGUAGES C CXX)
+if(NOT APPLE)
+  message(FATAL_ERROR "llm-engine is macOS-only (CoreFoundation tokenizer normalization and Metal)")
+endif()
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -21,13 +24,40 @@ FetchContent_Declare(pcre2 URL https://github.com/PCRE2Project/pcre2/releases/do
 FetchContent_MakeAvailable(json pcre2)
 option(ENGINE_SANITIZE "Enable address and undefined behavior sanitizers" OFF)
 option(ENGINE_REFERENCE_TESTS "Run local Hugging Face end-to-end tests" OFF)
+option(ENGINE_METAL "Build the direct metal-cpp Qwen2 backend" ON)
 add_library(engine src/safetensors.cpp src/tokenizer.cpp src/math.cpp src/gpt2.cpp
-  src/qwen_math.cpp src/qwen2.cpp src/sampling.cpp src/chat.cpp src/model.cpp)
+  src/qwen_math.cpp src/qwen_config.cpp src/qwen2.cpp src/sampling.cpp src/chat.cpp src/model.cpp)
+target_compile_definitions(engine PUBLIC ENGINE_METAL=$<BOOL:${ENGINE_METAL}>)
 target_include_directories(engine PUBLIC include)
 target_link_libraries(engine PUBLIC nlohmann_json::nlohmann_json PRIVATE pcre2-8-static)
 find_library(COREFOUNDATION_FRAMEWORK CoreFoundation REQUIRED)
 target_link_libraries(engine PRIVATE ${COREFOUNDATION_FRAMEWORK})
 target_compile_options(engine PRIVATE -Wall -Wextra -Wpedantic -Wconversion -ffp-contract=off)
+if(ENGINE_METAL)
+  execute_process(COMMAND xcrun --find metal OUTPUT_VARIABLE METAL_COMPILER
+    OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE METAL_RESULT)
+  if(NOT METAL_RESULT EQUAL 0)
+    message(FATAL_ERROR "Metal shader compiler unavailable. Install it with: xcodebuild -downloadComponent MetalToolchain")
+  endif()
+  FetchContent_Declare(metal_cpp URL https://developer.apple.com/metal/cpp/files/metal-cpp_macOS15_iOS18.zip
+    URL_HASH SHA256=0433df1e0ab13c2b0becbd78665071e3fa28381e9714a3fce28a497892b8a184
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+  FetchContent_MakeAvailable(metal_cpp)
+  target_include_directories(engine SYSTEM PUBLIC ${metal_cpp_SOURCE_DIR})
+  find_library(METAL_FRAMEWORK Metal REQUIRED)
+  find_library(FOUNDATION_FRAMEWORK Foundation REQUIRED)
+  target_link_libraries(engine PUBLIC ${METAL_FRAMEWORK} ${FOUNDATION_FRAMEWORK})
+  target_sources(engine PRIVATE src/metal/runtime.cpp src/metal/ops.cpp src/metal/qwen2_metal.cpp)
+  target_compile_definitions(engine PRIVATE ENGINE_METALLIB_PATH="${CMAKE_CURRENT_BINARY_DIR}/qwen.metallib")
+  add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/qwen.metallib
+    COMMAND ${METAL_COMPILER} -std=metal3.1 -fno-fast-math -ffp-contract=off -Wall -Wextra -Werror
+      -fmodules-cache-path=${CMAKE_CURRENT_BINARY_DIR}/metal-module-cache
+      -I${PROJECT_SOURCE_DIR}/include -c ${PROJECT_SOURCE_DIR}/kernels/qwen.metal -o ${CMAKE_CURRENT_BINARY_DIR}/qwen.air
+    COMMAND ${METAL_COMPILER} ${CMAKE_CURRENT_BINARY_DIR}/qwen.air -o ${CMAKE_CURRENT_BINARY_DIR}/qwen.metallib
+    DEPENDS kernels/qwen.metal include/engine/metal/params.h VERBATIM)
+  add_custom_target(metal_kernels DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/qwen.metallib)
+  add_dependencies(engine metal_kernels)
+endif()
 if(ENGINE_SANITIZE)
   target_compile_options(engine PUBLIC -fsanitize=address,undefined -fno-omit-frame-pointer)
   target_link_options(engine PUBLIC -fsanitize=address,undefined)
@@ -44,6 +74,19 @@ add_executable(qwen_tests tests/qwen.cpp)
 target_link_libraries(qwen_tests PRIVATE engine)
 target_compile_options(qwen_tests PRIVATE -Wall -Wextra -Wpedantic -Wconversion -ffp-contract=off)
 add_test(NAME qwen_components COMMAND qwen_tests)
+if(ENGINE_METAL)
+  add_executable(metal_tests tests/metal.cpp)
+  target_link_libraries(metal_tests PRIVATE engine)
+  target_compile_options(metal_tests PRIVATE -Wall -Wextra -Wpedantic -Wconversion -ffp-contract=off)
+  add_executable(metal_bench bench/metal_kernels.cpp)
+  target_link_libraries(metal_bench PRIVATE engine)
+  target_compile_options(metal_bench PRIVATE -Wall -Wextra -Wpedantic -Wconversion -ffp-contract=off)
+  add_executable(metal_probe bench/metal_probe.cpp)
+  target_link_libraries(metal_probe PRIVATE engine)
+  target_compile_options(metal_probe PRIVATE -Wall -Wextra -Wpedantic -Wconversion)
+  # GPU checks are mandatory at the end of tools/test_all.sh. Keep ordinary
+  # component CTest usable on hosted CPU-only macOS runners.
+endif()
 if(ENGINE_REFERENCE_TESTS)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
   add_test(NAME reference COMMAND ${Python3_EXECUTABLE}

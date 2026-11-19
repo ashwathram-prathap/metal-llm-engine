@@ -30,6 +30,7 @@ double real(const std::string& text) {
 }
 void usage() {
     std::cout << "llm <generate|chat|chat-template|tokenize|logits|bench> --model DIR\n"
+                 "  Inference: --backend cpu|metal (default cpu; Metal currently Qwen2 only)\n"
                  "  Input: --prompt TEXT | --ids FILE (JSON array); chat reads lines without --prompt\n"
                  "  generate/chat: --max-new-tokens N [--cache true|false] [--json true]\n"
                  "    --temperature T (0 = greedy) --top-k K (0 = all) --top-p P --seed N\n"
@@ -48,10 +49,10 @@ int main(int argc, char** argv) {
         const std::unordered_map<std::string, std::vector<std::string>> specific{
             {"tokenize", {"--prompt", "--ids", "--special"}},
             {"chat-template", {"--prompt", "--messages", "--system"}},
-            {"logits", {"--prompt", "--ids", "--output", "--all", "--cache", "--chunk-size"}},
-            {"generate", {"--prompt", "--ids", "--max-new-tokens", "--json", "--cache", "--temperature", "--top-k", "--top-p", "--seed"}},
-            {"chat", {"--prompt", "--system", "--max-new-tokens", "--json", "--cache", "--temperature", "--top-k", "--top-p", "--seed"}},
-            {"bench", {"--prompt", "--ids", "--max-new-tokens", "--repeat", "--warmup", "--cache"}}};
+            {"logits", {"--backend", "--prompt", "--ids", "--output", "--all", "--cache", "--chunk-size"}},
+            {"generate", {"--backend", "--prompt", "--ids", "--max-new-tokens", "--json", "--cache", "--temperature", "--top-k", "--top-p", "--seed"}},
+            {"chat", {"--backend", "--prompt", "--system", "--max-new-tokens", "--json", "--cache", "--temperature", "--top-k", "--top-p", "--seed"}},
+            {"bench", {"--backend", "--prompt", "--ids", "--max-new-tokens", "--repeat", "--warmup", "--cache"}}};
         if (!specific.contains(command)) throw std::invalid_argument("unknown command: " + command);
         std::unordered_map<std::string, std::string> args;
         const auto& allowed = specific.at(command);
@@ -105,7 +106,7 @@ int main(int argc, char** argv) {
         const engine::SamplingConfig sampling{real(get("--temperature", "0")), number(get("--top-k", "0")), real(get("--top-p", "1"))};
         const auto seed = number(get("--seed", "0"));
         engine::Sampler sampler(sampling, seed);
-        engine::CpuModel model(args.at("--model"));
+        engine::Model model(args.at("--model"), get("--backend", "cpu"));
         if (model.vocab() < tokenizer.size() || model.is_qwen() != tokenizer.is_qwen()) throw std::runtime_error("model/tokenizer vocabulary mismatch");
         const double load_ms = cli::milliseconds(load_start);
         const auto count = number(get("--max-new-tokens", command == "chat" ? "128" : "16"));
@@ -152,8 +153,8 @@ int main(int argc, char** argv) {
             samples.push_back(cli::generate(model, tokenizer, context, cache, sampler, count, cached, benchmark, !benchmark && !json_output));
         }
         if (json_output || benchmark) std::cout << nlohmann::json{{"prompt_ids", ids}, {"load_ms", load_ms},
-            {"warmups", warmups}, {"repeats", repeats}, {"backend", "naive_cpu"}, {"precision", "F32"},
-            {"checkpoint_precision", model.is_qwen() ? "BF16" : "F32"}, {"reduction_precision", "F64"},
+            {"warmups", warmups}, {"repeats", repeats}, {"backend", model.backend() == "cpu" ? "naive_cpu" : "metal"}, {"precision", "F32"},
+            {"checkpoint_precision", model.is_qwen() ? "BF16" : "F32"}, {"reduction_precision", model.backend() == "cpu" ? "F64" : "F32"},
             {"kv_cache", cached}, {"context_capacity", model.positions()}, {"seed", seed},
             {"sampling", {{"temperature", sampling.temperature}, {"top_k", sampling.top_k}, {"top_p", sampling.top_p}}},
             {"peak_rss_bytes", peak_rss_bytes()}, {"samples", samples}}.dump() << '\n';

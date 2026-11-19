@@ -1,0 +1,44 @@
+{
+  "dispatches_per_sample": 5,
+  "error": "Metal GPU unavailable: MTLCreateSystemDefaultDevice returned null (no CPU fallback)",
+  "kernels": [
+
+  ],
+  "passed": false,
+  "precision": "F32",
+  "quantization": "none",
+  "samples_per_kernel": 7,
+  "timing": "isolated warmed command-buffer GPU timestamps; CPU submission/wait excluded",
+  "hardware": {
+    "chip": "Apple M5",
+    "machine": "MacBook Air",
+    "model": "Mac17,4",
+    "memory": "24 GB",
+    "cpu_topology": "proc 10:4:0:6",
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2\nBuildVersion:\t\t26B123",
+    "architecture": "arm64"
+  },
+  "power_before": {
+    "at_utc": "2026-11-19T04:38:07Z",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t82%; charging; 0:55 remaining present: true",
+    "low_power_mode": "lowpowermode         0",
+    "on_battery": false,
+    "low_power_mode_enabled": false
+  },
+  "power_after": {
+    "at_utc": "2026-11-19T04:38:07Z",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t82%; charging; 0:55 remaining present: true",
+    "low_power_mode": "lowpowermode         0",
+    "on_battery": false,
+    "low_power_mode_enabled": false
+  },
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "command": [
+    "build/release/metal_bench",
+    "models/qwen2.5-0.5b-instruct",
+    "bench/results/milestone3/kernel-timings.json"
+  ],
+  "exit_code": 1,
+  "stderr": ""
+}

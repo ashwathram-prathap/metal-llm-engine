@@ -1,0 +1,356 @@
+No broken requirements found.
+Verified config.json
+Verified merges.txt
+Verified model.safetensors
+Verified tokenizer_config.json
+Verified vocab.json
+Verified README.md
+Verified LICENSE
+Verified LICENSE
+Verified README.md
+Verified config.json
+Verified generation_config.json
+Verified merges.txt
+Verified tokenizer.json
+Verified tokenizer_config.json
+Verified vocab.json
+Verified model.safetensors
+-- Using the multi-header code from .cache/json/include/
+-- 
+-- 
+-- PCRE2-10.46 configuration summary:
+-- 
+--   Install prefix .................... : /usr/local
+--   C compiler ........................ : /usr/bin/cc
+--   C compiler flags .................. : -O3 -DNDEBUG
+-- 
+--   Build type ........................ : Release
+--   Build 8 bit PCRE2 library ......... : ON
+--   Build 16 bit PCRE2 library ........ : OFF
+--   Build 32 bit PCRE2 library ........ : OFF
+--   Include debugging code ............ : IfDebugBuild
+--   Enable JIT compiling support ...... : OFF
+--   Use SELinux allocator in JIT ...... : IGNORE
+--   Enable Unicode support ............ : ON
+--   Newline char/sequence ............. : LF
+--   \R matches only ANYCRLF ........... : OFF
+--   \C is disabled .................... : OFF
+--   EBCDIC coding ..................... : OFF
+--   EBCDIC coding with NL=0x25 ........ : OFF
+--   Rebuild char tables ............... : OFF
+--   Internal link size ................ : 2
+--   Maximum variable lookbehind ....... : 255
+--   Parentheses nest limit ............ : 250
+--   Heap limit ........................ : 20000000
+--   Match limit ....................... : 10000000
+--   Match depth limit ................. : MATCH_LIMIT
+--   Build shared libs ................. : OFF
+--   Build static libs ................. : ON
+--      with PIC enabled ............... : OFF
+--   Build pcre2grep ................... : OFF
+--   Enable JIT in pcre2grep ........... : ON
+--   Enable callouts in pcre2grep ...... : ON
+--   Enable callout fork in pcre2grep .. : ON
+--   Buffer size for pcre2grep ......... : 20480
+--   Build tests (implies pcre2test .... : OFF
+--                and pcre2grep)
+--   Link pcre2grep with libz .......... : ON
+--   Link pcre2grep with libbz2 ........ : ON
+--   Link pcre2test with libeditline ... : OFF
+--   Link pcre2test with libreadline ... : ON
+--   Support Valgrind .................. : OFF
+--   Use %zu and %td ................... : AUTO
+-- 
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: build/release
+Executing workflow step 1 of 3: configure preset "release"
+
+-- Using the multi-header code from .cache/json/include/
+-- 
+-- 
+-- PCRE2-10.46 configuration summary:
+-- 
+--   Install prefix .................... : /usr/local
+--   C compiler ........................ : /usr/bin/cc
+--   C compiler flags .................. : -O3 -DNDEBUG
+-- 
+--   Build type ........................ : Release
+--   Build 8 bit PCRE2 library ......... : ON
+--   Build 16 bit PCRE2 library ........ : OFF
+--   Build 32 bit PCRE2 library ........ : OFF
+--   Include debugging code ............ : IfDebugBuild
+--   Enable JIT compiling support ...... : OFF
+--   Use SELinux allocator in JIT ...... : IGNORE
+--   Enable Unicode support ............ : ON
+--   Newline char/sequence ............. : LF
+--   \R matches only ANYCRLF ........... : OFF
+--   \C is disabled .................... : OFF
+--   EBCDIC coding ..................... : OFF
+--   EBCDIC coding with NL=0x25 ........ : OFF
+--   Rebuild char tables ............... : OFF
+--   Internal link size ................ : 2
+--   Maximum variable lookbehind ....... : 255
+--   Parentheses nest limit ............ : 250
+--   Heap limit ........................ : 20000000
+--   Match limit ....................... : 10000000
+--   Match depth limit ................. : MATCH_LIMIT
+--   Build shared libs ................. : OFF
+--   Build static libs ................. : ON
+--      with PIC enabled ............... : OFF
+--   Build pcre2grep ................... : OFF
+--   Enable JIT in pcre2grep ........... : ON
+--   Enable callouts in pcre2grep ...... : ON
+--   Enable callout fork in pcre2grep .. : ON
+--   Buffer size for pcre2grep ......... : 20480
+--   Build tests (implies pcre2test .... : OFF
+--                and pcre2grep)
+--   Link pcre2grep with libz .......... : ON
+--   Link pcre2grep with libbz2 ........ : ON
+--   Link pcre2test with libeditline ... : OFF
+--   Link pcre2test with libreadline ... : ON
+--   Support Valgrind .................. : OFF
+--   Use %zu and %td ................... : AUTO
+-- 
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: build/release
+
+Executing workflow step 2 of 3: build preset "release"
+
+[  1%] Built target metal_kernels
+[ 51%] Built target pcre2-8-static
+[ 55%] Built target pcre2-posix-static
+[ 78%] Built target engine
+[ 85%] Built target qwen_tests
+[ 85%] Built target engine_tests
+[ 88%] Built target metal_tests
+[ 93%] Built target llm
+[100%] Built target metal_probe
+[100%] Built target metal_bench
+
+Executing workflow step 3 of 3: test preset "release"
+
+Test project build/release
+    Start 1: components
+1/2 Test #1: components .......................   Passed    0.16 sec
+    Start 2: qwen_components
+2/2 Test #2: qwen_components ..................   Passed    0.12 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.28 sec
+Executing workflow step 1 of 3: configure preset "reference"
+
+-- Using the multi-header code from build/reference/_deps/json-src/include/
+-- 
+-- 
+-- PCRE2-10.46 configuration summary:
+-- 
+--   Install prefix .................... : /usr/local
+--   C compiler ........................ : /usr/bin/cc
+--   C compiler flags .................. : -O3 -DNDEBUG
+-- 
+--   Build type ........................ : Release
+--   Build 8 bit PCRE2 library ......... : ON
+--   Build 16 bit PCRE2 library ........ : OFF
+--   Build 32 bit PCRE2 library ........ : OFF
+--   Include debugging code ............ : IfDebugBuild
+--   Enable JIT compiling support ...... : OFF
+--   Use SELinux allocator in JIT ...... : IGNORE
+--   Enable Unicode support ............ : ON
+--   Newline char/sequence ............. : LF
+--   \R matches only ANYCRLF ........... : OFF
+--   \C is disabled .................... : OFF
+--   EBCDIC coding ..................... : OFF
+--   EBCDIC coding with NL=0x25 ........ : OFF
+--   Rebuild char tables ............... : OFF
+--   Internal link size ................ : 2
+--   Maximum variable lookbehind ....... : 255
+--   Parentheses nest limit ............ : 250
+--   Heap limit ........................ : 20000000
+--   Match limit ....................... : 10000000
+--   Match depth limit ................. : MATCH_LIMIT
+--   Build shared libs ................. : OFF
+--   Build static libs ................. : ON
+--      with PIC enabled ............... : OFF
+--   Build pcre2grep ................... : OFF
+--   Enable JIT in pcre2grep ........... : ON
+--   Enable callouts in pcre2grep ...... : ON
+--   Enable callout fork in pcre2grep .. : ON
+--   Buffer size for pcre2grep ......... : 20480
+--   Build tests (implies pcre2test .... : OFF
+--                and pcre2grep)
+--   Link pcre2grep with libz .......... : ON
+--   Link pcre2grep with libbz2 ........ : ON
+--   Link pcre2test with libeditline ... : OFF
+--   Link pcre2test with libreadline ... : ON
+--   Support Valgrind .................. : OFF
+--   Use %zu and %td ................... : AUTO
+-- 
+-- Configuring done (1.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: build/reference
+
+Executing workflow step 2 of 3: build preset "reference"
+
+[  1%] Generating qwen.metallib
+[ 51%] Built target pcre2-8-static
+[ 55%] Built target pcre2-posix-static
+[ 55%] Built target metal_kernels
+[ 56%] Building CXX object CMakeFiles/engine.dir/src/safetensors.cpp.o
+[ 58%] Building CXX object CMakeFiles/engine.dir/src/tokenizer.cpp.o
+[ 60%] Building CXX object CMakeFiles/engine.dir/src/math.cpp.o
+[ 61%] Building CXX object CMakeFiles/engine.dir/src/gpt2.cpp.o
+[ 63%] Building CXX object CMakeFiles/engine.dir/src/qwen_math.cpp.o
+[ 65%] Building CXX object CMakeFiles/engine.dir/src/qwen_config.cpp.o
+[ 66%] Building CXX object CMakeFiles/engine.dir/src/qwen2.cpp.o
+[ 68%] Building CXX object CMakeFiles/engine.dir/src/sampling.cpp.o
+[ 70%] Building CXX object CMakeFiles/engine.dir/src/chat.cpp.o
+[ 71%] Building CXX object CMakeFiles/engine.dir/src/model.cpp.o
+[ 73%] Building CXX object CMakeFiles/engine.dir/src/metal/runtime.cpp.o
+[ 75%] Building CXX object CMakeFiles/engine.dir/src/metal/ops.cpp.o
+[ 76%] Building CXX object CMakeFiles/engine.dir/src/metal/qwen2_metal.cpp.o
+[ 78%] Linking CXX static library libengine.a
+[ 78%] Built target engine
+[ 80%] Building CXX object CMakeFiles/metal_tests.dir/tests/metal.cpp.o
+[ 83%] Building CXX object CMakeFiles/qwen_tests.dir/tests/qwen.cpp.o
+[ 83%] Building CXX object CMakeFiles/engine_tests.dir/tests/unit.cpp.o
+[ 85%] Building CXX object CMakeFiles/llm.dir/src/main.cpp.o
+[ 86%] Linking CXX executable engine_tests
+[ 86%] Built target engine_tests
+[ 88%] Building CXX object CMakeFiles/metal_bench.dir/bench/metal_kernels.cpp.o
+[ 90%] Linking CXX executable qwen_tests
+[ 91%] Linking CXX executable metal_tests
+[ 91%] Built target qwen_tests
+[ 91%] Built target metal_tests
+[ 93%] Building CXX object CMakeFiles/llm.dir/src/cli_generation.cpp.o
+[ 95%] Building CXX object CMakeFiles/metal_probe.dir/bench/metal_probe.cpp.o
+[ 96%] Linking CXX executable metal_probe
+[ 96%] Built target metal_probe
+[ 98%] Linking CXX executable llm
+[100%] Linking CXX executable metal_bench
+[100%] Built target llm
+[100%] Built target metal_bench
+
+Executing workflow step 3 of 3: test preset "reference"
+
+Test project build/reference
+    Start 1: components
+1/4 Test #1: components .......................   Passed    0.20 sec
+    Start 2: qwen_components
+2/4 Test #2: qwen_components ..................   Passed    0.09 sec
+    Start 3: reference
+3/4 Test #3: reference ........................   Passed   11.81 sec
+    Start 4: qwen_reference
+4/4 Test #4: qwen_reference ...................   Passed  422.28 sec
+
+100% tests passed out of 4
+
+Total Test time (real) = 434.38 sec
+Executing workflow step 1 of 3: configure preset "sanitize"
+
+-- Using the multi-header code from build/sanitize/_deps/json-src/include/
+-- 
+-- 
+-- PCRE2-10.46 configuration summary:
+-- 
+--   Install prefix .................... : /usr/local
+--   C compiler ........................ : /usr/bin/cc
+--   C compiler flags .................. : -g
+-- 
+--   Build type ........................ : Debug
+--   Build 8 bit PCRE2 library ......... : ON
+--   Build 16 bit PCRE2 library ........ : OFF
+--   Build 32 bit PCRE2 library ........ : OFF
+--   Include debugging code ............ : IfDebugBuild
+--   Enable JIT compiling support ...... : OFF
+--   Use SELinux allocator in JIT ...... : IGNORE
+--   Enable Unicode support ............ : ON
+--   Newline char/sequence ............. : LF
+--   \R matches only ANYCRLF ........... : OFF
+--   \C is disabled .................... : OFF
+--   EBCDIC coding ..................... : OFF
+--   EBCDIC coding with NL=0x25 ........ : OFF
+--   Rebuild char tables ............... : OFF
+--   Internal link size ................ : 2
+--   Maximum variable lookbehind ....... : 255
+--   Parentheses nest limit ............ : 250
+--   Heap limit ........................ : 20000000
+--   Match limit ....................... : 10000000
+--   Match depth limit ................. : MATCH_LIMIT
+--   Build shared libs ................. : OFF
+--   Build static libs ................. : ON
+--      with PIC enabled ............... : OFF
+--   Build pcre2grep ................... : OFF
+--   Enable JIT in pcre2grep ........... : ON
+--   Enable callouts in pcre2grep ...... : ON
+--   Enable callout fork in pcre2grep .. : ON
+--   Buffer size for pcre2grep ......... : 20480
+--   Build tests (implies pcre2test .... : OFF
+--                and pcre2grep)
+--   Link pcre2grep with libz .......... : ON
+--   Link pcre2grep with libbz2 ........ : ON
+--   Link pcre2test with libeditline ... : OFF
+--   Link pcre2test with libreadline ... : ON
+--   Support Valgrind .................. : OFF
+--   Use %zu and %td ................... : AUTO
+-- 
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: build/sanitize
+
+Executing workflow step 2 of 3: build preset "sanitize"
+
+[ 60%] Built target pcre2-8-static
+[ 64%] Built target pcre2-posix-static
+[ 66%] Building CXX object CMakeFiles/engine.dir/src/safetensors.cpp.o
+[ 68%] Building CXX object CMakeFiles/engine.dir/src/tokenizer.cpp.o
+[ 70%] Building CXX object CMakeFiles/engine.dir/src/math.cpp.o
+[ 72%] Building CXX object CMakeFiles/engine.dir/src/gpt2.cpp.o
+[ 74%] Building CXX object CMakeFiles/engine.dir/src/qwen_math.cpp.o
+[ 76%] Building CXX object CMakeFiles/engine.dir/src/qwen_config.cpp.o
+[ 78%] Building CXX object CMakeFiles/engine.dir/src/qwen2.cpp.o
+[ 80%] Building CXX object CMakeFiles/engine.dir/src/sampling.cpp.o
+[ 82%] Building CXX object CMakeFiles/engine.dir/src/chat.cpp.o
+[ 84%] Building CXX object CMakeFiles/engine.dir/src/model.cpp.o
+[ 86%] Linking CXX static library libengine.a
+[ 86%] Built target engine
+[ 90%] Building CXX object CMakeFiles/qwen_tests.dir/tests/qwen.cpp.o
+[ 90%] Building CXX object CMakeFiles/engine_tests.dir/tests/unit.cpp.o
+[ 92%] Building CXX object CMakeFiles/llm.dir/src/main.cpp.o
+[ 94%] Building CXX object CMakeFiles/llm.dir/src/cli_generation.cpp.o
+[ 96%] Linking CXX executable engine_tests
+[ 96%] Built target engine_tests
+[ 98%] Linking CXX executable qwen_tests
+[ 98%] Built target qwen_tests
+[100%] Linking CXX executable llm
+[100%] Built target llm
+
+Executing workflow step 3 of 3: test preset "sanitize"
+
+Test project build/sanitize
+    Start 1: components
+1/2 Test #1: components .......................   Passed    0.36 sec
+    Start 2: qwen_components
+2/2 Test #2: qwen_components ..................   Passed    0.29 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.65 sec
+{"backend":"naive_cpu","checkpoint_precision":"F32","context_capacity":1024,"kv_cache":true,"load_ms":513.010667,"peak_rss_bytes":627064832,"precision":"F32","prompt_ids":[464,3139,286,4881,318],"reduction_precision":"F64","repeats":1,"samples":[{"cache_logical_bytes":442368,"cache_tokens":6,"decode_ms":1186.5765,"elapsed_ms":5393.529209,"first_token_ms":4206.674375,"generated_ids":[262,3139],"step_ms":[4206.674375,1186.5765],"tokens_per_second":0.37081471565272467}],"sampling":{"temperature":0.0,"top_k":0,"top_p":1.0},"seed":0,"warmups":0}
+{"backend":"naive_cpu","checkpoint_precision":"BF16","context_capacity":32768,"kv_cache":true,"load_ms":7990.039333,"peak_rss_bytes":3476996096,"precision":"F32","prompt_ids":[13048],"reduction_precision":"F64","repeats":1,"samples":[{"cache_logical_bytes":49152,"cache_tokens":2,"decode_ms":4641.552084,"elapsed_ms":9466.335208,"first_token_ms":4823.958916,"generated_ids":[271,40],"step_ms":[4823.958916,4641.552084],"tokens_per_second":0.21127500305607178}],"sampling":{"temperature":0.8,"top_k":20,"top_p":0.9},"seed":18,"warmups":0}
+{"prompt_ids":[151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,27,91,318,4906,91,1784,91,8691,723,427,91,29,151645,198,151644,77091,198],"sample":{"cache_logical_bytes":0,"cache_tokens":0,"decode_ms":0.0,"elapsed_ms":0.00025,"first_token_ms":0.0,"generated_ids":[],"step_ms":[],"tokens_per_second":0.0}}
+CPU acceptance complete: native, HF references, ASan/UBSan, real-checkpoint smoke tests.
+{
+  "cases": [],
+  "cpu_reductions": "F64",
+  "error": "Metal GPU unavailable: MTLCreateSystemDefaultDevice returned null (no CPU fallback)",
+  "kernel_atol": 0.0001,
+  "kernel_rtol": 1e-05,
+  "logit_atol": 0.001,
+  "logit_rtol": 0.0001,
+  "metal_reductions": "F32",
+  "passed": false,
+  "precision": "F32"
+}

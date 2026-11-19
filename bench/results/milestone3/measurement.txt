@@ -1,0 +1,7 @@
+Measuring gpt2-short-uncached-cpu (5/8), three repeats
+{"median_tokens_per_second":11.245779966595787,"min_tokens_per_second":11.237328156670829,"max_tokens_per_second":11.246602729926963,"median_first_token_ms":59.468792,"median_decode_tokens_per_second":10.737865859530128,"peak_rss_bytes":518701056}
+Measuring qwen-short-cpu (47/64), three repeats
+{"median_tokens_per_second":2.9380947342117727,"min_tokens_per_second":2.935490357639448,"max_tokens_per_second":2.9386842947929672,"median_first_token_ms":7703.02475,"median_decode_tokens_per_second":4.473524497816084,"peak_rss_bytes":3009560576}
+Measuring qwen-long-cpu (512/128), three repeats
+{"median_tokens_per_second":1.113476526632946,"min_tokens_per_second":1.1102875165531103,"max_tokens_per_second":1.114251738119789,"median_first_token_ms":85384.619917,"median_decode_tokens_per_second":4.292421810265275,"peak_rss_bytes":3009560576}
+Measurement status: gpu_blocked_cpu_measurements_complete

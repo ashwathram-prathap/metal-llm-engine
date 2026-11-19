@@ -6,7 +6,7 @@ namespace cli {
 bool is_eos(const engine::Tokenizer& tokenizer, int id) {
     return id == tokenizer.eos() || (tokenizer.is_qwen() && id == tokenizer.special_id("<|endoftext|>"));
 }
-nlohmann::json generate(const engine::CpuModel& model, const engine::Tokenizer& tokenizer,
+nlohmann::json generate(const engine::Model& model, const engine::Tokenizer& tokenizer,
         std::vector<int>& context, engine::KVCache& cache, engine::Sampler& sampler,
         std::size_t count, bool cached, bool fixed_length, bool stream) {
     if (context.empty() || context.size() > model.positions() || count > model.positions() - context.size())
@@ -36,7 +36,7 @@ nlohmann::json generate(const engine::CpuModel& model, const engine::Tokenizer& 
         {"tokens_per_second", elapsed > 0 ? 1000.0 * static_cast<double>(generated.size()) / elapsed : 0},
         {"cache_tokens", cache.size()}, {"cache_logical_bytes", cache.bytes()}};
 }
-void chat(const engine::CpuModel& model, const engine::Tokenizer& tokenizer, engine::Sampler& sampler,
+void chat(const engine::Model& model, const engine::Tokenizer& tokenizer, engine::Sampler& sampler,
         const std::optional<std::string>& prompt, const std::string& system,
         std::size_t count, bool cached, bool json_output) {
     if (!model.is_qwen() || !tokenizer.is_qwen()) throw std::invalid_argument("chat requires a Qwen2 model and tokenizer");
@@ -44,7 +44,7 @@ void chat(const engine::CpuModel& model, const engine::Tokenizer& tokenizer, eng
     std::vector<int> history;
     const bool interactive = !prompt.has_value();
     const bool terminal = interactive && isatty(STDIN_FILENO) && !json_output;
-    if (terminal) std::cout << "Qwen CPU chat. /reset clears history; /exit quits.\n";
+    if (terminal) std::cout << "Qwen chat. /reset clears history; /exit quits.\n";
     for (;;) {
         std::string line;
         if (prompt) line = *prompt;
