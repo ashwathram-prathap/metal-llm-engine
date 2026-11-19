@@ -1,5 +1,73 @@
 # Build log
 
+## November 19, 2026 — direct Metal Qwen verified on the M5
+
+The complete milestone-3 machine acceptance command now passes. The previous
+execution environment could compile shaders but could not expose the GPU; this
+session ran the existing corrected backend on the real M5. The first external
+RoPE failure and its fix remain documented in DESIGN and LEARNING. No tolerance
+was loosened and no case was removed.
+
+The first overnight driver passed numerical checks and measurements but failed
+the expanded warning audit because urllib3 required OpenSSL and Apple's Python
+used LibreSSL. Reference setup now uses checksum-pinned Python 3.12.12 with
+OpenSSL 3.5.4 inside the repository. Existing ML package pins are unchanged; the
+new runtime's setuptools dependency is pinned. The entire driver was rerun.
+
+The clean build and full acceptance log contain **zero warnings**. All **331 native CPU checks**,
+both HF suites, sanitizers and real-checkpoint smoke tests pass. GPU acceptance
+passes **104 native comparison cases** and **519469184 logit comparisons**
+across **35 full/chunked/last-row checks**, with zero violations and zero argmax
+mismatches. These totals include repeated comparisons against CPU and HF, not
+that many distinct logits. Maximum absolute model error is **0.000622272491455**.
+All **3 greedy continuations** agree across CPU, cached/uncached Metal and HF.
+
+| Before | After |
+| --- | --- |
+| Metal acceptance and measurements blocked in the earlier execution environment. | Full GPU acceptance passes on the M5, with measured CPU/Metal workloads and a real prefill capture. |
+| Independent CPU/GPU trigonometry differed at large RoPE positions. | Shared host coefficients preserve the CPU formula; the original large-offset Q/K fixtures pass with zero error. |
+| Only CPU throughput was reportable. | Both backends produce identical fixed-length greedy IDs and have recorded timings under the same power conditions. |
+
+| Model/backend | Prompt/output | Overall tokens/s | First token (ms) | Decode tokens/s |
+| --- | ---: | ---: | ---: | ---: |
+| gpt2-short-uncached-cpu | 5/8 | 11.2819 | 59.24 | 10.7716 |
+| qwen-short-cpu | 47/64 | 2.9093 | 7776.00 | 4.4281 |
+| qwen-short-metal | 47/64 | 53.2908 | 68.05 | 55.6076 |
+| qwen-long-cpu | 512/128 | 1.1055 | 85845.94 | 4.2494 |
+| qwen-long-metal | 512/128 | 40.7439 | 781.21 | 53.8012 |
+
+Conditions: Apple M5 MacBook Air, 24 GB, macOS 27.2, AC power, Low Power Mode off
+at every observation. Qwen2.5-0.5B-Instruct revision
+`7ae557604adf67be50417f59c2c2f167def9a775`, BF16 expanded to F32, no quantization,
+F64 CPU reductions and F32 Metal reductions. Each workload uses one prompt warmup
+and three measured repeats. Loading/tokenization are excluded. First-token time
+includes prefill; decode rate covers subsequent tokens. These short runs do not
+establish thermal behavior.
+
+![CPU versus Metal throughput](bench/results/milestone3/cpu-metal.png)
+
+Rerun with `bash bench/milestone3.sh`. The selected raw evidence, power observations,
+model revisions, source/binary hashes and per-kernel table are under
+`bench/results/milestone3/`. GPU microbenchmarks use isolated warmed dispatches;
+they are not timings extracted from full inference. The programmatic capture
+bundle is retained in the ignored cache with a committed integrity inventory.
+No Xcode GUI review is claimed. Earlier blocked evidence is preserved under
+`bench/results/milestone3-blocked-20261118/`.
+
+Suggested 25-second recording: run the GPU single-turn “Say hello” demo, show the
+full PASS line, then display the CPU/Metal chart and its prompt/output lengths.
+This is a recording suggestion; nothing was recorded or published.
+
+Suggested factual post: “My C++ Qwen backend now passes the full CPU/Metal/Hugging
+Face checks on my M5 Air. The measured CPU and GPU workloads use identical prompt
+and output IDs, with power conditions and raw timings recorded. Codex wrote the
+implementation and tests; my review is in progress.” Use the table's measured
+rates if adding numbers to the post.
+
+Ashwathram's review, exercises and quizzes remain pending. Part A authorizes a
+local milestone-3 commit only; no merge or push. Milestone 4 follows only after
+this evidence is committed.
+
 ## November 18, 2026 — Metal implementation compiled; GPU acceptance blocked
 
 Milestone 3 is **not complete**. Codex implemented the direct metal-cpp Qwen path,
@@ -38,7 +106,7 @@ The historical/current timing difference does not establish a cause: milestone 1
 recorded no power state. First-token time is **59.47 ms**. Qwen CPU at 47/64
 measures **2.9381 tokens/s**, **7703.02 ms** first-token time and **4.4735 decode
 tokens/s**. The 512/128 CPU run measures **1.1135 tokens/s**, **85384.62 ms** first-token time
-and **4.2924 decode tokens/s**. The generated [summary](bench/results/milestone3/summary.md)
+and **4.2924 decode tokens/s**. The generated [summary](bench/results/milestone3-blocked-20261118/summary.md)
 retains raw-sample links and blocked Metal rows.
 
 | Model/backend | Prompt/output | Overall tokens/s | First token (ms) | Decode tokens/s |
@@ -49,14 +117,14 @@ retains raw-sample links and blocked Metal rows.
 | Qwen CPU, cached | 512/128 | 1.1135 | 85384.62 | 4.2924 |
 | Qwen Metal | 512/128 | Blocked | Blocked | Blocked |
 
-The [supplemental audit](bench/results/milestone3/audit.json) confirms the same
+The [supplemental audit](bench/results/milestone3-blocked-20261118/audit.json) confirms the same
 GPT-2 IDs, overlapping observed sample ranges and a **0.15%** difference between
 current and historical medians. Reproduce the audit with
-`ruby bench/audit_milestone3.rb bench/results/milestone3`. The audit establishes
+`ruby bench/audit_milestone3.rb bench/results/milestone3-blocked-20261118`. The audit establishes
 evidence consistency; it does not mark GPU acceptance complete.
 
 The rerunnable driver is `bash bench/milestone3.sh`, with selected evidence in
-`bench/results/milestone3/`. It preserves failed GPU reports, metadata, model
+`bench/results/milestone3-blocked-20261118/`. It preserves failed GPU reports, metadata, model
 revisions, exact prompt/output lengths, raw samples and power captures. GPU table
 entries are blocked, not zero or estimated. Per-kernel timings and a real frame
 capture must be collected and inspected before milestone 3 can be accepted.
@@ -64,7 +132,7 @@ The pinned models are unchanged: GPT-2 revision
 `607a30d783dfa663caf39e06633721c8d4cfcd7e` and Qwen revision
 `7ae557604adf67be50417f59c2c2f167def9a775`.
 
-![Recorded CPU results and blocked GPU measurements](bench/results/milestone3/cpu-metal.png)
+![Recorded CPU results and blocked GPU measurements](bench/results/milestone3-blocked-20261118/cpu-metal.png)
 
 Suggested 25-second recording: show the clean-build result and CPU acceptance
 summary, then the device-probe failure and the measured chart. Label Metal

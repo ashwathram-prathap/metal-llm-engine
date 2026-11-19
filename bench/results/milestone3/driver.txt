@@ -1,0 +1,27 @@
+Measuring gpt2-short-uncached-cpu (5/8), three repeats
+{"median_tokens_per_second":11.281905973995134,"min_tokens_per_second":11.231551294269428,"max_tokens_per_second":11.290697893914366,"median_first_token_ms":59.236542,"median_decode_tokens_per_second":10.771550795555966,"peak_rss_bytes":518586368}
+Measuring qwen-short-cpu (47/64), three repeats
+{"median_tokens_per_second":2.9092758409124513,"min_tokens_per_second":2.904235044597677,"max_tokens_per_second":2.910290560624334,"median_first_token_ms":7776.001375,"median_decode_tokens_per_second":4.428102079974506,"peak_rss_bytes":3009445888}
+Measuring qwen-short-metal (47/64), three repeats
+{"median_tokens_per_second":53.290811706492526,"min_tokens_per_second":53.06695380863704,"max_tokens_per_second":53.291077949442595,"median_first_token_ms":68.045459,"median_decode_tokens_per_second":55.607640594324714,"peak_rss_bytes":3018883072}
+Measuring qwen-long-cpu (512/128), three repeats
+{"median_tokens_per_second":1.1055185965010437,"min_tokens_per_second":1.1054600018272358,"max_tokens_per_second":1.1065413925237764,"median_first_token_ms":85845.940958,"median_decode_tokens_per_second":4.2494372537332445,"peak_rss_bytes":3009609728}
+Measuring qwen-long-metal (512/128), three repeats
+{"median_tokens_per_second":40.74387601972627,"min_tokens_per_second":40.638052345145006,"max_tokens_per_second":40.79755177308605,"median_first_token_ms":781.211417,"median_decode_tokens_per_second":53.80119004089255,"peak_rss_bytes":3018899456}
+Measurement status: measurements_complete
+{
+  "release_warning_count": 0,
+  "cpu_acceptance_passed": true,
+  "full_test_all_passed": true,
+  "native_metal_passed": true,
+  "metal_reference_passed": true,
+  "kernel_timings_measured": true,
+  "frame_capture_recorded": true,
+  "frame_capture_artifact_verified": true,
+  "frame_capture_reviewed": false,
+  "human_review": "pending",
+  "hands_on_change": "pending",
+  "quiz": "pending"
+}
+Wrote bench/runs/milestone3-verified-20261119/cpu-metal.png
+Saved evidence to bench/runs/milestone3-verified-20261119. GPU acceptance/profiling may remain blocked; see summary.json.

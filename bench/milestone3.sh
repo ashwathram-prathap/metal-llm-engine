@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+mkdir -p .cache/tmp
+export TMPDIR="$PWD/.cache/tmp/"
+export XDG_CACHE_HOME="$PWD/.cache"
 output="${1:-bench/runs/milestone3-$(date -u +%Y%m%dT%H%M%SZ)}"
 case "$output" in /*|..|../*|*/../*|*/..) printf 'Use a repo-relative output path.\n' >&2; exit 2;; esac
 if [[ -e "$output/metadata.json" || -e "$output/verification.txt" ]]; then
@@ -34,6 +37,9 @@ cp build/release/metal-kernels.json "$output/metal-kernels.json"
 for preset in release reference sanitize; do
   ruby bench/portable_log.rb "build/$preset/Testing/Temporary/LastTest.log" > "$output/$preset-tests.txt"
 done
+if rg -i 'warning:' "$output/verification.txt" "$output/"*-tests.txt; then
+  printf 'Acceptance logs have warnings; fix the cause before benchmarking.\n' >&2; exit 1
+fi
 # Attempt the independent Metal reference even when native GPU tests were blocked;
 # it saves the actual failure reason before any missing comparison is claimed.
 reference_status=0
@@ -60,6 +66,9 @@ else
   printf 'Not captured: Metal acceptance checks have not passed.\n' > "$output/capture-log.txt"
 fi
 printf '%s\n' "$capture_status" > "$output/capture-exit-code.txt"
+if [[ "$capture_status" == 0 ]]; then
+  ruby bench/inspect_metal_capture.rb "$output" > "$output/capture-inspection.txt"
+fi
 ruby bench/summarize_milestone3.rb "$output"
 xcrun swiftc -module-cache-path .cache/swift bench/chart_milestone3.swift -o .cache/chart-milestone3
 .cache/chart-milestone3 "$output"

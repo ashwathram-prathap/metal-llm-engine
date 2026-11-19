@@ -1,33 +1,36 @@
 {
   "milestone": 3,
-  "complete": false,
-  "status": "gpu_acceptance_blocked",
+  "complete": true,
+  "completion_scope": "implementation and machine verification; human review, exercise and quiz remain pending",
+  "status": "verified_human_review_pending",
   "verified": {
     "release_warning_count": 0,
     "cpu_acceptance_passed": true,
-    "full_test_all_passed": false,
-    "native_metal_passed": false,
-    "metal_reference_passed": false,
-    "kernel_timings_measured": false,
-    "frame_capture_recorded": false,
+    "full_test_all_passed": true,
+    "native_metal_passed": true,
+    "metal_reference_passed": true,
+    "kernel_timings_measured": true,
+    "frame_capture_recorded": true,
+    "frame_capture_artifact_verified": true,
     "frame_capture_reviewed": false,
     "human_review": "pending",
     "hands_on_change": "pending",
     "quiz": "pending"
   },
   "gpu_probe": {
-    "default_device_available": false,
-    "enumerated_devices": 0,
-    "error": "No Metal GPU is exposed to this process; GPU tests/benchmarks cannot execute",
-    "passed": false
+    "default_device_available": true,
+    "device": "Apple M5",
+    "enumerated_devices": 1,
+    "passed": true,
+    "unified_memory": true
   },
   "gpt2_reproduction": {
     "historical_result": "bench/results/milestone1/metadata.json",
     "historical_median_tokens_per_second": 11.229053856316485,
-    "current_median_tokens_per_second": 11.245779966595787,
-    "current_min_tokens_per_second": 11.237328156670829,
-    "current_max_tokens_per_second": 11.246602729926963,
-    "current_over_historical_ratio": 1.0014895386996379,
+    "current_median_tokens_per_second": 11.281905973995134,
+    "current_min_tokens_per_second": 11.231551294269428,
+    "current_max_tokens_per_second": 11.290697893914366,
+    "current_over_historical_ratio": 1.0047067293785326,
     "same_rate_when_rounded_to_two_decimals": false,
     "historical_median_inside_current_sample_range": false,
     "cause_of_difference": "not established; historical power and temperature were not recorded"
@@ -42,12 +45,12 @@
       "prompt_tokens": 5,
       "output_tokens": 8,
       "summary": {
-        "median_tokens_per_second": 11.245779966595787,
-        "min_tokens_per_second": 11.237328156670829,
-        "max_tokens_per_second": 11.246602729926963,
-        "median_first_token_ms": 59.468792,
-        "median_decode_tokens_per_second": 10.737865859530128,
-        "peak_rss_bytes": 518701056
+        "median_tokens_per_second": 11.281905973995134,
+        "min_tokens_per_second": 11.231551294269428,
+        "max_tokens_per_second": 11.290697893914366,
+        "median_first_token_ms": 59.236542,
+        "median_decode_tokens_per_second": 10.771550795555966,
+        "peak_rss_bytes": 518586368
       }
     },
     {
@@ -59,22 +62,30 @@
       "prompt_tokens": 47,
       "output_tokens": 64,
       "summary": {
-        "median_tokens_per_second": 2.9380947342117727,
-        "min_tokens_per_second": 2.935490357639448,
-        "max_tokens_per_second": 2.9386842947929672,
-        "median_first_token_ms": 7703.02475,
-        "median_decode_tokens_per_second": 4.473524497816084,
-        "peak_rss_bytes": 3009560576
+        "median_tokens_per_second": 2.9092758409124513,
+        "min_tokens_per_second": 2.904235044597677,
+        "max_tokens_per_second": 2.910290560624334,
+        "median_first_token_ms": 7776.001375,
+        "median_decode_tokens_per_second": 4.428102079974506,
+        "peak_rss_bytes": 3009445888
       }
     },
     {
       "name": "qwen-short-metal",
-      "status": "blocked",
-      "reason": "No Metal GPU is exposed to this process; GPU tests/benchmarks cannot execute",
+      "status": "measured",
+      "file": "qwen-short-metal.json",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
       "prompt_tokens": 47,
       "output_tokens": 64,
-      "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+      "summary": {
+        "median_tokens_per_second": 53.290811706492526,
+        "min_tokens_per_second": 53.06695380863704,
+        "max_tokens_per_second": 53.291077949442595,
+        "median_first_token_ms": 68.045459,
+        "median_decode_tokens_per_second": 55.607640594324714,
+        "peak_rss_bytes": 3018883072
+      }
     },
     {
       "name": "qwen-long-cpu",
@@ -85,22 +96,30 @@
       "prompt_tokens": 512,
       "output_tokens": 128,
       "summary": {
-        "median_tokens_per_second": 1.113476526632946,
-        "min_tokens_per_second": 1.1102875165531103,
-        "max_tokens_per_second": 1.114251738119789,
-        "median_first_token_ms": 85384.619917,
-        "median_decode_tokens_per_second": 4.292421810265275,
-        "peak_rss_bytes": 3009560576
+        "median_tokens_per_second": 1.1055185965010437,
+        "min_tokens_per_second": 1.1054600018272358,
+        "max_tokens_per_second": 1.1065413925237764,
+        "median_first_token_ms": 85845.940958,
+        "median_decode_tokens_per_second": 4.2494372537332445,
+        "peak_rss_bytes": 3009609728
       }
     },
     {
       "name": "qwen-long-metal",
-      "status": "blocked",
-      "reason": "No Metal GPU is exposed to this process; GPU tests/benchmarks cannot execute",
+      "status": "measured",
+      "file": "qwen-long-metal.json",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
       "prompt_tokens": 512,
       "output_tokens": 128,
-      "model": "Qwen/Qwen2.5-0.5B-Instruct",
-      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+      "summary": {
+        "median_tokens_per_second": 40.74387601972627,
+        "min_tokens_per_second": 40.638052345145006,
+        "max_tokens_per_second": 40.79755177308605,
+        "median_first_token_ms": 781.211417,
+        "median_decode_tokens_per_second": 53.80119004089255,
+        "peak_rss_bytes": 3018899456
+      }
     }
   ],
   "hardware": {
@@ -113,12 +132,22 @@
     "architecture": "arm64"
   },
   "initial_power": {
-    "at_utc": "2026-11-19T04:29:40Z",
-    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t76%; charging; 1:10 remaining present: true",
+    "at_utc": "2026-11-19T06:08:49Z",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
     "low_power_mode": "lowpowermode         0",
     "on_battery": false,
     "low_power_mode_enabled": false
   },
   "qwen_compared_logits_cpu_hf": 51810176,
-  "qwen_cpu_max_abs_error": 0.000675201416015625
+  "qwen_cpu_max_abs_error": 0.000675201416015625,
+  "metal_correctness": {
+    "native_cases": 104,
+    "native_compared_values": 146432,
+    "native_max_tolerance_fraction": 0.3078962635908709,
+    "logit_cases": 35,
+    "compared_logits": 519469184,
+    "max_abs_logit_error": 0.0006222724914550781,
+    "max_logit_tolerance_fraction": 0.43713511689793827,
+    "greedy_sequences": 3
+  }
 }

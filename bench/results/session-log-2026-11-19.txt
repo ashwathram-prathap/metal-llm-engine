@@ -1,0 +1,4 @@
+2026-11-19 | cwd=repo | HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_CACHE=$PWD/.cache/homebrew HOMEBREW_LOGS=$PWD/.cache/homebrew-logs brew install ripgrep
+2026-11-19 | cwd=repo | pmset -g batt; pmset -g custom; uname -m; sw_vers; sysctl -n machdep.cpu.brand_string hw.memsize; xcodebuild -version; xcrun clang --version; cmake --version
+2026-11-19 | cwd=repo | bench/milestone3.sh invokes requested pmset, system_profiler, sw_vers, uname, clang++, xcrun metal/swiftc and xcodebuild toolchain queries; all outputs/caches directed into repo.
+2026-11-19 | cwd=repo | Fresh milestone3.sh rerun after repo-local Python/OpenSSL correction; requested system/power/compiler observations repeated. No additional external installation.

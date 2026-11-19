@@ -44,6 +44,9 @@ metadata = {recorded_at_utc: Time.now.utc.iso8601, hardware: hardware, initial_p
   toolchain: {clang: capture('clang++', '--version').lines.first(3).join.strip,
               metal: capture('xcrun', 'metal', '--version').lines.first(3).join.strip,
               xcode: capture('xcodebuild', '-version'), cmake: capture('cmake', '--version').lines.first.strip,
+              reference_python: JSON.parse(capture('.venv/bin/python', '-c',
+                'import json,ssl,sys; print(json.dumps({"version":sys.version,"ssl":ssl.OPENSSL_VERSION}))')),
+              reference_packages: capture('.venv/bin/python', '-m', 'pip', 'freeze').lines.map(&:strip),
               metal_cpp: 'macOS15_iOS18, SHA256 0433df1e0ab13c2b0becbd78665071e3fa28381e9714a3fce28a497892b8a184'},
   git_parent: capture('git', 'rev-parse', 'HEAD'), source_sha256: paths.to_h { |p| [p, Digest::SHA256.file(p).hexdigest] },
   binary_sha256: [engine, 'build/release/qwen.metallib', 'build/release/metal_bench', 'build/release/metal_probe', 'build/release/metal_tests']

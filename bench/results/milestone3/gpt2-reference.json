@@ -25,7 +25,7 @@
       "max_tolerance_fraction": 0.0013655285283383754,
       "violations": 0,
       "worst_position": 0,
-      "engine_forward_ms": 41.562875,
+      "engine_forward_ms": 41.034333,
       "hf_fp32_comparison": {
         "required": true,
         "max_abs_error": 0.000225067138671875,
@@ -50,7 +50,7 @@
       "max_tolerance_fraction": 0.002019253627132557,
       "violations": 0,
       "worst_position": 3,
-      "engine_forward_ms": 144.461833,
+      "engine_forward_ms": 145.387791,
       "hf_fp32_comparison": {
         "required": true,
         "max_abs_error": 0.000308990478515625,
@@ -79,7 +79,7 @@
       "max_tolerance_fraction": 0.010530239317643592,
       "violations": 0,
       "worst_position": 0,
-      "engine_forward_ms": 246.113417,
+      "engine_forward_ms": 247.652417,
       "hf_fp32_comparison": {
         "required": true,
         "max_abs_error": 0.0004730224609375,
@@ -115,7 +115,7 @@
       "max_tolerance_fraction": 0.005862033330440606,
       "violations": 0,
       "worst_position": 3,
-      "engine_forward_ms": 423.887666,
+      "engine_forward_ms": 425.841083,
       "hf_fp32_comparison": {
         "required": true,
         "max_abs_error": 0.001190185546875,
@@ -152,7 +152,7 @@
       "max_tolerance_fraction": 0.0032023814554380894,
       "violations": 0,
       "worst_position": 15,
-      "engine_forward_ms": 449.937292,
+      "engine_forward_ms": 451.80175,
       "hf_fp32_comparison": {
         "required": true,
         "max_abs_error": 0.00020599365234375,
@@ -236,7 +236,7 @@
       "max_tolerance_fraction": 0.3321666792689312,
       "violations": 0,
       "worst_position": 27,
-      "engine_forward_ms": 1645.785458,
+      "engine_forward_ms": 1658.5465,
       "hf_fp32_comparison": {
         "required": false,
         "max_abs_error": 0.002826690673828125,

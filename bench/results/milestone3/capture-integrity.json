@@ -1,0 +1,1186 @@
+{
+  "artifact_verified": true,
+  "trace": ".cache/metal-captures/milestone3-verified-20261119.gputrace",
+  "files": [
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/39017C51B1AF24E5",
+      "bytes": 56224,
+      "sha256": "a21f466f6bb4a923da0b3a3dd92ac23892001b75d9ca80b6b6d4aecc5f095232"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-100-0",
+      "bytes": 17432576,
+      "sha256": "ddab9782914fdc37e5ba4b9cd06fd678265d5de081c2c3b7742294589b2b5e3a"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-101-0",
+      "bytes": 17432576,
+      "sha256": "2cca4084d3ca9f20871591510b77d593e7c535cf2f563c1788dd46d8e05653af"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-102-0",
+      "bytes": 17432576,
+      "sha256": "abcf38f6d4dfc34117b0ad5a8262b7510252ab84304d4431e5c26f6ff1360ead"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-105-0",
+      "bytes": 458752,
+      "sha256": "061129aeecbf7823e2865a7bd7914ec5b091b73ecdc9bc606b55f8e958017325"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-106-0",
+      "bytes": 3211264,
+      "sha256": "7beec535c5627493288186bae79b8ff5ad6471fa5d73eb81544e479cc3c53808"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-108-0",
+      "bytes": 3211264,
+      "sha256": "67c1e3a8c88d3f12fff5a9090f6b4dcce89385f447c5ab226e1ee48c5a210986"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-110-0",
+      "bytes": 458752,
+      "sha256": "2dce69d0f1ce2d943677eb0d923377f9896ecc03742b5b6f46b324268b42e480"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-112-0",
+      "bytes": 17432576,
+      "sha256": "fe4bbf11b94b46ef29f23a9957f7a59bc90480c21201bbcb5b8aba145233a405"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-113-0",
+      "bytes": 17432576,
+      "sha256": "b96dac347308edb445dad5e7944529d63471a5d80ffe6cbcb5f2f93701439e23"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-114-0",
+      "bytes": 17432576,
+      "sha256": "75601b18e7e86c351b709dd3d9442fec2520ad9f7d8a8333302b2ca6e824de1a"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-117-0",
+      "bytes": 458752,
+      "sha256": "9b92d969bec2aabcbaa45659a4990bfc1685fb3b9ad0c5cebba9ed059bc12df1"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-118-0",
+      "bytes": 3211264,
+      "sha256": "60c426f0e677e5f1210335632e4cdb6f4a590bd88e3d055f3877ef7c5af9dc3b"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-120-0",
+      "bytes": 3211264,
+      "sha256": "3b60931703ef8f8bfed0f6097b80c784a75c5177682b3017f79c5d96ab9ff322"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-122-0",
+      "bytes": 458752,
+      "sha256": "f960c047773b1cc9a406c23fda9ea924037eef81b8311f6a0404dd100a27cc4a"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-124-0",
+      "bytes": 17432576,
+      "sha256": "b7cca66a8db67195fed9c3fb96af10403fee00654826f5169c524e32832a59e1"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-125-0",
+      "bytes": 17432576,
+      "sha256": "b88448aed2496dc1406f0e54c64fc5993b18515979ee1f0d9806b9a3bfb21705"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-126-0",
+      "bytes": 17432576,
+      "sha256": "03f8086e6b31c60e531bba057d8f04eeb4ec0fe157f37ce9f8bc435e00d7f04f"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-129-0",
+      "bytes": 458752,
+      "sha256": "e9e05738af327fb884349bf822c3ebe50055dfdf5690aa982c10343ff093baca"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-130-0",
+      "bytes": 3211264,
+      "sha256": "2221b653d50e5bcc87b7400bed448bfd3f3e1bb38a8449ac397dc0db7d14f803"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-132-0",
+      "bytes": 3211264,
+      "sha256": "46212481d3e9c755c1e772652e7f3cd0c40b1b938c7356d96ead44f599f0566f"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-134-0",
+      "bytes": 458752,
+      "sha256": "fae3d74643aa13c9ba6f420cd1c4dfb20b667c8ae5df55e0dc275ae01b8ea6bd"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-136-0",
+      "bytes": 17432576,
+      "sha256": "02fcb23d32174acd14d6ea58040193de68112c37e86413cf26b3cba9ba365200"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-137-0",
+      "bytes": 17432576,
+      "sha256": "7dbbdc12b72daea9cb8da01ae1a6a37943362dbb9b6a298403183f33a64b9ce0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-138-0",
+      "bytes": 17432576,
+      "sha256": "8f32520e75453ec5e1efd84f11a7ca4b5e0a58f39907216a6e93aad658523faa"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-141-0",
+      "bytes": 458752,
+      "sha256": "8f69846894a032fc9e55261313a6547f4cf777fb1b3263d776d2d5cbbbda6133"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-142-0",
+      "bytes": 3211264,
+      "sha256": "06ac99d1fdac5cf4f4933c44c147f7d4f0d1e7c954307cf70ac9ef00d28e3349"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-144-0",
+      "bytes": 3211264,
+      "sha256": "63d34420a2021febc58307ffd28e5e4064d4060fb3e524807b99aa770115b2f5"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-146-0",
+      "bytes": 458752,
+      "sha256": "8f10b77a137e9d43aae4da37adb84079590ae8caf37bb765560e5b940f89096a"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-148-0",
+      "bytes": 17432576,
+      "sha256": "e545b2e46d02187ec2ae4527fd88bf1bdaa49b63b4c333fc5e8d3bdba6a59c58"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-149-0",
+      "bytes": 17432576,
+      "sha256": "d3aa530dfcde9d6cb130c25c37c4e21eb18e13c1cea5eb833eb3d260c10ba8b5"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-150-0",
+      "bytes": 17432576,
+      "sha256": "cd753b265b9c3dd5f81f062cf7091575cfd5880826c8653fa2a4de21f8a48668"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-153-0",
+      "bytes": 458752,
+      "sha256": "86f49732eae76047e9e19bba78e46039fd75e5bb473e8a426ee140eac1cda421"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-154-0",
+      "bytes": 3211264,
+      "sha256": "8b81cb7991bc40bff807ad6c67d334faa7789d992288c916b75eacd744b6fd27"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-156-0",
+      "bytes": 3211264,
+      "sha256": "24fd25362766cf380f24ade52b95b14eeaac0155b7343cfe412b6dbf203a448f"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-158-0",
+      "bytes": 458752,
+      "sha256": "63588d4caaaa056855d689ba7fa15254fbf51d95f10bc939688e31995f2c0d36"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-160-0",
+      "bytes": 17432576,
+      "sha256": "8ba98e639041404a8dd9d43d7c6b9985acfb09d692ad0c9f41c7f5b9cfd0e593"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-161-0",
+      "bytes": 17432576,
+      "sha256": "e54aa80fef2d95a0770f1f7edd5ec5617f5dd07bad5981703fa253229d66ef9d"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-162-0",
+      "bytes": 17432576,
+      "sha256": "17ddc17379e3261420d4a5c3fefac8db30461e27904add2aa28b571b4ed8e1ca"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-165-0",
+      "bytes": 458752,
+      "sha256": "2b7b85a0c8d77ace368bbcc9b0a31ef80eaaa670673551961cd8ee06f35f4f6e"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-166-0",
+      "bytes": 3211264,
+      "sha256": "b6ea48143c5650197e5c17b0f8994f8fe1e1fef032a6b8d77e0acc2d45a04523"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-168-0",
+      "bytes": 3211264,
+      "sha256": "a124e7554a3a7d1d2f7088b2f2cf909b7e5e761a42adceb102432cca72d4ddd1"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-170-0",
+      "bytes": 458752,
+      "sha256": "5e55d3aeecb4585a34b05bdfeac4938f7e248be7b4f8b8458850ec572fbd8c8b"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-172-0",
+      "bytes": 17432576,
+      "sha256": "0955117f1975903ac276474146c0cf254798a4cf1edc70943a11e7dcb08b7ff6"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-173-0",
+      "bytes": 17432576,
+      "sha256": "b14f0b603a2f450b0a67a1d36b0a39727a56a50b1c94f10503e9d5744dbfd73f"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-174-0",
+      "bytes": 17432576,
+      "sha256": "f080991bf20e7a6d2375646212ea16f9dae471deed49dc2ec43b9c689606f100"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-177-0",
+      "bytes": 458752,
+      "sha256": "53d219a6255c51abf125b7789783f1ed17f8470ac18a23bfb23ca3535da6ce14"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-178-0",
+      "bytes": 3211264,
+      "sha256": "41a77c0dd781dab0ac643c1fdff8bc0157b888c30cd8295de8122d8cf043119d"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-180-0",
+      "bytes": 3211264,
+      "sha256": "93d67e0337f71d0985144305a6216dc17f8b8d8fd9f02b02d644265015bef31c"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-182-0",
+      "bytes": 458752,
+      "sha256": "7e6c898549affe71b2f498207c26b3aafd51cbc994e9e96052e0475b66cb472d"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-184-0",
+      "bytes": 17432576,
+      "sha256": "fb6478912cdb5122ca4188286b3cb1a60263468caf73afcca0e56080f176e8a5"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-185-0",
+      "bytes": 17432576,
+      "sha256": "0c8c8a962007e8b8590ffa5d49611d7a6a995d0f7e309f104f52b6e8b426b45d"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-186-0",
+      "bytes": 17432576,
+      "sha256": "72e9635bb3811f919fd3adf2f729787d74f401083e890a3eeecc72cefe9aa879"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-189-0",
+      "bytes": 458752,
+      "sha256": "64eb7706fddf942471e74914ffea2b533a509c79b5984667acc4b9faf5048bd0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-190-0",
+      "bytes": 3211264,
+      "sha256": "4049c57d9b2a229965aacb9631f30b71646ee8a75ad8477fb2139056e7c536f1"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-192-0",
+      "bytes": 3211264,
+      "sha256": "2c4bc1eb4b51cc19a248662fd7197e171f10fc1d6765ed193e5bef5cbb79fdb2"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-194-0",
+      "bytes": 458752,
+      "sha256": "bf56a12a7d2d7d734bcb0a2ec94d4ed08604260cd6a6383c31351d4f4a1d531a"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-196-0",
+      "bytes": 17432576,
+      "sha256": "6e43ea3d9dbb9f625e2b0683dfb1bd0ba011f0bf2c4512bc8b5ebd5000795e04"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-197-0",
+      "bytes": 17432576,
+      "sha256": "5c9a05d77fd6c5f7ad192f468808126107842eb432f99ddba2857ca6658c9fba"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-198-0",
+      "bytes": 17432576,
+      "sha256": "05895a5ab96365a0290f588328ee0ea51a856c7bd3b69932400b95af7376ce7c"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-201-0",
+      "bytes": 458752,
+      "sha256": "3e3e01c88f096d4b5861a4d0995678345dad67d3b8180e844e9a6cd0e0695d21"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-202-0",
+      "bytes": 3211264,
+      "sha256": "009bc4736603fbda9eb6ab9c277083a72a64f4db04120764ab05d66f969f1737"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-204-0",
+      "bytes": 3211264,
+      "sha256": "06567ed7261ed05ce2de32d8c1054041a61d13bd7f7532920953bf3b619b23e5"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-206-0",
+      "bytes": 458752,
+      "sha256": "17b0e88aa247eb30e826fcfe3d7a225349c55af4cd133ce85c95fb47b6b12702"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-208-0",
+      "bytes": 17432576,
+      "sha256": "5d7c1f3bb9be63b0734f441ad15c8a2a611d43b297254d5039e6741f534021c2"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-209-0",
+      "bytes": 17432576,
+      "sha256": "c4be69d13ec2f39fef982691edd300f68a099fa8098b6e89903881593d26fedf"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-210-0",
+      "bytes": 17432576,
+      "sha256": "7d15524e8c299b86fad943c6e26820e9c629978ffb5efd38864d8b215302a694"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-213-0",
+      "bytes": 458752,
+      "sha256": "cd2eac5f5b31591c2fd44b7bd6eb976bc7ced04b071c860d41433c0ab0b5b099"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-214-0",
+      "bytes": 3211264,
+      "sha256": "bf0c73de8b0c4c882f5e7764d8bf00503360999d4eb51d4795b6d27dda64eef5"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-216-0",
+      "bytes": 3211264,
+      "sha256": "7c23ec52305cbd2b1a6d975b997a4d3a00cb602cc4cf5b3567f3503ba828ebd9"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-218-0",
+      "bytes": 458752,
+      "sha256": "6e415458d04e0cb7762464c0d78c947ad05bbcac4ed026c333eca3e59b047c86"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-220-0",
+      "bytes": 17432576,
+      "sha256": "87cc4f47e370d1c7db73eb9af8b61a6f9103e7017c633ddf5ebba7afcc91aaa0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-221-0",
+      "bytes": 17432576,
+      "sha256": "e2591e948e36e3ae12996f5e9430cfe1936d79556ae93b39aeb15712a94cf861"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-222-0",
+      "bytes": 17432576,
+      "sha256": "e1984ca02bfda010302bca2c63b1351cbe3590b903cfcc40e0439fc129e76687"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-225-0",
+      "bytes": 458752,
+      "sha256": "feb58cecb94e519ea5c7fa627276b1a1c30e26735026aa6f1adfc17168a2232a"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-226-0",
+      "bytes": 3211264,
+      "sha256": "1a992c82fd8277c9662ee4181d5089a23a0d1279031b655bd5f2cfa487b0eb40"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-228-0",
+      "bytes": 3211264,
+      "sha256": "22838ff994fe64e4466ca9eead16b9317f51eaff05438e0bafb44527fb049360"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-230-0",
+      "bytes": 458752,
+      "sha256": "0f0de6dc1a5837557a6be08884c53eb573348dfb55130f5f3e60236499e555c9"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-232-0",
+      "bytes": 17432576,
+      "sha256": "74406dabb5c07711c8d00fa9e1f9e5ebc4ee221d896fa8fe62564931499f1650"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-233-0",
+      "bytes": 17432576,
+      "sha256": "92473a0bfe24e8a76febdb4918c326d08d6af1feb34024827fd6c2908181fd98"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-234-0",
+      "bytes": 17432576,
+      "sha256": "47e36751e11297f8a202b2e624962bb360d8872573b1fd8a7413391b477bf05f"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-237-0",
+      "bytes": 458752,
+      "sha256": "d704752da5042492c37e404b500f9682a386a1d20166d6c7c8d0c0cf8d50aa1c"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-238-0",
+      "bytes": 3211264,
+      "sha256": "0305ce49447cfdfabac2b7ee311aefc58845c7cd2db96634f5225b2c4b7047f7"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-240-0",
+      "bytes": 3211264,
+      "sha256": "213f8631298f304336b141fee5b5902830219410da785d4600fd736e0ab254c1"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-242-0",
+      "bytes": 458752,
+      "sha256": "6c20222334474735e1d070b71afb98ac10a546805ac709e05f44bd238a00288b"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-244-0",
+      "bytes": 17432576,
+      "sha256": "977a29aaa69ac83c6c422b75b794fad76b630b1dbafa015978af0e5645b722db"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-245-0",
+      "bytes": 17432576,
+      "sha256": "538a20c5af73e3a7f4174b1dfc5072c299e3ff7e57fe1c6f0f98a5e13a4ce252"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-246-0",
+      "bytes": 17432576,
+      "sha256": "11cd08f8773c5ab9a4019e5721b7a5f496240894d9b72333d8d97ecc50e32ca8"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-249-0",
+      "bytes": 458752,
+      "sha256": "5069e316ca0b679a64204068bb854e45e34be2498d3d83f487b4f765b2900da4"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-250-0",
+      "bytes": 3211264,
+      "sha256": "b5cd20d5cb4da37ae09c4f49b0a864db8e7bdcd47ef108f3c8d9363cb5888a14"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-252-0",
+      "bytes": 3211264,
+      "sha256": "a903084792340108a6ee727855466fdf47d72e968d756bd6f0c0da820f1d76fa"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-254-0",
+      "bytes": 458752,
+      "sha256": "ea7e54da214560da81de20c98258e8b505f3e2f77b46a183ce9e40fd25ceeb80"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-256-0",
+      "bytes": 17432576,
+      "sha256": "dc514e407c8b7a4cf8e3681f3603b174901d283d45f1ce0e097fb13cae5fb25f"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-257-0",
+      "bytes": 17432576,
+      "sha256": "6cb697af5b46cd05e72e0d8ab905ebbc952712de93905b50efc28e47f09c3c57"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-258-0",
+      "bytes": 17432576,
+      "sha256": "aa53d4e69e84acad310b72247573c46ffe75dbd07f63f0cf6606bebb10873240"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-26-0",
+      "bytes": 544538624,
+      "sha256": "8d0ebe5b0c508d3de72e7a0baa045208358a504e18dfbbd1fe1c02fe26da7b9c"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-261-0",
+      "bytes": 458752,
+      "sha256": "b96d46fdd52388b0dae3e743a094727ce09cbee9492d88985341ed4a161009e3"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-262-0",
+      "bytes": 3211264,
+      "sha256": "bf9a17ed3df6225609fd0bb7253e360a6249e87b9ac5eeb1d9d8e9a7543c4d2e"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-264-0",
+      "bytes": 3211264,
+      "sha256": "1088ed42beb83c4764f5552cb7a0dcb42660e496c91d810169e84e86676488e8"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-266-0",
+      "bytes": 458752,
+      "sha256": "f6151e55894a4cd2c39a7b6a44773cf480734a674ef63d12248db32a56382f21"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-268-0",
+      "bytes": 17432576,
+      "sha256": "9307466d825d3d5b42e1e3402067d02d6ddd41b1932006661234c2f6724e43da"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-269-0",
+      "bytes": 17432576,
+      "sha256": "8280cd083136a5672e28b1acf969b7d26d2862ea2a1ae076c7619f3b7e9da465"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-270-0",
+      "bytes": 17432576,
+      "sha256": "b4d41b2c91c9bdba5585b9e07a587f27a5287b7f716b427135c5b45ae3c7e1ca"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-273-0",
+      "bytes": 458752,
+      "sha256": "7587d7da4626e99538b9f157caf584d5be9dfd6147522950c005f2e5abc79562"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-274-0",
+      "bytes": 3211264,
+      "sha256": "bb6c76dc604363a3a91aa746ca6f4fff02128a7f9a3da707f6b49d86883196cb"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-276-0",
+      "bytes": 3211264,
+      "sha256": "47f9b2e49b8c98339e71ad90548e541c9e92e7d73dc69bebe903a392f2ae725d"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-278-0",
+      "bytes": 458752,
+      "sha256": "321195fc952b1e2cfe574e2255a1ba86dd5c1df6874bc5cf43ecf95ed6a8ea31"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-28-0",
+      "bytes": 17432576,
+      "sha256": "8f2611a296c63d11e457cbe841f28a703e2bb6874a01fb2ba474cbd8b478a645"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-280-0",
+      "bytes": 17432576,
+      "sha256": "7471fedf0b2374dde8266e297080ee2d498a6a0ff4481814229c9a3d24d7aca7"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-281-0",
+      "bytes": 17432576,
+      "sha256": "ef0f03fe4c8d4409d50de4779709e0450637ca108f5fad15ae9f555311f84cd8"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-282-0",
+      "bytes": 17432576,
+      "sha256": "3c9c7e1588a92c9ee0442debd6f01dafba33dc1e9c3563db80473224ff2496b7"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-285-0",
+      "bytes": 458752,
+      "sha256": "16a46c3b8ef69643104206cff166b5a0869820a38acd202e142d892b607b3e14"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-286-0",
+      "bytes": 3211264,
+      "sha256": "345717d262de020c7f4ce99c11445b6d979c80c715c3ec3d670ac755663ee2f7"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-288-0",
+      "bytes": 3211264,
+      "sha256": "db096c300877f8e2974c54951891aa3efb2ecad04a28d0182548c33e0e129f62"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-29-0",
+      "bytes": 17432576,
+      "sha256": "85b49778ac4a777eb4a5a54c824197fba2ba5808fe6d94f3b0bb895f1429ead0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-290-0",
+      "bytes": 458752,
+      "sha256": "719abd9fb58b4a3e1df00f05d2941b499aae0603c13bf2faabbb267a909ea69f"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-292-0",
+      "bytes": 17432576,
+      "sha256": "4c264df49d8aa146fe9aad057aa341c6554e528280a5cfc30cbade46f2f85cbe"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-293-0",
+      "bytes": 17432576,
+      "sha256": "eea91d330b632dbad890c85faa085584183e5aecffac02175b92ee3fbdb40004"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-294-0",
+      "bytes": 17432576,
+      "sha256": "94255483eec6b3f3df1bb38c062c635e0caa7f5e413f2d94af7d4e74ffef738a"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-297-0",
+      "bytes": 458752,
+      "sha256": "a4268906a269ffbd6e36399cd18eb87f2974ffcd92d66c22a2b72190b485b765"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-298-0",
+      "bytes": 3211264,
+      "sha256": "c5fd9560f1c058ba87193ab6fb8039300480053a1447683ba5b03bd3a60dc9f9"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-30-0",
+      "bytes": 17432576,
+      "sha256": "f9b7d5492906bc93ae3d8fce98ede2dc4ce563176c02fc910371fd4172796ff7"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-300-0",
+      "bytes": 3211264,
+      "sha256": "9f55939e4bf40b86df555f3c7f55e8c53c7690110ebe4fb8263cedef4490cace"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-302-0",
+      "bytes": 458752,
+      "sha256": "46cccdb6e4fdba88968cb988c447cabea10d914ffe4e7316c1deb43e9b0e8ef5"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-304-0",
+      "bytes": 17432576,
+      "sha256": "e5bffbafd23c028c4e698bd09c3b44013eafe4390b9b7bb9a18aefb57e4d6693"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-305-0",
+      "bytes": 17432576,
+      "sha256": "f8c1ac271aac77fcd7e0a4dab8b413bbfa541e22163830cbf4a038d518dda109"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-306-0",
+      "bytes": 17432576,
+      "sha256": "00b85c9b4c661905279799cb8f459716203bd8f55dcd67ed4efabd4ff7159108"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-309-0",
+      "bytes": 458752,
+      "sha256": "2f6d3daed8226f3616e273d702bec77497b6fc7080e96f993c633023834476c6"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-310-0",
+      "bytes": 3211264,
+      "sha256": "d67d36d26ec917862c2619063ff854ed79bd1e37c90d7e129c2e4bf46e9ea243"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-312-0",
+      "bytes": 3211264,
+      "sha256": "b761f535acfedbcebf091ab360bc348e25d0b9c81ca87e3b5187bb2c02cdbb11"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-314-0",
+      "bytes": 458752,
+      "sha256": "4ffeeac10cb7158de5c3b0142a36ea8df035fb9be4d472b88cba4a20c8032b09"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-33-0",
+      "bytes": 458752,
+      "sha256": "2a0030710c882a37a6ca41aebfd9c415a85a37b7b4417374a2cf5d19b676ed78"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-34-0",
+      "bytes": 3211264,
+      "sha256": "c760294b0a47660cb7fb8ed9b49b644b4a32d1b08f58ee56d8467b4f58f1737f"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-358-0",
+      "bytes": 65536,
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-36-0",
+      "bytes": 3211264,
+      "sha256": "2cf71c6ee78fa8c28a304930fb3a53b28240876dc3daf0c6ff3e8b923d1572c9"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-369-0",
+      "bytes": 180224,
+      "sha256": "04db6bc901fd5824d01b77b0923abf5d0a1b25c8bc32dcf1d569f2b5dfe609e3"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-373-0",
+      "bytes": 32768,
+      "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-376-0",
+      "bytes": 917504,
+      "sha256": "b527dab94f6bf43c3ccbea0f804d18604204064047f4efa0f7b6d859c2d706eb"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-377-0",
+      "bytes": 131072,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-378-0",
+      "bytes": 622592,
+      "sha256": "6e97549523a55674ddcbc797eacf862d60ecf51eff7248014c1e612940053ece"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-38-0",
+      "bytes": 458752,
+      "sha256": "2b6553c0ca40b9b4c45f35e6e8873d86586adce03398ab152a67b4daf1d92bb0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-40-0",
+      "bytes": 17432576,
+      "sha256": "4acade04101cf61dbcfa2f43444818bda7b114a31e46146069331a781e3c3084"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-41-0",
+      "bytes": 17432576,
+      "sha256": "5497b79ea7744ca907f03180108a379698d77562450d6ee9560447cfa6a68b59"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-42-0",
+      "bytes": 17432576,
+      "sha256": "d75d35a1d0af25554811239458ca29eb8f0de4bf9fd214bee147a03a57b39ae0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-45-0",
+      "bytes": 458752,
+      "sha256": "b2795460263938b535c7567e8b40b842bbc4fb06b9182a893e83ee0798b7cb0e"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-46-0",
+      "bytes": 3211264,
+      "sha256": "5aea5ba3e181cff08e8e30aea79300e22e084c04253c0b4e1bcec77d19e283ef"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-48-0",
+      "bytes": 3211264,
+      "sha256": "511ee64ddda306c928f92bb3859903b2951ccadc646236535584dc98af1b72a7"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-50-0",
+      "bytes": 458752,
+      "sha256": "afbc8c3fb61fb940544b77343ef8056fc423e4865b4de4fe837ff06391e9a252"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-52-0",
+      "bytes": 17432576,
+      "sha256": "f058e3d627dc83e11a8c2958b5da29485a097b8a9ab8aab09e6721d8a1626669"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-53-0",
+      "bytes": 17432576,
+      "sha256": "855acdb2a59d3b209af93b8f4da1513956d1d01b6e4a25080144d95d15aa5ad4"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-54-0",
+      "bytes": 17432576,
+      "sha256": "08d9f3ae5397f20e5bdb33719d5cf61fdb836a1df8316f0f954edcd914fac432"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-57-0",
+      "bytes": 458752,
+      "sha256": "2e4b1093879fc900dd79ae44b361b3409a193d615abbef1469668c49b2ac32b4"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-58-0",
+      "bytes": 3211264,
+      "sha256": "1870c804cbb395b2eb6207b90d580488a1659f8fad020785035a92c7b9fe1be0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-60-0",
+      "bytes": 3211264,
+      "sha256": "46f7bf7e1965bde1f5ab59d2b5791d647a188f1005756b400f2d9fc750464692"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-62-0",
+      "bytes": 458752,
+      "sha256": "a4bedd8404473749945f319bcbd16ae68a71c18e65dec61c82479f6b813e86fd"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-64-0",
+      "bytes": 17432576,
+      "sha256": "2625fbbaf2298c7f824ba7c174799adb124f04fe4bb11337bb84b27e460db948"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-65-0",
+      "bytes": 17432576,
+      "sha256": "3969ed3d70031dbb720d4174658ce25d9ecdde187cf94ddb3e9c5e480b3e48ae"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-66-0",
+      "bytes": 17432576,
+      "sha256": "b4ae89159a9145e99d575df13f7ac7721e073c5a62ce37a3242e4e684891d3de"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-69-0",
+      "bytes": 458752,
+      "sha256": "ea90ea5b08f53d282390bdae38bfb91984ee67662c4f7cb1b299a818ede77b12"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-70-0",
+      "bytes": 3211264,
+      "sha256": "7cbd60e9e1311cb807c07e7c483861af1b88051f3de02dda35e1d3de900b927c"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-72-0",
+      "bytes": 3211264,
+      "sha256": "000ae2d2ac3f6bab426953427a70a420af9324b4204d5069e0ace284778a94b4"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-74-0",
+      "bytes": 458752,
+      "sha256": "e8b86d80f07b67002456aa5cc329d49a3d361c2061fb8e21a88270264edcbe9b"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-76-0",
+      "bytes": 17432576,
+      "sha256": "6eeacf900674292167d34f04b5e0a1f70664fe7607acb9d047d2c80ea191d4ac"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-77-0",
+      "bytes": 17432576,
+      "sha256": "84c87a47e02901e2849a1085bfda90297b02470019ada7731a31102127ceeb29"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-78-0",
+      "bytes": 17432576,
+      "sha256": "ed44da14adece385dfb12697d72eb7772f9049b7f927b4e2fe19aec2dcbc8277"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-81-0",
+      "bytes": 458752,
+      "sha256": "eb3cc61331ff9f963ca53027e0ef09241cc7bd8e0ffa26cb5d9a85cff6fb3f2a"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-82-0",
+      "bytes": 3211264,
+      "sha256": "a54a85a46eae3759100719407eb682c783acc226a27056a1f90bf0f2bb3f67e7"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-84-0",
+      "bytes": 3211264,
+      "sha256": "d1657c07c6fddd0ba4622f923288be7e2111ee16458e49a5ba158cfd3696a19d"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-86-0",
+      "bytes": 458752,
+      "sha256": "fdb34b5d85d830793cec362705a01c498cef84fee52ef4d76e58ab1ea8a130ac"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-88-0",
+      "bytes": 17432576,
+      "sha256": "e19e2b2ea49cb8a1252eb0dec1ef9da97a0c57011325e6d3cf059ec1973f9f47"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-89-0",
+      "bytes": 17432576,
+      "sha256": "8bb6e5da8bf2ee1e88369b6ad949cd4a523d86f5769a3dd79b49f2e5e12cc048"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-90-0",
+      "bytes": 17432576,
+      "sha256": "4d71e9531a9a63ebc9c3f7f8157d30d25dc1e5b49ec40460de61605b3b12c53d"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-93-0",
+      "bytes": 458752,
+      "sha256": "ca15f3914129eec6056205070f565175e247ede54953cf67f090db31b3d542b1"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-94-0",
+      "bytes": 3211264,
+      "sha256": "968a39016755770c8ced6b2495e728b89cea89274a2ca99e1363adf84a2fb916"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-96-0",
+      "bytes": 3211264,
+      "sha256": "b478bd9b5d23d2ffae9d44bd6d64eeddee9843e5026d83668a623e4f98bef131"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-98-0",
+      "bytes": 458752,
+      "sha256": "cfcf86215922f31be0a2570d6b362cfaf0e9072d31e6c2ab9a254952910e4ce4"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/capture",
+      "bytes": 443904,
+      "sha256": "cfea57671c9661370a4b50795def00b985451a0645c8b901c37f1245e5a4da95"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/delta-device-resources-0x102cb2b80",
+      "bytes": 56,
+      "sha256": "b7fce7e3f20cee4e91eb9958a7e28c2deb9ee24055654b1abe5108e429366e5d"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/device-resources-0x102cb2b80",
+      "bytes": 279196,
+      "sha256": "f19377a4441563eab1c164727987b9ab3bbb722305ac41e6a9c569180c36e3f7"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/index",
+      "bytes": 28985,
+      "sha256": "4e7df1364bcb15ed65927848eec3d7e14bf26d7b4daad9dfb7ed4f491bf0a094"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/metadata",
+      "bytes": 1143,
+      "sha256": "5151a7589b25f409d4d472a6c319451413de15aa87df35abf019fd84ad21377b"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/startup-0-platform",
+      "bytes": 76,
+      "sha256": "bd62f4ae11a605822d393c1075455e11797eabf9cef624055dbeb47c44aab2a1"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/startup-1-platform",
+      "bytes": 8,
+      "sha256": "307bca216804762e9741cc4d56a78333351e51a2b9ba29b1b623c5c07df79550"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/store0",
+      "bytes": 188092,
+      "sha256": "55f8fa414e65fe213067e531e81f37a55afd0745d52e35001dba05ca3fc537df"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/unsorted-capture",
+      "bytes": 415924,
+      "sha256": "743f797f1275cf1e33779013dc7095fdd3251066412c22193e26c7cd389dac4c"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/unused-device-resources-0x102cb2b80",
+      "bytes": 6500,
+      "sha256": "cbc77916faddfaaf6e28979862046b08fad4860452936b9a473f446817ecc4f0"
+    }
+  ],
+  "local_buffer_aliases": [
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-318-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-319-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-320-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-321-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-322-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-323-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-324-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-325-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-326-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-327-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-328-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-329-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-330-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-331-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-332-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-333-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-334-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-335-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-336-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-337-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-338-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-339-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-340-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-341-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-342-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-343-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-344-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-345-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-346-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-347-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-348-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-349-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-350-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-351-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-352-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-353-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-354-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-355-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-356-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-357-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-359-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-360-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-361-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-362-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-363-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-364-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-365-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-368-0",
+      "target": "MTLBuffer-369-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-370-0",
+      "target": "MTLBuffer-369-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-371-0",
+      "target": "MTLBuffer-369-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-372-0",
+      "target": "MTLBuffer-369-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-374-0",
+      "target": "MTLBuffer-373-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-375-0",
+      "target": "MTLBuffer-376-0"
+    }
+  ],
+  "captured_frames": 1,
+  "total_bytes": 1979214668,
+  "plist_fields": {
+    ".cache/metal-captures/milestone3-verified-20261119.gputrace/metadata": [
+      "(uuid)",
+      "DYCaptureEngine.captured_frames_count",
+      "DYCaptureEngine.launch_dictionary",
+      "DYCaptureEngine.linked_on_apex_or_later",
+      "DYCaptureSession.boundaryLess",
+      "DYCaptureSession.capture_version",
+      "DYCaptureSession.deviceId",
+      "DYCaptureSession.graphics_api",
+      "DYCaptureSession.interpose_feature_version",
+      "DYCaptureSession.interpose_patch_version",
+      "DYCaptureSession.library_link_time_versions",
+      "DYCaptureSession.nativePointerSize",
+      "DYCaptureSession.unusedBufferCount",
+      "DYCaptureSession.unusedCommandQueueCount",
+      "DYCaptureSession.unusedComputePipelineStateCount",
+      "DYCaptureSession.unusedDepthStencilStateCount",
+      "DYCaptureSession.unusedFunctionCount",
+      "DYCaptureSession.unusedLibraryCount",
+      "DYCaptureSession.unusedRenderPipelineStateCount",
+      "DYCaptureSession.unusedSamplerStateCount",
+      "DYCaptureSession.unusedTextureCount"
+    ]
+  },
+  "inspection": "nonempty capture bundle, validated sibling buffer aliases, readable property lists where present, sizes and SHA-256 inventory",
+  "xcode_gui_reviewed": false,
+  "human_review": "pending",
+  "limitation": "artifact integrity does not prove dispatch correctness; kernel/logit suites are independent",
+  "command": [
+    "ruby",
+    "bench/inspect_metal_capture.rb",
+    "bench/runs/milestone3-verified-20261119"
+  ]
+}

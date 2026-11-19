@@ -1,18 +1,18 @@
-Start testing: Nov 18 23:21 EST
+Start testing: Nov 19 00:56 EST
 ----------------------------------------------------------
 1/2 Testing: components
 1/2 Test: components
 Command: "build/release/engine_tests"
 Directory: build/release
-"components" start time: Nov 18 23:21 EST
+"components" start time: Nov 19 00:56 EST
 Output:
 ----------------------------------------------------------
 89 component checks passed
 <end of output>
-Test time =   0.16 sec
+Test time =   0.10 sec
 ----------------------------------------------------------
 Test Passed.
-"components" end time: Nov 18 23:21 EST
+"components" end time: Nov 19 00:56 EST
 "components" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -20,16 +20,16 @@ Test Passed.
 2/2 Test: qwen_components
 Command: "build/release/qwen_tests"
 Directory: build/release
-"qwen_components" start time: Nov 18 23:21 EST
+"qwen_components" start time: Nov 19 00:56 EST
 Output:
 ----------------------------------------------------------
-209 Qwen/cache/sampling checks passed
+242 Qwen/cache/sampling checks passed
 <end of output>
-Test time =   0.12 sec
+Test time =   0.11 sec
 ----------------------------------------------------------
 Test Passed.
-"qwen_components" end time: Nov 18 23:21 EST
+"qwen_components" end time: Nov 19 00:56 EST
 "qwen_components" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Nov 18 23:21 EST
+End testing: Nov 19 00:56 EST

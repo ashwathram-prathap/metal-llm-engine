@@ -2,16 +2,17 @@
 
 ## Scope and dependency boundary
 
-The current engine implements GPT-2 and Qwen2.5 inference on one CPU thread. C++20 owns file parsing,
+The current engine implements GPT-2 and Qwen2.5 inference on one CPU thread,
+plus direct Metal Qwen2.5 inference. C++20 owns file parsing,
 tokenization, model arithmetic, and generation. nlohmann/json parses JSON; PCRE2
 only performs Unicode pre-tokenization. Neither is an ML library. PyTorch and
 Transformers are isolated in `tools/reference.py`; the engine never links them.
-A direct Metal Qwen path is compiled. An external GPU run passed the model checks
-but exposed a large-position RoPE mismatch; its correction awaits a GPU rerun.
-This sandbox still has no GPU access. Quantization remains subsequent work. The sections
+A fresh November 19 full acceptance run passes on the Apple M5, including the
+large-position RoPE correction, all native Metal fixtures and Metal/CPU/HF
+comparisons. Quantization remains subsequent work. The sections
 through "Sources" record the milestone-1 design; the milestone-2 section below
 supersedes its original cache, precision-format and architecture boundaries. The
-milestone-3 section records the experimental GPU implementation and its unverified status.
+milestone-3 section records the GPU implementation and its verification contract.
 
 ## Mapped weights and ownership
 
@@ -251,14 +252,15 @@ and a different chat template before it can be supported. See the pinned metadat
 inspection in `bench/results/milestone2/next-model-inspection.json`. No 8B inference,
 quantization, Metal implementation or Qwen3 correctness claim belongs to milestone 2.
 
-## Milestone 3: direct Metal Qwen implementation, GPU verification pending
+## Milestone 3: direct Metal Qwen implementation
 
-Ashwathram's November 19 run outside the sandbox (`bench/runs/gpu-check-1.txt`)
-found an Apple M5 and passed the Metal/CPU/HF model checks and greedy agreement.
-The native suite stopped at the large-position RoPE case; the correction below
-still needs a GPU rerun. This sandbox has no GPU access. CPU remains the default
-until GPU acceptance passes. No numerical bound has been relaxed and no CPU
-reference input was removed.
+The first external GPU run exposed a large-position RoPE discrepancy. The shared
+coefficient correction below now passes the full November 19 acceptance run:
+native kernels, Metal/CPU/HF logits, chunked caches and exact greedy sequences.
+CPU remains the default for explicit backend selection. No numerical bound has
+been relaxed and no CPU reference input was removed. Results are retained under
+`bench/results/milestone3/`; the earlier blocked run is archived separately under
+`bench/results/milestone3-blocked-20261118/`.
 
 ### Explicit architecture and backend selection
 
@@ -339,8 +341,8 @@ for 256-thread groups. No implicit FMA contraction or fast-math is enabled. Meta
 reductions are F32 because Apple GPU shader arithmetic does not provide the CPU
 oracle's F64 policy. Native kernel bounds are `1e-4 + 1e-5*abs(CPU)`; model bounds
 remain `1e-3 + 1e-4*abs(reference)`. The first external run met the model bounds
-but failed one kernel case. Plausible text or shader compilation cannot replace
-passing every required check.
+but failed one kernel case; the corrected implementation passes every required
+case. Plausible text or shader compilation cannot replace those checks.
 
 ### Large-position RoPE: shared CPU coefficients (November 19 correction)
 
@@ -396,14 +398,28 @@ CPU regression tests compare tables exactly with CPU basis rotations at offsets
 tables/positions. The original GPU case retains its name, inputs, shape and bounds;
 additional cases reuse its table for KV heads. Full model/HF checks retain their
 inputs and tolerances. Shared coefficient tests establish agreement, while the
-HF suite checks the model semantics independently. GPU validation of this change
-must be run outside the sandbox; compilation and CPU tests alone cannot prove it.
+HF suite checks the model semantics independently. GPU validation now passes on
+the M5 with both large-offset Q/K rotations matching the CPU exactly. Compilation
+and CPU tests alone would not have established this.
 
 References: [RoPE](https://arxiv.org/abs/2104.09864),
 [Metal Shading Language math functions and accuracy](https://developer.apple.com/metal/Metal-Shading-Language-Specification.pdf),
 [shared resource storage](https://developer.apple.com/documentation/metal/setting-resource-storage-modes).
 
 ### Measurement and profiling contract
+
+The first overnight run passed numerical checks, both benchmarks and capture,
+but its full-log warning audit found urllib3 2 running on Apple's LibreSSL Python.
+The reference setup now defaults to a checksum-pinned standalone CPython with
+OpenSSL, downloaded into `tools/.bootstrap/` from the upstream GitHub release.
+The existing ML package pins are retained; the additional setuptools dependency
+is pinned as well. The full suite checks TLS compatibility before running, and
+the benchmark metadata records Python, SSL and installed package versions.
+Using an older urllib3 or suppressing its warning was rejected: correcting the
+runtime meets the library's declared requirements while retaining its version.
+The runtime remains separate from the C++ engine and all reference caches and
+temporary files remain inside the repository. See
+[python-build-standalone](https://github.com/astral-sh/python-build-standalone).
 
 `bench/milestone3.sh` clean-builds, checks warnings, runs the full acceptance
 command and records explicit failure status. CPU completion must be observed
@@ -423,9 +439,12 @@ on their prior outputs; input-dependent performance is not characterized.
 The RoPE microbenchmark fills its CPU coefficient table before timing, and records
 that exclusion in its JSON. End-to-end model latency includes table preparation.
 
-A programmatic Metal frame capture labels kernels and records a real prompt
-forward only after GPU correctness passes. The ignored trace path and capture
-status are recorded; inspecting it in Xcode is a separate pending step. This
-session has no capture and no GPU timing table values. Large trace artifacts are
-not committed. No installation outside the checkout, Git metadata write, commit,
-merge, push, quantization or milestone-4 work belongs to this session.
+A programmatic Metal frame capture records a real prompt forward only after GPU
+correctness passes. The trace path and command status are recorded. Run
+`ruby bench/inspect_metal_capture.rb RESULTS_DIR` to check the bundle's files,
+property lists and SHA-256 inventory, then regenerate the summary with
+`ruby bench/summarize_milestone3.rb RESULTS_DIR`. Artifact inspection and kernel
+timestamps satisfy this session's machine profiling evidence; neither is an
+Xcode GUI review. That inspection, like Ashwathram's code review, remains pending
+and is reported separately. Large trace artifacts stay in the ignored cache.
+No thermal conclusion follows from these short benchmarks.

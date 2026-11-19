@@ -1,0 +1,70 @@
+[  1%] Generating qwen.metallib
+[  5%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_auto_possess.c.o
+[  5%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/pcre2_chartables.c.o
+[  6%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_chkdint.c.o
+[  6%] Built target metal_kernels
+[  8%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_compile.c.o
+[ 10%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_compile_class.c.o
+[ 11%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_config.c.o
+[ 13%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_context.c.o
+[ 15%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_convert.c.o
+[ 16%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_dfa_match.c.o
+[ 18%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_error.c.o
+[ 20%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_extuni.c.o
+[ 21%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_find_bracket.c.o
+[ 23%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_jit_compile.c.o
+[ 25%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_maketables.c.o
+[ 26%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_match.c.o
+[ 28%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_match_data.c.o
+[ 30%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_newline.c.o
+[ 31%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_ord2utf.c.o
+[ 33%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_pattern_info.c.o
+[ 35%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_script_run.c.o
+[ 36%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_serialize.c.o
+[ 38%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_string_utils.c.o
+[ 40%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_study.c.o
+[ 41%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_substitute.c.o
+[ 43%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_substring.c.o
+[ 45%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_tables.c.o
+[ 46%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_ucd.c.o
+[ 48%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_valid_utf.c.o
+[ 50%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_xclass.c.o
+[ 51%] Linking C static library libpcre2-8.a
+[ 51%] Built target pcre2-8-static
+[ 58%] Building CXX object CMakeFiles/engine.dir/src/safetensors.cpp.o
+[ 58%] Building CXX object CMakeFiles/engine.dir/src/math.cpp.o
+[ 58%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-posix-static.dir/src/pcre2posix.c.o
+[ 58%] Building CXX object CMakeFiles/engine.dir/src/tokenizer.cpp.o
+[ 60%] Linking C static library libpcre2-posix.a
+[ 60%] Built target pcre2-posix-static
+[ 61%] Building CXX object CMakeFiles/engine.dir/src/gpt2.cpp.o
+[ 63%] Building CXX object CMakeFiles/engine.dir/src/qwen_math.cpp.o
+[ 65%] Building CXX object CMakeFiles/engine.dir/src/qwen_config.cpp.o
+[ 66%] Building CXX object CMakeFiles/engine.dir/src/qwen2.cpp.o
+[ 68%] Building CXX object CMakeFiles/engine.dir/src/sampling.cpp.o
+[ 70%] Building CXX object CMakeFiles/engine.dir/src/chat.cpp.o
+[ 71%] Building CXX object CMakeFiles/engine.dir/src/model.cpp.o
+[ 73%] Building CXX object CMakeFiles/engine.dir/src/metal/runtime.cpp.o
+[ 75%] Building CXX object CMakeFiles/engine.dir/src/metal/ops.cpp.o
+[ 76%] Building CXX object CMakeFiles/engine.dir/src/metal/qwen2_metal.cpp.o
+[ 78%] Linking CXX static library libengine.a
+[ 78%] Built target engine
+[ 85%] Building CXX object CMakeFiles/llm.dir/src/main.cpp.o
+[ 85%] Building CXX object CMakeFiles/qwen_tests.dir/tests/qwen.cpp.o
+[ 85%] Building CXX object CMakeFiles/engine_tests.dir/tests/unit.cpp.o
+[ 85%] Building CXX object CMakeFiles/metal_tests.dir/tests/metal.cpp.o
+[ 86%] Linking CXX executable engine_tests
+[ 86%] Built target engine_tests
+[ 88%] Building CXX object CMakeFiles/metal_bench.dir/bench/metal_kernels.cpp.o
+[ 90%] Linking CXX executable qwen_tests
+[ 91%] Linking CXX executable metal_tests
+[ 91%] Built target qwen_tests
+[ 91%] Built target metal_tests
+[ 93%] Building CXX object CMakeFiles/llm.dir/src/cli_generation.cpp.o
+[ 95%] Building CXX object CMakeFiles/metal_probe.dir/bench/metal_probe.cpp.o
+[ 96%] Linking CXX executable metal_probe
+[ 96%] Built target metal_probe
+[ 98%] Linking CXX executable llm
+[100%] Linking CXX executable metal_bench
+[100%] Built target llm
+[100%] Built target metal_bench

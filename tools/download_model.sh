@@ -14,7 +14,7 @@ while IFS=$'\t' read -r name expected url; do
   fi
   temporary="$(mktemp "$destination/.download.XXXXXX")"
   trap 'rm -f "$temporary"' EXIT
-  curl --fail --location --retry 3 --silent --show-error "$url" -o "$temporary"
+  curl -q --fail --location --retry 3 --silent --show-error "$url" -o "$temporary"
   actual="$(shasum -a 256 "$temporary" | cut -d ' ' -f 1)"
   if [[ "$actual" != "$expected" ]]; then
     printf 'Checksum mismatch: %s\n' "$name" >&2

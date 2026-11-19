@@ -1,7 +1,7 @@
 {
   "evidence_consistent": true,
-  "milestone_complete": false,
-  "full_test_all_passed": false,
+  "milestone_complete": true,
+  "full_test_all_passed": true,
   "hardware": {
     "chip": "Apple M5",
     "machine": "MacBook Air",
@@ -13,50 +13,78 @@
   },
   "power_observations": [
     {
-      "at_utc": "2026-11-19T04:29:40Z",
-      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t76%; charging; 1:10 remaining present: true",
+      "at_utc": "2026-11-19T06:08:49Z",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
       "low_power_mode": "lowpowermode         0",
       "on_battery": false,
       "low_power_mode_enabled": false
     },
     {
-      "at_utc": "2026-11-19T04:29:41Z",
-      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t76%; charging; 1:10 remaining present: true",
+      "at_utc": "2026-11-19T06:08:50Z",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
       "low_power_mode": "lowpowermode         0",
       "on_battery": false,
       "low_power_mode_enabled": false
     },
     {
-      "at_utc": "2026-11-19T04:29:43Z",
-      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t76%; charging; 1:10 remaining present: true",
+      "at_utc": "2026-11-19T06:08:52Z",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
       "low_power_mode": "lowpowermode         0",
       "on_battery": false,
       "low_power_mode_enabled": false
     },
     {
-      "at_utc": "2026-11-19T04:29:43Z",
-      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t76%; charging; 1:10 remaining present: true",
+      "at_utc": "2026-11-19T06:08:52Z",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
       "low_power_mode": "lowpowermode         0",
       "on_battery": false,
       "low_power_mode_enabled": false
     },
     {
-      "at_utc": "2026-11-19T04:30:56Z",
-      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t77%; charging; 1:11 remaining present: true",
+      "at_utc": "2026-11-19T06:10:06Z",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
       "low_power_mode": "lowpowermode         0",
       "on_battery": false,
       "low_power_mode_enabled": false
     },
     {
-      "at_utc": "2026-11-19T04:30:56Z",
-      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t77%; charging; 1:11 remaining present: true",
+      "at_utc": "2026-11-19T06:10:06Z",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
       "low_power_mode": "lowpowermode         0",
       "on_battery": false,
       "low_power_mode_enabled": false
     },
     {
-      "at_utc": "2026-11-19T04:38:07Z",
-      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t82%; charging; 0:55 remaining present: true",
+      "at_utc": "2026-11-19T06:10:10Z",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+      "low_power_mode": "lowpowermode         0",
+      "on_battery": false,
+      "low_power_mode_enabled": false
+    },
+    {
+      "at_utc": "2026-11-19T06:10:10Z",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+      "low_power_mode": "lowpowermode         0",
+      "on_battery": false,
+      "low_power_mode_enabled": false
+    },
+    {
+      "at_utc": "2026-11-19T06:17:24Z",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+      "low_power_mode": "lowpowermode         0",
+      "on_battery": false,
+      "low_power_mode_enabled": false
+    },
+    {
+      "at_utc": "2026-11-19T06:17:24Z",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+      "low_power_mode": "lowpowermode         0",
+      "on_battery": false,
+      "low_power_mode_enabled": false
+    },
+    {
+      "at_utc": "2026-11-19T06:17:34Z",
+      "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
       "low_power_mode": "lowpowermode         0",
       "on_battery": false,
       "low_power_mode_enabled": false
@@ -65,11 +93,11 @@
   "any_battery_power": false,
   "any_low_power_mode": false,
   "native_cpu_checks": {
-    "release": 298,
-    "sanitize": 298
+    "release": 331,
+    "sanitize": 331
   },
   "gpt2_historical_prompt_and_generated_ids_match": true,
-  "gpt2_current_minus_historical_percent": 0.148953869963786,
+  "gpt2_current_minus_historical_percent": 0.4706729378532559,
   "gpt2_observed_sample_ranges_overlap": true,
   "qwen_cpu_reference_inputs_unchanged": true,
   "source_and_binary_hashes_match": true,

@@ -1,0 +1,254 @@
+{
+  "artifact_verified": true,
+  "trace": ".cache/metal-captures/milestone3-verified-20261119.gputrace",
+  "local_buffer_aliases": [
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-318-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-319-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-320-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-321-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-322-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-323-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-324-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-325-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-326-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-327-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-328-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-329-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-330-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-331-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-332-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-333-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-334-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-335-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-336-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-337-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-338-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-339-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-340-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-341-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-342-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-343-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-344-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-345-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-346-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-347-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-348-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-349-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-350-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-351-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-352-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-353-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-354-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-355-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-356-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-357-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-359-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-360-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-361-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-362-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-363-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-364-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-365-0",
+      "target": "MTLBuffer-358-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-368-0",
+      "target": "MTLBuffer-369-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-370-0",
+      "target": "MTLBuffer-369-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-371-0",
+      "target": "MTLBuffer-369-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-372-0",
+      "target": "MTLBuffer-369-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-374-0",
+      "target": "MTLBuffer-373-0"
+    },
+    {
+      "path": ".cache/metal-captures/milestone3-verified-20261119.gputrace/MTLBuffer-375-0",
+      "target": "MTLBuffer-376-0"
+    }
+  ],
+  "captured_frames": 1,
+  "total_bytes": 1979214668,
+  "plist_fields": {
+    ".cache/metal-captures/milestone3-verified-20261119.gputrace/metadata": [
+      "(uuid)",
+      "DYCaptureEngine.captured_frames_count",
+      "DYCaptureEngine.launch_dictionary",
+      "DYCaptureEngine.linked_on_apex_or_later",
+      "DYCaptureSession.boundaryLess",
+      "DYCaptureSession.capture_version",
+      "DYCaptureSession.deviceId",
+      "DYCaptureSession.graphics_api",
+      "DYCaptureSession.interpose_feature_version",
+      "DYCaptureSession.interpose_patch_version",
+      "DYCaptureSession.library_link_time_versions",
+      "DYCaptureSession.nativePointerSize",
+      "DYCaptureSession.unusedBufferCount",
+      "DYCaptureSession.unusedCommandQueueCount",
+      "DYCaptureSession.unusedComputePipelineStateCount",
+      "DYCaptureSession.unusedDepthStencilStateCount",
+      "DYCaptureSession.unusedFunctionCount",
+      "DYCaptureSession.unusedLibraryCount",
+      "DYCaptureSession.unusedRenderPipelineStateCount",
+      "DYCaptureSession.unusedSamplerStateCount",
+      "DYCaptureSession.unusedTextureCount"
+    ]
+  },
+  "inspection": "nonempty capture bundle, validated sibling buffer aliases, readable property lists where present, sizes and SHA-256 inventory",
+  "xcode_gui_reviewed": false,
+  "human_review": "pending",
+  "limitation": "artifact integrity does not prove dispatch correctness; kernel/logit suites are independent",
+  "command": [
+    "ruby",
+    "bench/inspect_metal_capture.rb",
+    "bench/runs/milestone3-verified-20261119"
+  ]
+}

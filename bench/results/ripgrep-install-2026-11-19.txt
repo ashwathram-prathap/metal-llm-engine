@@ -1,0 +1,28 @@
+==> Downloading Homebrew API data
+✔︎ JSON API packages.arm64_golden_gate.jws.json
+==> Downloading bottle manifests
+✔︎ Bottle Manifest ripgrep (15.2.0)
+==> Would install 1 formula:
+ripgrep 15.2.0
+==> Would install 1 dependency for ripgrep:
+pcre2 10.49
+==> Fetching downloads for: ripgrep
+✔︎ Bottle Manifest pcre2 (10.49)
+✔︎ Bottle pcre2 (10.49)
+✔︎ Bottle ripgrep (15.2.0)
+==> Installing ripgrep dependency: pcre2 (10.49)
+==> Pouring pcre2--10.49.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/pcre2/10.49: 245 files, 7.3MB
+==> Installing ripgrep
+==> Pouring ripgrep--15.2.0.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/ripgrep/15.2.0: 14 files, 6.8MB
+==> Caveats
+zsh completions have been installed to:
+  /opt/homebrew/share/zsh/site-functions
+==> ripgrep
+The following ripgrep executables are shadowed by commands in /Users/user/.codex/packages/app-server-daemon/releases/0.170.0-aarch64-apple-darwin/codex-path:
+rg
+Running these by name will not invoke the version provided by Homebrew
+because the shadowing commands come earlier in your PATH.
+Disable this behaviour by setting `HOMEBREW_NO_PATH_SHADOW_CHECK=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).

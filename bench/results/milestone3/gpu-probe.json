@@ -1,6 +1,7 @@
 {
-  "default_device_available": false,
-  "enumerated_devices": 0,
-  "error": "No Metal GPU is exposed to this process; GPU tests/benchmarks cannot execute",
-  "passed": false
+  "default_device_available": true,
+  "device": "Apple M5",
+  "enumerated_devices": 1,
+  "passed": true,
+  "unified_memory": true
 }

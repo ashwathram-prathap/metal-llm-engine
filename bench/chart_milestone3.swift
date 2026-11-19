@@ -41,7 +41,9 @@ let hardware = metadata["hardware"] as! [String: Any]
 let power = metadata["initial_power"] as! [String: Any]
 let battery = (power["on_battery"] as! Bool) ? "battery" : "AC reported"
 let low = (power["low_power_mode_enabled"] as! Bool) ? "Low Power Mode on" : "Low Power Mode off"
-text("Milestone 3: measured results and open GPU checks", 48, 840, 30, true)
+let verified = summary["verified"] as! [String: Any]
+let gpuPassed = verified["full_test_all_passed"] as! Bool
+text(gpuPassed ? "Milestone 3: verified CPU and Metal measurements" : "Milestone 3: measured results and open GPU checks", 48, 840, 30, true)
 text("\(hardware["chip"]!) · \(hardware["memory"]!) · \(battery) · \(low)", 48, 803)
 text("F32 storage; CPU F64 / Metal F32 reductions. Three repeats, load excluded. No thermal claim.", 48, 773, 17)
 for (label, prefix, y) in [("Qwen2.5-0.5B · 47 prompt / 64 output tokens", "qwen-short", 590.0),

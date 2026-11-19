@@ -1,7 +1,7 @@
 {
   "name": "gpt2-short-uncached-cpu",
-  "started_at_utc": "2026-11-19T04:29:41Z",
-  "ended_at_utc": "2026-11-19T04:29:43Z",
+  "started_at_utc": "2026-11-19T06:08:50Z",
+  "ended_at_utc": "2026-11-19T06:08:52Z",
   "command": [
     "build/release/llm",
     "bench",
@@ -30,15 +30,15 @@
     "architecture": "arm64"
   },
   "power_before": {
-    "at_utc": "2026-11-19T04:29:41Z",
-    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t76%; charging; 1:10 remaining present: true",
+    "at_utc": "2026-11-19T06:08:50Z",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
     "low_power_mode": "lowpowermode         0",
     "on_battery": false,
     "low_power_mode_enabled": false
   },
   "power_after": {
-    "at_utc": "2026-11-19T04:29:43Z",
-    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t76%; charging; 1:10 remaining present: true",
+    "at_utc": "2026-11-19T06:08:52Z",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
     "low_power_mode": "lowpowermode         0",
     "on_battery": false,
     "low_power_mode_enabled": false
@@ -93,8 +93,8 @@
     "checkpoint_precision": "F32",
     "context_capacity": 1024,
     "kv_cache": false,
-    "load_ms": 26.665,
-    "peak_rss_bytes": 518701056,
+    "load_ms": 25.877,
+    "peak_rss_bytes": 518586368,
     "precision": "F32",
     "prompt_ids": [
       464,
@@ -109,9 +109,9 @@
       {
         "cache_logical_bytes": 0,
         "cache_tokens": 0,
-        "decode_ms": 652.436125,
-        "elapsed_ms": 711.913,
-        "first_token_ms": 59.471667,
+        "decode_ms": 652.6886259999999,
+        "elapsed_ms": 712.279167,
+        "first_token_ms": 59.585459,
         "generated_ids": [
           262,
           3139,
@@ -123,23 +123,23 @@
           290
         ],
         "step_ms": [
-          59.471667,
-          67.90725,
-          76.271375,
-          84.6495,
-          93.133875,
-          101.713125,
-          110.139292,
-          118.621708
+          59.585459,
+          68.171375,
+          76.780208,
+          84.85325,
+          93.588084,
+          101.537583,
+          109.737709,
+          118.020417
         ],
-        "tokens_per_second": 11.237328156670829
+        "tokens_per_second": 11.231551294269428
       },
       {
         "cache_logical_bytes": 0,
         "cache_tokens": 0,
-        "decode_ms": 651.898626,
-        "elapsed_ms": 711.377959,
-        "first_token_ms": 59.468792,
+        "decode_ms": 649.86,
+        "elapsed_ms": 709.100042,
+        "first_token_ms": 59.236542,
         "generated_ids": [
           262,
           3139,
@@ -151,23 +151,23 @@
           290
         ],
         "step_ms": [
-          59.468792,
-          67.829333,
-          76.164083,
-          84.716209,
-          93.152958,
-          101.580834,
-          110.025959,
-          118.42925
+          59.236542,
+          67.552375,
+          75.950416,
+          84.38175,
+          92.69625,
+          101.422125,
+          109.740542,
+          118.116542
         ],
-        "tokens_per_second": 11.245779966595787
+        "tokens_per_second": 11.281905973995134
       },
       {
         "cache_logical_bytes": 0,
         "cache_tokens": 0,
-        "decode_ms": 651.8630009999999,
-        "elapsed_ms": 711.325917,
-        "first_token_ms": 59.457334,
+        "decode_ms": 649.325209,
+        "elapsed_ms": 708.547875,
+        "first_token_ms": 59.218834,
         "generated_ids": [
           262,
           3139,
@@ -179,16 +179,16 @@
           290
         ],
         "step_ms": [
-          59.457334,
-          67.763917,
-          76.2855,
-          84.644959,
-          93.073916,
-          101.495209,
-          109.997125,
-          118.602375
+          59.218834,
+          67.485292,
+          75.918917,
+          84.295709,
+          92.799375,
+          101.297708,
+          109.58625,
+          117.941958
         ],
-        "tokens_per_second": 11.246602729926963
+        "tokens_per_second": 11.290697893914366
       }
     ],
     "sampling": {
@@ -200,11 +200,11 @@
     "warmups": 1
   },
   "summary": {
-    "median_tokens_per_second": 11.245779966595787,
-    "min_tokens_per_second": 11.237328156670829,
-    "max_tokens_per_second": 11.246602729926963,
-    "median_first_token_ms": 59.468792,
-    "median_decode_tokens_per_second": 10.737865859530128,
-    "peak_rss_bytes": 518701056
+    "median_tokens_per_second": 11.281905973995134,
+    "min_tokens_per_second": 11.231551294269428,
+    "max_tokens_per_second": 11.290697893914366,
+    "median_first_token_ms": 59.236542,
+    "median_decode_tokens_per_second": 10.771550795555966,
+    "peak_rss_bytes": 518586368
   }
 }

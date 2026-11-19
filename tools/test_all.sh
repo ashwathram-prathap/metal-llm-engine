@@ -4,11 +4,16 @@ cd "$(dirname "$0")/.."
 if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--cpu-only" ) ]]; then
   printf 'Usage: bash tools/test_all.sh [--cpu-only]\n' >&2; exit 2
 fi
+mkdir -p .cache/tmp
+export TMPDIR="$PWD/.cache/tmp/"
+export XDG_CACHE_HOME="$PWD/.cache"
+export PIP_CONFIG_FILE=/dev/null
 export PIP_CACHE_DIR="$PWD/.cache/pip"
 export HF_HOME="$PWD/.cache/huggingface"
 export ASAN_OPTIONS="halt_on_error=1"
 export UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1"
 if [[ ! -x .venv/bin/python ]]; then bash tools/setup_reference.sh; fi
+.venv/bin/python -c 'import ssl; assert ssl.OPENSSL_VERSION.startswith("OpenSSL ") and ssl.OPENSSL_VERSION_INFO >= (1,1,1), "Recreate .venv with bash tools/setup_reference.sh: pinned libraries require OpenSSL"'
 .venv/bin/python -m pip check
 bash tools/download_model.sh
 bash tools/download_model.sh models/qwen2.5-0.5b-instruct tools/qwen2-manifest.json

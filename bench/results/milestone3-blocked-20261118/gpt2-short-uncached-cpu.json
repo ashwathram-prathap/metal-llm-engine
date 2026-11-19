@@ -1,0 +1,210 @@
+{
+  "name": "gpt2-short-uncached-cpu",
+  "started_at_utc": "2026-11-19T04:29:41Z",
+  "ended_at_utc": "2026-11-19T04:29:43Z",
+  "command": [
+    "build/release/llm",
+    "bench",
+    "--model",
+    "models/gpt2",
+    "--backend",
+    "cpu",
+    "--prompt",
+    "The capital of France is",
+    "--max-new-tokens",
+    "8",
+    "--cache",
+    "false",
+    "--repeat",
+    "3",
+    "--warmup",
+    "1"
+  ],
+  "hardware": {
+    "chip": "Apple M5",
+    "machine": "MacBook Air",
+    "model": "Mac17,4",
+    "memory": "24 GB",
+    "cpu_topology": "proc 10:4:0:6",
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2\nBuildVersion:\t\t26B123",
+    "architecture": "arm64"
+  },
+  "power_before": {
+    "at_utc": "2026-11-19T04:29:41Z",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t76%; charging; 1:10 remaining present: true",
+    "low_power_mode": "lowpowermode         0",
+    "on_battery": false,
+    "low_power_mode_enabled": false
+  },
+  "power_after": {
+    "at_utc": "2026-11-19T04:29:43Z",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t76%; charging; 1:10 remaining present: true",
+    "low_power_mode": "lowpowermode         0",
+    "on_battery": false,
+    "low_power_mode_enabled": false
+  },
+  "model": "openai-community/gpt2",
+  "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "model_manifest": "tools/gpt2-manifest.json",
+  "model_config": {
+    "activation_function": "gelu_new",
+    "architectures": [
+      "GPT2LMHeadModel"
+    ],
+    "attn_pdrop": 0.1,
+    "bos_token_id": 50256,
+    "embd_pdrop": 0.1,
+    "eos_token_id": 50256,
+    "initializer_range": 0.02,
+    "layer_norm_epsilon": 1.0e-05,
+    "model_type": "gpt2",
+    "n_ctx": 1024,
+    "n_embd": 768,
+    "n_head": 12,
+    "n_layer": 12,
+    "n_positions": 1024,
+    "resid_pdrop": 0.1,
+    "summary_activation": null,
+    "summary_first_dropout": 0.1,
+    "summary_proj_to_labels": true,
+    "summary_type": "cls_index",
+    "summary_use_proj": true,
+    "task_specific_params": {
+      "text-generation": {
+        "do_sample": true,
+        "max_length": 50
+      }
+    },
+    "vocab_size": 50257
+  },
+  "checkpoint_precision": "F32",
+  "precision": "F32",
+  "reduction_precision": "F64",
+  "quantization": "none",
+  "backend": "cpu",
+  "prompt_tokens": 5,
+  "output_tokens": 8,
+  "kv_cache": false,
+  "warmups": 1,
+  "repeats": 3,
+  "sampling": "greedy, fixed length, ignores EOS",
+  "raw": {
+    "backend": "naive_cpu",
+    "checkpoint_precision": "F32",
+    "context_capacity": 1024,
+    "kv_cache": false,
+    "load_ms": 26.665,
+    "peak_rss_bytes": 518701056,
+    "precision": "F32",
+    "prompt_ids": [
+      464,
+      3139,
+      286,
+      4881,
+      318
+    ],
+    "reduction_precision": "F64",
+    "repeats": 3,
+    "samples": [
+      {
+        "cache_logical_bytes": 0,
+        "cache_tokens": 0,
+        "decode_ms": 652.436125,
+        "elapsed_ms": 711.913,
+        "first_token_ms": 59.471667,
+        "generated_ids": [
+          262,
+          3139,
+          286,
+          262,
+          4141,
+          2066,
+          11,
+          290
+        ],
+        "step_ms": [
+          59.471667,
+          67.90725,
+          76.271375,
+          84.6495,
+          93.133875,
+          101.713125,
+          110.139292,
+          118.621708
+        ],
+        "tokens_per_second": 11.237328156670829
+      },
+      {
+        "cache_logical_bytes": 0,
+        "cache_tokens": 0,
+        "decode_ms": 651.898626,
+        "elapsed_ms": 711.377959,
+        "first_token_ms": 59.468792,
+        "generated_ids": [
+          262,
+          3139,
+          286,
+          262,
+          4141,
+          2066,
+          11,
+          290
+        ],
+        "step_ms": [
+          59.468792,
+          67.829333,
+          76.164083,
+          84.716209,
+          93.152958,
+          101.580834,
+          110.025959,
+          118.42925
+        ],
+        "tokens_per_second": 11.245779966595787
+      },
+      {
+        "cache_logical_bytes": 0,
+        "cache_tokens": 0,
+        "decode_ms": 651.8630009999999,
+        "elapsed_ms": 711.325917,
+        "first_token_ms": 59.457334,
+        "generated_ids": [
+          262,
+          3139,
+          286,
+          262,
+          4141,
+          2066,
+          11,
+          290
+        ],
+        "step_ms": [
+          59.457334,
+          67.763917,
+          76.2855,
+          84.644959,
+          93.073916,
+          101.495209,
+          109.997125,
+          118.602375
+        ],
+        "tokens_per_second": 11.246602729926963
+      }
+    ],
+    "sampling": {
+      "temperature": 0.0,
+      "top_k": 0,
+      "top_p": 1.0
+    },
+    "seed": 0,
+    "warmups": 1
+  },
+  "summary": {
+    "median_tokens_per_second": 11.245779966595787,
+    "min_tokens_per_second": 11.237328156670829,
+    "max_tokens_per_second": 11.246602729926963,
+    "median_first_token_ms": 59.468792,
+    "median_decode_tokens_per_second": 10.737865859530128,
+    "peak_rss_bytes": 518701056
+  }
+}
