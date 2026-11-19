@@ -1,5 +1,6 @@
 #include "cli.hpp"
 #include "engine/chat.hpp"
+#include "engine/memory.hpp"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -153,11 +154,13 @@ int main(int argc, char** argv) {
             samples.push_back(cli::generate(model, tokenizer, context, cache, sampler, count, cached, benchmark, !benchmark && !json_output));
         }
         if (json_output || benchmark) std::cout << nlohmann::json{{"prompt_ids", ids}, {"load_ms", load_ms},
-            {"warmups", warmups}, {"repeats", repeats}, {"backend", model.backend() == "cpu" ? "naive_cpu" : "metal"}, {"precision", "F32"},
-            {"checkpoint_precision", model.is_qwen() ? "BF16" : "F32"}, {"reduction_precision", model.backend() == "cpu" ? "F64" : "F32"},
+            {"warmups", warmups}, {"repeats", repeats}, {"backend", model.backend() == "cpu" ? "naive_cpu" : "metal"}, {"precision", model.precision()},
+            {"checkpoint_precision", std::string(model.precision()) == "F32" ? (model.is_qwen() ? "BF16" : "F32") : model.precision()},
+            {"activation_and_cache_precision", "F32"}, {"reduction_precision", model.backend() == "cpu" ? "F64" : "F32"},
             {"kv_cache", cached}, {"context_capacity", model.positions()}, {"seed", seed},
             {"sampling", {{"temperature", sampling.temperature}, {"top_k", sampling.top_k}, {"top_p", sampling.top_p}}},
-            {"peak_rss_bytes", peak_rss_bytes()}, {"samples", samples}}.dump() << '\n';
+            {"peak_rss_bytes", peak_rss_bytes()}, {"peak_physical_footprint_bytes", engine::memory_use().peak_physical_footprint_bytes},
+            {"peak_metal_allocated_bytes", model.peak_gpu_bytes()}, {"samples", samples}}.dump() << '\n';
         else std::cout << '\n';
     } catch (const std::exception& error) {
         std::cerr << "error: " << error.what() << '\n';

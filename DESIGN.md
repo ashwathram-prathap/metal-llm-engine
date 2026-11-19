@@ -448,3 +448,153 @@ timestamps satisfy this session's machine profiling evidence; neither is an
 Xcode GUI review. That inspection, like Ashwathram's code review, remains pending
 and is reported separately. Large trace artifacts stay in the ignored cache.
 No thermal conclusion follows from these short benchmarks.
+
+## Milestone 4: packed weights and a reproducible large-model comparison
+
+### Storage and arithmetic
+
+`Q4_0` stores a row in groups of 32 weights. Each group contains one signed IEEE
+binary16 scale followed by 16 bytes of codes. The low nibbles encode positions
+0–15 and the high nibbles positions 16–31. Reconstruction is
+`weight = (code - 8) * scale`. The scale uses the first largest-magnitude signed
+weight divided by -8; codes use the unrounded F32 scale, and the stored scale
+rounds to binary16, ties to even. A partial row group pads unused codes with 8.
+The 18-byte group costs 4.5 bits per matrix weight including its scale, before
+headers, padding, norms and biases. It is not an exact four-bit memory footprint.
+
+All rank-two tensors, including embeddings and an untied output head, use the
+selected F16 or Q4_0 representation. Rank-one RMSNorm weights and attention biases
+remain F32. Activations, logits and KV cache remain F32. This simple group size
+and per-tensor policy make a precise comparison with llama.cpp's pure Q4_0
+possible. Larger groups, mixed output precision and importance-matrix or
+GPTQ/AWQ calibration were rejected for this milestone: they introduce different
+quality/memory tradeoffs and confound the baseline comparison. They are not
+implemented or credited as part of this quantizer.
+
+The converter is original C++ code. It follows the declared block representation
+and checks against the independently installed baseline; engine code does not
+link or copy ggml/llama.cpp. Packed tensors are valid safetensors U8 arrays with
+physical shape `[rows, groups, 18]`; namespaced string metadata records the format
+version and logical column count. Loader validation reconstructs `[rows, columns]`
+only after validating the offsets and packed shape. F16 uses native safetensors
+F16. Unknown formats fail explicitly.
+
+`FloatView` decodes on access for the naive CPU reference. Specialized Metal
+embedding, matvec and tiled matmul kernels decode directly from packed buffers
+inside the operation. Shared immutable weight buffers stay packed for the model
+lifetime; there is no persistent F32 unpacked GPU copy. The F16 decoder handles
+subnormals through integer bit construction so CPU and GPU do not depend on
+different half-arithmetic flush behavior. The original F32 kernels and numerical
+thresholds remain unchanged.
+
+The packed load helper accepts row and column coordinates directly. Reconstructing
+them from a flattened index introduced redundant integer division for every
+weight in an early kernel version. Passing the coordinates already known by
+matvec/matmul removes that address-calculation overhead without changing decoded
+values, operation order, quantization or tolerances. The kernel fixtures and full
+model references are rerun after this change.
+Normal half values use an exact hardware conversion after an aligned 16-bit
+load. Zero, subnormal and exceptional encodings retain explicit bit handling;
+the subnormal fixtures remain mandatory. This reduces decode work without
+introducing half-precision accumulation or an assumption about half denormals.
+
+### Loading and model choice
+
+The selected large checkpoint is `Qwen/Qwen2.5-7B-Instruct`, revision
+`a09a35458c702b33eeacc393d103063234e8bc28`, with 7,615,616,512 parameters and an
+Apache-2.0 license. This is a 7B-class run; it does not satisfy a literal claim
+that an 8B checkpoint was run. It uses the already supported Qwen2 architecture:
+28 layers, width 3584, 28 query heads, 4 KV heads, head width 128, intermediate
+width 18944 and a separate output head. The checkpoint, tokenizer, configuration
+and license checksums are in `tools/qwen7b-manifest.json`.
+
+Source shards are converted one at a time. The converter never builds the whole
+large model as F32. The engine loads the resulting single safetensors file, and
+reads packed payloads directly into shared Metal allocations. Merely mapping the
+source does not fault in a second copy of every packed weight. The unquantized
+FP16 baseline is derived from the BF16 source; F32 norms/biases and F32 arithmetic
+are preserved. A full 7B F32 runtime would exceed this laptop's practical budget
+and is not the full-precision baseline used here. Sharded source conversion is
+supported; direct sharded runtime loading is not.
+
+The benchmark quantizes **that same FP16 intermediate** in both engines. An early
+direct-BF16 Q4 conversion exposed tiny (~1e-37) embedding values: their scales
+rounded to half zero, leaving different packed codes from the baseline's prior
+FP16 rounding. The per-tensor audit detected this even though a zero scale
+reconstructs zero. The original quantizer is retained unchanged; using identical
+conversion inputs removes the pipeline discrepancy. Its diagnostic script and
+report are preserved rather than silently calling the original bytes identical.
+
+Process peak RSS and Mach physical-footprint high-water marks are both recorded.
+The runtime also samples `MTLDevice.currentAllocatedSize` immediately after every
+engine allocation, before replaced KV/scratch buffers are released. These are
+different counters, not additive components. File-backed mappings may count
+differently in RSS and footprint, especially for llama.cpp. None measures total
+system memory or proves an absence of page compression or swapping.
+
+### Correctness, quality and timing are separate checks
+
+Exhaustive half encodings, known packed bytes, malformed files, padded rows and
+the actual large-model matrix widths have native tests. Packed kernel bounds
+remain `atol=1e-4, rtol=1e-5`. New actual-model CPU/Metal/HF checks retain
+`atol=1e-3, rtol=1e-4` and require equal argmax IDs. The HF oracle independently
+decodes the packed bytes with NumPy, then executes the pinned HF Qwen2 layers in
+F32, one layer at a time. This bounds reference memory while retaining HF's
+attention/normalization/MLP implementation. A 17-token input checks full prefill,
+5-token chunks and one-token chunks; the first three tokens also check the naive
+CPU packed path. The original longer F32 CPU/HF/Metal suites remain mandatory.
+
+Those checks measure implementation error on the same weights. Quantization loss
+is measured separately: eight independent 256-token windows from a pinned
+WikiText-2 excerpt, no BOS, 255 next-token targets per window, full model vocabulary,
+F64 log-sum-exp and 2,040 total scored targets. The evaluator's NLL is also checked
+against HF logits on a short window. This sample is deliberately fixed and small;
+its perplexity is not a full WikiText-2 score or general chat-quality evaluation.
+
+The baseline is the installed llama.cpp build at
+`b1b770d90d94cad9e9ea5b993bdbc383a522fb28`. Its pinned converter and quantizer are
+used only under `tools/` and for benchmarks. `--pure`, explicit Q4_0 embedding and
+output types, and F32 K/V cache types align the precision policy. Per-tensor type,
+payload size, differing-byte count and SHA256 audits establish whether the two
+representations are actually identical. Matching nominal bit width alone is
+insufficient. Numerical kernels, warmups, sampling-time accounting and EOS
+handling can still differ; the benchmark metadata states each difference.
+llama.cpp reserves a 2048-token context while this engine grows its cache with the
+request. F32 K/V storage is checked in the baseline's logs; its internal arithmetic
+is not forced to match this engine. These distinctions also limit memory comparisons.
+
+The pinned converter labels vocabulary token 128247 (`</s>`) NORMAL, while the
+pinned llama.cpp loader reclassifies that spelling as CONTROL with a warning.
+`tools/prepare_gguf_metadata.py` records and makes that exact four-byte metadata
+normalization before load. This fixes the compatibility condition rather than
+suppressing logging. It changes no tensor, token string, merge or engine tokenizer;
+the complete benchmark prompt IDs must still agree. The baseline runtime thus
+receives the same token classification it would apply itself. This baseline-only
+metadata difference is explicitly recorded, along with GPU offload and KV types.
+
+Both implementations receive checked identical prompt token IDs and fixed output
+lengths, at 47/64 and 512/128. The long M3 prompt repeated token fragments whose
+joined text re-tokenizes differently, so M4 tokenizes the complete repeated text
+before selecting its 512-token prefix. M3's original case is retained in its
+unchanged correctness/performance evidence. llama.cpp's binary-file option
+preserves the short prompt's final newline; its ordinary file option removes it.
+
+The sustained run loads the 7B Q4 model once, warms a prompt and continuously
+starts fresh 47/64 requests for at least 600 seconds. Initial and sustained rates
+aggregate complete requests intersecting the first and last 60 seconds, with
+actual interval endpoints recorded. Rates divide generated tokens by summed request
+durations; inter-request bookkeeping is excluded. Power and `pmset -g therm` observations are
+collected during the run. No temperature or GPU clock telemetry is available in
+this evidence, so throughput changes alone do not justify thermal throttling.
+The soak follows the other measurements without an idle cooldown; its initial
+interval is not a claim about a cold machine.
+
+References: [Qwen2.5 report](https://arxiv.org/abs/2412.15115),
+[safetensors format](https://github.com/huggingface/safetensors),
+[llama.cpp baseline](https://github.com/ggml-org/llama.cpp/tree/b1b770d90d94cad9e9ea5b993bdbc383a522fb28),
+[WikiText](https://arxiv.org/abs/1609.07843).
+
+The final selected measurements and byte audits are in `bench/results/milestone4/`.
+At 47/64, Q4 measured 6.272 total tokens/s and 4.093 GiB
+peak physical footprint, versus 5.933 tokens/s and
+14.298 GiB for FP16. The baseline remained faster.

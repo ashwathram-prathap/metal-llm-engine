@@ -1,0 +1,20 @@
+{
+  "activation_and_cache_dtype": "F32",
+  "file_bytes": 15231938384,
+  "format": "F16",
+  "format_version": 1,
+  "group_size": null,
+  "matrix_parameters": 7615283200,
+  "matrix_policy": "all rank-two weights, including embedding and untied output",
+  "other_tensors": "F32",
+  "parameters": 7615616512,
+  "scale_dtype": "none",
+  "source_directory": "models/qwen2.5-7b-instruct",
+  "source_shards": [
+    "model-00001-of-00004.safetensors",
+    "model-00002-of-00004.safetensors",
+    "model-00003-of-00004.safetensors",
+    "model-00004-of-00004.safetensors"
+  ],
+  "weight_payload_bytes": 15231899648
+}

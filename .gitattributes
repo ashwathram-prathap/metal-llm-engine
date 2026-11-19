@@ -1,0 +1,4 @@
+# Preserve the checksum-pinned corpus, including its original trailing spaces.
+bench/data/wikitext-2-sample.txt whitespace=-blank-at-eol
+# Raw command captures and exact prompts retain their emitted whitespace.
+bench/results/milestone4/*.txt whitespace=-blank-at-eol,-blank-at-eof

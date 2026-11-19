@@ -1,0 +1,4 @@
+tools/.bootstrap/llama.cpp-b1b770d.tar.gz: OK
+Requirement already satisfied: sentencepiece==0.2.1 in ./.venv/lib/python3.12/site-packages (0.2.1)
+Requirement already satisfied: protobuf==4.25.8 in ./.venv/lib/python3.12/site-packages (4.25.8)
+No broken requirements found.

@@ -26,6 +26,18 @@ std::size_t Model::vocab() const {
 #endif
     return qwen_ ? qwen_->config().vocab : gpt2_->config().vocab;
 }
+const char* Model::precision() const {
+#if ENGINE_METAL
+    if (metal_) return metal_->precision();
+#endif
+    return qwen_ ? qwen_->precision() : "F32";
+}
+std::size_t Model::peak_gpu_bytes() const {
+#if ENGINE_METAL
+    if (metal_) return metal_->peak_gpu_bytes();
+#endif
+    return 0;
+}
 std::size_t Model::positions() const {
 #if ENGINE_METAL
     if (metal_) return metal_->config().positions;

@@ -2,6 +2,7 @@
 #include "engine/metal/params.h"
 using namespace metal;
 using namespace engine::metal;
+#include "packed.metal"
 
 // No fast-math or implicit multiply-add contraction. F32 reductions are explicit;
 // the unchanged CPU implementation uses F64 and is the independent oracle.

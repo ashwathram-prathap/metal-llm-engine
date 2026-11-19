@@ -1,0 +1,1 @@
+In transformer inference, the KV cache stores the key and value tensors from the previous layers, allowing the model to efficiently reuse this information in subsequent layers without recomputing it. This technique significantly speeds up inference by reducing the computational load.

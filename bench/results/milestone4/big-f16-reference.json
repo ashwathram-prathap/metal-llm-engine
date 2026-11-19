@@ -1,0 +1,177 @@
+{
+  "passed": true,
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "format": "F16",
+  "atol": 0.001,
+  "rtol": 0.0001,
+  "reference": "transformers 4.53.3 Qwen2 eager layers, CPU F32, independent NumPy dequantization",
+  "cases": [
+    {
+      "name": "cpu-cached-vs-hf",
+      "tokens": 3,
+      "ids": [
+        151644,
+        8948,
+        198
+      ],
+      "values": 456192,
+      "max_abs_error": 0.0007853507995605469,
+      "max_tolerance_fraction": 0.636310081746106,
+      "violations": 0,
+      "argmax_mismatches": 0
+    },
+    {
+      "name": "metal-chunk-17-vs-hf",
+      "tokens": 17,
+      "ids": [
+        151644,
+        8948,
+        198,
+        2610,
+        525,
+        1207,
+        16948,
+        11,
+        3465,
+        553,
+        54364,
+        14817,
+        13,
+        1446,
+        525,
+        264,
+        10950
+      ],
+      "values": 2585088,
+      "max_abs_error": 0.0008592009544372559,
+      "max_tolerance_fraction": 0.816085705983222,
+      "violations": 0,
+      "argmax_mismatches": 0
+    },
+    {
+      "name": "metal-chunk-17-vs-cpu",
+      "tokens": 3,
+      "ids": [
+        151644,
+        8948,
+        198
+      ],
+      "values": 456192,
+      "max_abs_error": 0.0007340908050537109,
+      "max_tolerance_fraction": 0.6811484069988417,
+      "violations": 0,
+      "argmax_mismatches": 0
+    },
+    {
+      "name": "metal-chunk-5-vs-hf",
+      "tokens": 17,
+      "ids": [
+        151644,
+        8948,
+        198,
+        2610,
+        525,
+        1207,
+        16948,
+        11,
+        3465,
+        553,
+        54364,
+        14817,
+        13,
+        1446,
+        525,
+        264,
+        10950
+      ],
+      "values": 2585088,
+      "max_abs_error": 0.0008592009544372559,
+      "max_tolerance_fraction": 0.816085705983222,
+      "violations": 0,
+      "argmax_mismatches": 0
+    },
+    {
+      "name": "metal-chunk-5-vs-cpu",
+      "tokens": 3,
+      "ids": [
+        151644,
+        8948,
+        198
+      ],
+      "values": 456192,
+      "max_abs_error": 0.0007340908050537109,
+      "max_tolerance_fraction": 0.6811484069988417,
+      "violations": 0,
+      "argmax_mismatches": 0
+    },
+    {
+      "name": "metal-chunk-1-vs-hf",
+      "tokens": 17,
+      "ids": [
+        151644,
+        8948,
+        198,
+        2610,
+        525,
+        1207,
+        16948,
+        11,
+        3465,
+        553,
+        54364,
+        14817,
+        13,
+        1446,
+        525,
+        264,
+        10950
+      ],
+      "values": 2585088,
+      "max_abs_error": 0.0008999109268188477,
+      "max_tolerance_fraction": 0.8547528261487816,
+      "violations": 0,
+      "argmax_mismatches": 0
+    },
+    {
+      "name": "metal-chunk-1-vs-cpu",
+      "tokens": 3,
+      "ids": [
+        151644,
+        8948,
+        198
+      ],
+      "values": 456192,
+      "max_abs_error": 7.43865966796875e-05,
+      "max_tolerance_fraction": 0.05222735603203474,
+      "violations": 0,
+      "argmax_mismatches": 0
+    }
+  ],
+  "quantization": {
+    "activation_and_cache_dtype": "F32",
+    "file_bytes": 15231938384,
+    "format": "F16",
+    "format_version": 1,
+    "group_size": null,
+    "matrix_parameters": 7615283200,
+    "matrix_policy": "all rank-two weights, including embedding and untied output",
+    "other_tensors": "F32",
+    "parameters": 7615616512,
+    "scale_dtype": "none",
+    "source_directory": "models/qwen2.5-7b-instruct",
+    "source_shards": [
+      "model-00001-of-00004.safetensors",
+      "model-00002-of-00004.safetensors",
+      "model-00003-of-00004.safetensors",
+      "model-00004-of-00004.safetensors"
+    ],
+    "weight_payload_bytes": 15231899648
+  },
+  "perplexity_metric_check": {
+    "targets": 16,
+    "engine_nll": 56.19885625093617,
+    "hf_nll": 56.19837433469718,
+    "nll_atol": 0.016
+  }
+}

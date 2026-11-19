@@ -1,0 +1,978 @@
+{
+  "machine_verification_complete": true,
+  "human_review_complete": false,
+  "exercise_complete": false,
+  "quiz_complete": false,
+  "warnings": 0,
+  "verified_reports": [
+    "reference",
+    "qwen-reference",
+    "metal-kernels",
+    "packed-kernels",
+    "metal-reference",
+    "packed-f16-reference",
+    "packed-q4_0-reference",
+    "big-f16-reference",
+    "big-q4_0-reference"
+  ],
+  "native_packed_kernel_cases": 140,
+  "all_baseline_tensor_payloads_byte_identical": true,
+  "quantization_audits": {
+    "big-f16-quantization-match.json": {
+      "tensors": 339,
+      "all_payloads_byte_identical": true,
+      "differing_bytes": 0
+    },
+    "big-q4_0-quantization-match.json": {
+      "tensors": 339,
+      "all_payloads_byte_identical": true,
+      "differing_bytes": 0
+    },
+    "small-f16-quantization-match.json": {
+      "tensors": 290,
+      "all_payloads_byte_identical": true,
+      "differing_bytes": 0
+    },
+    "small-q4_0-quantization-match.json": {
+      "tensors": 290,
+      "all_payloads_byte_identical": true,
+      "differing_bytes": 0
+    }
+  },
+  "perplexity": [
+    {
+      "model": "small",
+      "targets": 2040,
+      "fp16": 21.458055739651062,
+      "q4_0": 25.23354239095058,
+      "absolute_change": 3.7754866512995164,
+      "relative_change_percent": 17.59472851178692
+    },
+    {
+      "model": "big",
+      "targets": 2040,
+      "fp16": 13.254158672479246,
+      "q4_0": 13.552232093220388,
+      "absolute_change": 0.29807342074114196,
+      "relative_change_percent": 2.2489048766260566
+    }
+  ],
+  "benchmarks": [
+    {
+      "file": "small-f16-short-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-0.5b-instruct-f16",
+        "--ids",
+        "bench/results/milestone4/short-ids.json",
+        "--max-new-tokens",
+        "64",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:27Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:29Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "small",
+      "format": "f16",
+      "implementation": "engine",
+      "scenario": "short",
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "median_total_tokens_per_second": 82.78441949055004,
+      "median_decode_tokens_per_second": 90.44402096671571,
+      "median_first_token_ms": 76.520375,
+      "peak_physical_footprint_bytes": 1072743720,
+      "peak_rss_bytes": 1044905984,
+      "peak_metal_allocated_bytes": 995606528
+    },
+    {
+      "file": "small-f16-long-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-0.5b-instruct-f16",
+        "--ids",
+        "bench/results/milestone4/long-ids.json",
+        "--max-new-tokens",
+        "128",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:29Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:38Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "small",
+      "format": "f16",
+      "implementation": "engine",
+      "scenario": "long",
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "median_total_tokens_per_second": 54.12418922070258,
+      "median_decode_tokens_per_second": 86.27695716563342,
+      "median_first_token_ms": 894.577333,
+      "peak_physical_footprint_bytes": 1148650816,
+      "peak_rss_bytes": 1044889600,
+      "peak_metal_allocated_bytes": 1071710208
+    },
+    {
+      "file": "small-q4_0-short-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-0.5b-instruct-q4_0",
+        "--ids",
+        "bench/results/milestone4/short-ids.json",
+        "--max-new-tokens",
+        "64",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:43Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:46Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "small",
+      "format": "q4_0",
+      "implementation": "engine",
+      "scenario": "short",
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "median_total_tokens_per_second": 81.26156889372254,
+      "median_decode_tokens_per_second": 89.26056092277261,
+      "median_first_token_ms": 81.773792,
+      "peak_physical_footprint_bytes": 364823368,
+      "peak_rss_bytes": 335724544,
+      "peak_metal_allocated_bytes": 286375936
+    },
+    {
+      "file": "small-q4_0-long-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-0.5b-instruct-q4_0",
+        "--ids",
+        "bench/results/milestone4/long-ids.json",
+        "--max-new-tokens",
+        "128",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:46Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:55Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "small",
+      "format": "q4_0",
+      "implementation": "engine",
+      "scenario": "long",
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "median_total_tokens_per_second": 52.28314912200364,
+      "median_decode_tokens_per_second": 84.96511137842961,
+      "median_first_token_ms": 953.015625,
+      "peak_physical_footprint_bytes": 439157576,
+      "peak_rss_bytes": 335757312,
+      "peak_metal_allocated_bytes": 362479616
+    },
+    {
+      "label": "small",
+      "format": "q4_0",
+      "implementation": "llama.cpp",
+      "scenario": "short",
+      "file": "small-q4_0-short-llama.json",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "llama-completion",
+        "--model",
+        "models/gguf/qwen2.5-0.5b-q4_0.gguf",
+        "--binary-file",
+        "bench/results/milestone4/short-prompt.txt",
+        "--n-predict",
+        "64",
+        "--ctx-size",
+        "2048",
+        "--threads",
+        "1",
+        "--threads-batch",
+        "1",
+        "--gpu-layers",
+        "99",
+        "--cache-type-k",
+        "f32",
+        "--cache-type-v",
+        "f32",
+        "--temp",
+        "0",
+        "--seed",
+        "19",
+        "--repeat-penalty",
+        "1",
+        "--samplers",
+        "temperature",
+        "--ignore-eos",
+        "--no-conversation",
+        "--simple-io",
+        "--verbose-prompt",
+        "--no-display-prompt",
+        "--perf",
+        "--verbosity",
+        "4",
+        "--log-colors",
+        "off"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:55Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:56Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "median_total_tokens_per_second": 233.54254853306085,
+      "median_decode_tokens_per_second": 258.9928057553957,
+      "median_prefill_ms": 17.88,
+      "peak_physical_footprint_bytes": 157402168,
+      "peak_rss_bytes": 478609408
+    },
+    {
+      "label": "small",
+      "format": "q4_0",
+      "implementation": "llama.cpp",
+      "scenario": "long",
+      "file": "small-q4_0-long-llama.json",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "llama-completion",
+        "--model",
+        "models/gguf/qwen2.5-0.5b-q4_0.gguf",
+        "--binary-file",
+        "bench/results/milestone4/long-prompt.txt",
+        "--n-predict",
+        "128",
+        "--ctx-size",
+        "2048",
+        "--threads",
+        "1",
+        "--threads-batch",
+        "1",
+        "--gpu-layers",
+        "99",
+        "--cache-type-k",
+        "f32",
+        "--cache-type-v",
+        "f32",
+        "--temp",
+        "0",
+        "--seed",
+        "19",
+        "--repeat-penalty",
+        "1",
+        "--samplers",
+        "temperature",
+        "--ignore-eos",
+        "--no-conversation",
+        "--simple-io",
+        "--verbose-prompt",
+        "--no-display-prompt",
+        "--perf",
+        "--verbosity",
+        "4",
+        "--log-colors",
+        "off"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:56Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:59Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "median_total_tokens_per_second": 196.88672860395005,
+      "median_decode_tokens_per_second": 223.69788455780036,
+      "median_prefill_ms": 53.4,
+      "peak_physical_footprint_bytes": 162038840,
+      "peak_rss_bytes": 483622912
+    },
+    {
+      "file": "big-f16-short-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-7b-instruct-f16",
+        "--ids",
+        "bench/results/milestone4/short-ids.json",
+        "--max-new-tokens",
+        "64",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:01:22Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:02:01Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "big",
+      "format": "f16",
+      "implementation": "engine",
+      "scenario": "short",
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "median_total_tokens_per_second": 5.933056787221706,
+      "median_decode_tokens_per_second": 6.592354182533571,
+      "median_first_token_ms": 1230.464833,
+      "peak_physical_footprint_bytes": 15351835904,
+      "peak_rss_bytes": 9909387264,
+      "peak_metal_allocated_bytes": 15258976256
+    },
+    {
+      "file": "big-f16-long-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-7b-instruct-f16",
+        "--ids",
+        "bench/results/milestone4/long-ids.json",
+        "--max-new-tokens",
+        "128",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:02:01Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:04:06Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "big",
+      "format": "f16",
+      "implementation": "engine",
+      "scenario": "long",
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "median_total_tokens_per_second": 3.710478516655346,
+      "median_decode_tokens_per_second": 6.490589385088834,
+      "median_first_token_ms": 14936.292,
+      "peak_physical_footprint_bytes": 15639588072,
+      "peak_rss_bytes": 9703702528,
+      "peak_metal_allocated_bytes": 15555395584
+    },
+    {
+      "file": "big-q4_0-short-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-7b-instruct-q4_0",
+        "--ids",
+        "bench/results/milestone4/short-ids.json",
+        "--max-new-tokens",
+        "64",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:05:18Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:05:50Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "big",
+      "format": "q4_0",
+      "implementation": "engine",
+      "scenario": "short",
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "median_total_tokens_per_second": 6.272025410383395,
+      "median_decode_tokens_per_second": 7.126453909178476,
+      "median_first_token_ms": 1367.063416,
+      "peak_physical_footprint_bytes": 4394716808,
+      "peak_rss_bytes": 4343234560,
+      "peak_metal_allocated_bytes": 4312006656
+    },
+    {
+      "file": "big-q4_0-long-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-7b-instruct-q4_0",
+        "--ids",
+        "bench/results/milestone4/long-ids.json",
+        "--max-new-tokens",
+        "128",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:05:50Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:07:48Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "big",
+      "format": "q4_0",
+      "implementation": "engine",
+      "scenario": "long",
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "median_total_tokens_per_second": 3.793672974453154,
+      "median_decode_tokens_per_second": 6.985649419780606,
+      "median_first_token_ms": 15560.246625,
+      "peak_physical_footprint_bytes": 4687318712,
+      "peak_rss_bytes": 4343185408,
+      "peak_metal_allocated_bytes": 4608425984
+    },
+    {
+      "label": "big",
+      "format": "q4_0",
+      "implementation": "llama.cpp",
+      "scenario": "short",
+      "file": "big-q4_0-short-llama.json",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "llama-completion",
+        "--model",
+        "models/gguf/qwen2.5-7b-q4_0.gguf",
+        "--binary-file",
+        "bench/results/milestone4/short-prompt.txt",
+        "--n-predict",
+        "64",
+        "--ctx-size",
+        "2048",
+        "--threads",
+        "1",
+        "--threads-batch",
+        "1",
+        "--gpu-layers",
+        "99",
+        "--cache-type-k",
+        "f32",
+        "--cache-type-v",
+        "f32",
+        "--temp",
+        "0",
+        "--seed",
+        "19",
+        "--repeat-penalty",
+        "1",
+        "--samplers",
+        "temperature",
+        "--ignore-eos",
+        "--no-conversation",
+        "--simple-io",
+        "--verbose-prompt",
+        "--no-display-prompt",
+        "--perf",
+        "--verbosity",
+        "4",
+        "--log-colors",
+        "off"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:07:48Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:07:57Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "median_total_tokens_per_second": 25.851065548608084,
+      "median_decode_tokens_per_second": 27.448947136813395,
+      "median_prefill_ms": 166.12,
+      "peak_physical_footprint_bytes": 345559072,
+      "peak_rss_bytes": 4672487424
+    },
+    {
+      "label": "big",
+      "format": "q4_0",
+      "implementation": "llama.cpp",
+      "scenario": "long",
+      "file": "big-q4_0-long-llama.json",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "llama-completion",
+        "--model",
+        "models/gguf/qwen2.5-7b-q4_0.gguf",
+        "--binary-file",
+        "bench/results/milestone4/long-prompt.txt",
+        "--n-predict",
+        "128",
+        "--ctx-size",
+        "2048",
+        "--threads",
+        "1",
+        "--threads-batch",
+        "1",
+        "--gpu-layers",
+        "99",
+        "--cache-type-k",
+        "f32",
+        "--cache-type-v",
+        "f32",
+        "--temp",
+        "0",
+        "--seed",
+        "19",
+        "--repeat-penalty",
+        "1",
+        "--samplers",
+        "temperature",
+        "--ignore-eos",
+        "--no-conversation",
+        "--simple-io",
+        "--verbose-prompt",
+        "--no-display-prompt",
+        "--perf",
+        "--verbosity",
+        "4",
+        "--log-colors",
+        "off"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:07:57Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:08:17Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "median_total_tokens_per_second": 21.046020082506978,
+      "median_decode_tokens_per_second": 24.1584030344476,
+      "median_prefill_ms": 796.72,
+      "peak_physical_footprint_bytes": 359829512,
+      "peak_rss_bytes": 4685774848
+    }
+  ],
+  "soak": {
+    "command": [
+      "build/release/llm_eval",
+      "soak",
+      "--model",
+      "models/qwen2.5-7b-instruct-q4_0",
+      "--ids",
+      "bench/results/milestone4/short-ids.json",
+      "--seconds",
+      "600",
+      "--output-tokens",
+      "64"
+    ],
+    "elapsed_ms": 602688.428417,
+    "repeats": 58,
+    "initial": {
+      "requests": 6,
+      "total_tokens_per_second": 6.195971603309216,
+      "decode_tokens_per_second": 7.053523431162176,
+      "interval_start_ms": 0.000459,
+      "interval_end_ms": 61976.567459
+    },
+    "sustained": {
+      "requests": 6,
+      "total_tokens_per_second": 6.270003802374248,
+      "decode_tokens_per_second": 7.128104824655004,
+      "interval_start_ms": 541443.170209,
+      "interval_end_ms": 602688.2035
+    },
+    "interval_policy": "include complete requests intersecting first/last 60 seconds; report actual interval endpoints",
+    "initial_condition": "starts after the preceding benchmarks, with one prompt warmup and no idle cooldown; initial does not mean a cold laptop",
+    "memory": {
+      "peak_metal_allocated_bytes": 4312006656,
+      "peak_physical_footprint_bytes": 4403613320,
+      "peak_rss_bytes": 4343234560,
+      "physical_footprint_bytes": 4390309512
+    },
+    "thermal_observations": [
+      {
+        "at_utc": "2026-11-19T08:08:17Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:08:17Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:08:50Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:08:50Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:09:21Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:09:21Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:09:52Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:09:52Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:10:23Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:10:23Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:10:56Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:10:56Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:11:28Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:11:28Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:12:01Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:12:01Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:12:32Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:12:32Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:13:05Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:13:05Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:13:36Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:13:36Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:14:07Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:14:07Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:14:37Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:14:37Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:15:08Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:15:08Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:15:38Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:15:38Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:16:09Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:16:09Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:16:39Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:16:40Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:17:10Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:17:10Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:17:41Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:17:41Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:18:11Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:18:11Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      },
+      {
+        "at_utc": "2026-11-19T08:18:22Z",
+        "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "power": {
+          "at_utc": "2026-11-19T08:18:22Z",
+          "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+          "low_power_mode": "lowpowermode         0",
+          "on_ac": true,
+          "low_power_mode_off": true
+        }
+      }
+    ],
+    "thermal_throttling_claimed": false,
+    "thermal_note": "Throughput and pmset observations only. No temperature or GPU-frequency telemetry was collected; speed changes alone do not establish thermal throttling."
+  },
+  "limitations": [
+    "7B-class checkpoint has 7,615,616,512 parameters; no 8B checkpoint is claimed",
+    "perplexity uses 2,040 scored targets from a pinned small sample, not the full benchmark",
+    "no temperature or GPU frequency telemetry; no thermal throttling claim",
+    "baseline timing, warmup and EOS-policy differences are documented in metadata.json",
+    "Xcode GUI review, hosted CI and all human review/exercises/quizzes remain pending"
+  ]
+}

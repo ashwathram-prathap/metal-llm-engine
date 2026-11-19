@@ -12,6 +12,13 @@ void fits(const Buffer& b, std::size_t count) {
 }
 std::size_t elements(std::size_t a, std::size_t b) { const auto n = product(a, b); (void)u32(n); return n; }
 std::size_t groups(std::size_t n, std::size_t width = 256) { return (n + width - 1) / width; }
+void weight_fits(const Buffer& weights, std::size_t rows, std::size_t width, WeightStorage storage) {
+    const auto count = elements(rows, width);
+    if (storage == WeightStorage::f32) { fits(weights, count); return; }
+    const auto bytes = storage == WeightStorage::f16 ? product(count, 2) : product(rows, q4_row_bytes(width));
+    (void)u32(bytes); // Packed kernels also use uint for byte offsets.
+    if (!bytes || bytes > product(weights.size(), sizeof(float))) throw std::invalid_argument("packed Metal weight size mismatch");
+}
 template<class Params, std::size_t N>
 void run(Batch& batch, const char* name, const std::array<Buffer, N>& buffers, const Params& params,
          MTL::Size grid, MTL::Size block = {256, 1, 1}) {
@@ -23,21 +30,24 @@ AttentionParams attention_params(std::size_t rows, std::size_t heads, std::size_
     return {u32(rows), u32(heads), u32(kv_heads), u32(dim), u32(offset), u32(offset + rows)};
 }
 }
-void embedding(Batch& b, const Buffer& weights, const Buffer& ids, const Buffer& x, std::size_t rows, std::size_t width) {
-    fits(ids, rows); fits(x, elements(rows, width)); fits(weights, width);
-    run(b, "embedding", std::array{weights, ids, x}, EmbeddingParams{u32(rows * width), u32(width)}, {groups(rows * width), 1, 1});
+void embedding(Batch& b, const Buffer& weights, const Buffer& ids, const Buffer& x, std::size_t rows, std::size_t width, WeightStorage storage) {
+    fits(ids, rows); fits(x, elements(rows, width)); weight_fits(weights, 1, width, storage);
+    const auto* name = storage == WeightStorage::f32 ? "embedding" : (storage == WeightStorage::f16 ? "embedding_f16" : "embedding_q4");
+    run(b, name, std::array{weights, ids, x}, EmbeddingParams{u32(rows * width), u32(width)}, {groups(rows * width), 1, 1});
 }
 void linear(Batch& b, const Buffer& x, const Buffer& weights, const Buffer* bias, const Buffer& y,
-            std::size_t rows, std::size_t in, std::size_t out, std::size_t x_offset) {
+            std::size_t rows, std::size_t in, std::size_t out, std::size_t x_offset, WeightStorage storage) {
     const auto count = elements(rows, in);
     if (x_offset > x.size() || count > x.size() - x_offset) throw std::invalid_argument("Metal linear input offset");
-    fits(x, x_offset + count); fits(weights, elements(out, in)); fits(y, elements(rows, out));
+    fits(x, x_offset + count); weight_fits(weights, out, in, storage); fits(y, elements(rows, out));
     if (bias) fits(*bias, out);
     const auto params = LinearParams{u32(rows), u32(in), u32(out), bias ? 1U : 0U, u32(x_offset)};
     // The unused bias slot still binds a valid buffer, avoiding unbound resources.
     const auto buffers = std::array{x, weights, bias ? *bias : weights, y};
-    if (rows == 1) run(b, "matvec", buffers, params, {groups(out, 4), 1, 1}, {128, 1, 1});
-    else run(b, "matmul", buffers, params, {groups(out, 16), groups(rows, 16), 1}, {16, 16, 1});
+    const auto* vec = storage == WeightStorage::f32 ? "matvec" : (storage == WeightStorage::f16 ? "matvec_f16" : "matvec_q4");
+    const auto* matrix = storage == WeightStorage::f32 ? "matmul" : (storage == WeightStorage::f16 ? "matmul_f16" : "matmul_q4");
+    if (rows == 1) run(b, vec, buffers, params, {groups(out, 4), 1, 1}, {128, 1, 1});
+    else run(b, matrix, buffers, params, {groups(out, 16), groups(rows, 16), 1}, {16, 16, 1});
 }
 void rms_norm(Batch& b, const Buffer& x, const Buffer& scale, const Buffer& y, std::size_t rows, std::size_t width, float epsilon) {
     if (!std::isfinite(epsilon) || epsilon <= 0) throw std::invalid_argument("Metal RMSNorm epsilon");

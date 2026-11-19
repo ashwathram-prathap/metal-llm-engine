@@ -1,0 +1,273 @@
+{
+  "command": [
+    "build/release/llm_eval",
+    "soak",
+    "--model",
+    "models/qwen2.5-7b-instruct-q4_0",
+    "--ids",
+    "bench/results/milestone4/short-ids.json",
+    "--seconds",
+    "600",
+    "--output-tokens",
+    "64"
+  ],
+  "elapsed_ms": 602688.428417,
+  "repeats": 58,
+  "initial": {
+    "requests": 6,
+    "total_tokens_per_second": 6.195971603309216,
+    "decode_tokens_per_second": 7.053523431162176,
+    "interval_start_ms": 0.000459,
+    "interval_end_ms": 61976.567459
+  },
+  "sustained": {
+    "requests": 6,
+    "total_tokens_per_second": 6.270003802374248,
+    "decode_tokens_per_second": 7.128104824655004,
+    "interval_start_ms": 541443.170209,
+    "interval_end_ms": 602688.2035
+  },
+  "interval_policy": "include complete requests intersecting first/last 60 seconds; report actual interval endpoints",
+  "initial_condition": "starts after the preceding benchmarks, with one prompt warmup and no idle cooldown; initial does not mean a cold laptop",
+  "memory": {
+    "peak_metal_allocated_bytes": 4312006656,
+    "peak_physical_footprint_bytes": 4403613320,
+    "peak_rss_bytes": 4343234560,
+    "physical_footprint_bytes": 4390309512
+  },
+  "thermal_observations": [
+    {
+      "at_utc": "2026-11-19T08:08:17Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:08:17Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:08:50Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:08:50Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:09:21Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:09:21Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:09:52Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:09:52Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:10:23Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:10:23Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:10:56Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:10:56Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:11:28Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:11:28Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:12:01Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:12:01Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:12:32Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:12:32Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:13:05Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:13:05Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:13:36Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:13:36Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:14:07Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:14:07Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:14:37Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:14:37Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:15:08Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:15:08Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:15:38Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:15:38Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:16:09Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:16:09Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:16:39Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:16:40Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:17:10Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:17:10Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:17:41Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:17:41Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:18:11Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:18:11Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    },
+    {
+      "at_utc": "2026-11-19T08:18:22Z",
+      "pmset_therm": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+      "power": {
+        "at_utc": "2026-11-19T08:18:22Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      }
+    }
+  ],
+  "thermal_throttling_claimed": false,
+  "thermal_note": "Throughput and pmset observations only. No temperature or GPU-frequency telemetry was collected; speed changes alone do not establish thermal throttling."
+}

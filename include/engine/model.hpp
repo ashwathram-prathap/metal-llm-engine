@@ -13,6 +13,8 @@ public:
     explicit Model(const std::filesystem::path& directory, const std::string& backend = "cpu");
     std::size_t vocab() const;
     std::size_t positions() const;
+    const char* precision() const;
+    std::size_t peak_gpu_bytes() const;
     bool is_qwen() const { return qwen_model_; }
     const std::string& backend() const { return backend_; }
     KVCache make_cache() const;

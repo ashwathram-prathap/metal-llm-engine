@@ -45,6 +45,8 @@ struct Qwen2Metal::Impl {
     Qwen2Config config;
     metal::Runtime runtime;
     std::unordered_map<std::string, Buffer> weights;
+    std::unordered_map<std::string, WeightStorage> storage;
+    mutable std::size_t peak_allocated = 0;
     explicit Impl(const std::filesystem::path& dir) : config(read_qwen2_config(dir / "config.json")) {
         // The parser validates the unchanged checkpoint, then expands BF16 directly
         // into shared Metal storage. No CPU model or second F32 weight copy exists.
@@ -52,14 +54,28 @@ struct Qwen2Metal::Impl {
             auto buffer = std::make_shared<Buffer>(runtime.buffer(count));
             weights.emplace(name, *buffer);
             return TensorAllocation{buffer, buffer->host()};
+        }, [this](const std::string& name, WeightStorage format, std::size_t bytes) {
+            auto buffer = std::make_shared<Buffer>(runtime.buffer((bytes + 3) / 4));
+            weights.emplace(name, *buffer); storage.emplace(name, format);
+            return PackedAllocation{buffer, std::as_writable_bytes(buffer->host()).first(bytes)};
         });
         validate_qwen2_weights(config, tensors);
+        for (const auto& [name, tensor] : tensors.tensors())
+            if (tensor.shape.size() != 2 && tensor.values.storage() != WeightStorage::f32)
+                throw std::invalid_argument("Metal normalization and bias weights must be F32: " + name);
+        peak_allocated = runtime.peak_allocated_bytes();
     }
     const Buffer& weight(const std::string& name) const { return weights.at(name + ".weight"); }
+    WeightStorage format(const std::string& name) const {
+        const auto found = storage.find(name + ".weight");
+        return found == storage.end() ? WeightStorage::f32 : found->second;
+    }
 };
 Qwen2Metal::Qwen2Metal(const std::filesystem::path& dir) : impl_(std::make_unique<Impl>(dir)) {}
 Qwen2Metal::~Qwen2Metal() = default;
 const Qwen2Config& Qwen2Metal::config() const { return impl_->config; }
+const char* Qwen2Metal::precision() const { return storage_name(impl_->format("model.embed_tokens")); }
+std::size_t Qwen2Metal::peak_gpu_bytes() const { return impl_->peak_allocated; }
 KVCache Qwen2Metal::make_cache() const {
     KVCache cache(this, config().layers, config().kv_heads * config().head_dim);
     cache.device_ = std::make_unique<MetalCache>();
@@ -84,16 +100,17 @@ std::vector<float> Qwen2Metal::logits_cached(std::span<const int> ids, KVCache& 
         metal::Batch batch(r);
         s.reserve(batch, r, c, offset, offset + n);
         s.scratch(r, c, n, offset + n, all);
+        impl_->peak_allocated = std::max(impl_->peak_allocated, r.peak_allocated_bytes());
         std::memcpy(s.ids.host().data(), ids.data(), ids.size_bytes());
         // Fill shared storage once before submission. Every layer's Q/K uses the
         // same absolute-position table; it stays unchanged until batch.finish().
         math::rope_table(s.rope_cos_sin.host().first(n * c.head_dim), c.head_dim, offset, c.theta);
-        metal::embedding(batch, impl_->weight("model.embed_tokens"), s.ids, s.x, n, c.width);
+        metal::embedding(batch, impl_->weight("model.embed_tokens"), s.ids, s.x, n, c.width, impl_->format("model.embed_tokens"));
         auto norm = [&](const Buffer& input, const std::string& name) {
             metal::rms_norm(batch, input, impl_->weight(name), s.norm, n, c.width, c.epsilon);
         };
         auto project = [&](const Buffer& input, const std::string& name, const Buffer& output, std::size_t in, std::size_t out, bool bias = false) {
-            metal::linear(batch, input, impl_->weight(name), bias ? &impl_->weights.at(name + ".bias") : nullptr, output, n, in, out);
+            metal::linear(batch, input, impl_->weight(name), bias ? &impl_->weights.at(name + ".bias") : nullptr, output, n, in, out, 0, impl_->format(name));
         };
         for (std::size_t l = 0; l < c.layers; ++l) {
             const auto p = "model.layers." + std::to_string(l) + ".";
@@ -116,7 +133,8 @@ std::vector<float> Qwen2Metal::logits_cached(std::span<const int> ids, KVCache& 
         }
         norm(s.x, "model.norm");
         metal::linear(batch, s.norm, impl_->weight(c.tied ? "model.embed_tokens" : "lm_head"), nullptr,
-                      s.logits, all ? n : 1, c.width, c.vocab, all ? 0 : (n - 1) * c.width);
+                      s.logits, all ? n : 1, c.width, c.vocab, all ? 0 : (n - 1) * c.width,
+                      impl_->format(c.tied ? "model.embed_tokens" : "lm_head"));
         batch.finish();
         if (capturing) { r.stop_capture(); capturing = false; }
         const auto result = s.logits.host().first((all ? n : 1) * c.vocab);

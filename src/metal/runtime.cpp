@@ -1,6 +1,7 @@
 #define NS_PRIVATE_IMPLEMENTATION
 #define MTL_PRIVATE_IMPLEMENTATION
 #include "engine/metal/runtime.hpp"
+#include <algorithm>
 #include <limits>
 #include <stdexcept>
 
@@ -39,7 +40,8 @@ Runtime::Runtime() {
     auto library = NS::TransferPtr(device_->newLibrary(NS::String::string(ENGINE_METALLIB_PATH, NS::UTF8StringEncoding), &error));
     if (!library) throw std::runtime_error("cannot load Metal library: " + error_text(error));
     for (const auto* name : {"embedding", "matvec", "matmul", "rmsnorm", "softmax_rows", "rope", "kv_append",
-                            "attention_scores", "attention_values", "swiglu", "residual_add"}) {
+                            "attention_scores", "attention_values", "swiglu", "residual_add",
+                            "embedding_f16", "embedding_q4", "matvec_f16", "matvec_q4", "matmul_f16", "matmul_q4"}) {
         auto function = NS::TransferPtr(library->newFunction(NS::String::string(name, NS::UTF8StringEncoding)));
         if (!function) throw std::runtime_error(std::string("missing Metal kernel: ") + name);
         auto pipeline = NS::TransferPtr(device_->newComputePipelineState(function.get(), &error));
@@ -50,6 +52,13 @@ Runtime::Runtime() {
     }
 }
 MTL::ComputePipelineState* Runtime::pipeline(const std::string& name) const { return pipelines_.at(name).get(); }
+Buffer Runtime::buffer(std::size_t count, bool shared) const {
+    Buffer result(device(), count, shared);
+    // Sample before any replaced buffer is released, including KV growth's
+    // brief overlap of old and new allocations.
+    peak_allocated_ = std::max(peak_allocated_, static_cast<std::size_t>(device()->currentAllocatedSize()));
+    return result;
+}
 Buffer Runtime::upload(FloatView values) const {
     auto result = buffer(values.size());
     const auto target = result.host();

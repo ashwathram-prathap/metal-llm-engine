@@ -1,9 +1,10 @@
 #pragma once
 #include "engine/metal/runtime.hpp"
 namespace engine::metal {
-void embedding(Batch&, const Buffer& weights, const Buffer& ids, const Buffer& x, std::size_t rows, std::size_t width);
+void embedding(Batch&, const Buffer& weights, const Buffer& ids, const Buffer& x, std::size_t rows, std::size_t width,
+               WeightStorage storage = WeightStorage::f32);
 void linear(Batch&, const Buffer& x, const Buffer& weights, const Buffer* bias, const Buffer& y,
-            std::size_t rows, std::size_t in, std::size_t out, std::size_t x_offset = 0);
+            std::size_t rows, std::size_t in, std::size_t out, std::size_t x_offset = 0, WeightStorage storage = WeightStorage::f32);
 void rms_norm(Batch&, const Buffer& x, const Buffer& scale, const Buffer& y, std::size_t rows, std::size_t width, float epsilon);
 void softmax(Batch&, const Buffer& x, std::size_t rows, std::size_t width);
 // cos_sin contains rows * dim host-generated values from math::rope_table.

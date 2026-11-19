@@ -1,0 +1,1 @@
+build/release/llm chat --backend metal --model models/qwen2.5-7b-instruct-q4_0 --prompt 'Explain the KV cache in transformer inference in two sentences.' --max-new-tokens 64

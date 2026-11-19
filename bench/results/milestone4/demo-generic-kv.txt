@@ -1,0 +1,1 @@
+A KV cache, or key-value cache, is a type of data cache that stores data in a simple key-value pair format, allowing for fast data retrieval by using keys to access corresponding values. This structure enables efficient caching and quick access to frequently used data.

@@ -30,12 +30,31 @@ build/sanitize/llm generate --model models/qwen2.5-0.5b-instruct \
   --temperature 0.8 --top-k 20 --top-p 0.9 --seed 18 --json true
 build/sanitize/llm chat --model models/qwen2.5-0.5b-instruct \
   --prompt '<|im_start|><|endoftext|>' --max-new-tokens 0 --json true
+for format in f16 q4_0; do
+  packed="models/qwen2.5-0.5b-instruct-$format"
+  if [[ ! -f "$packed/model.safetensors" ]]; then
+    source=models/qwen2.5-0.5b-instruct
+    if [[ "$format" == q4_0 ]]; then source="$source-f16"; fi
+    build/release/llm_quantize "$source" "$packed" "$format"
+  fi
+  build/sanitize/llm generate --model "$packed" --prompt Hi --max-new-tokens 2 --json true
+  if [[ "${1:-}" == "--cpu-only" ]]; then
+    .venv/bin/python tools/packed_reference.py --engine build/release/llm --model "$packed" \
+      --manifest tools/qwen2-manifest.json --cpu-only --output "build/release/packed-$format-reference.json"
+  fi
+done
 printf 'CPU acceptance complete: native, HF references, ASan/UBSan, real-checkpoint smoke tests.\n'
 if [[ "${1:-}" != "--cpu-only" ]]; then
   # No unavailable-device skip: the full milestone-3 suite must fail if the GPU
   # is inaccessible. CPU-only is an explicitly narrower diagnostic, never full acceptance.
   build/release/metal_tests build/release/metal-kernels.json
+  build/release/quant_metal_tests build/release/packed-kernels.json
   .venv/bin/python tools/metal_reference.py --engine build/release/llm \
     --model models/qwen2.5-0.5b-instruct --cpu-report build/reference/qwen-reference.json \
     --output build/release/metal-reference.json
+  for format in f16 q4_0; do
+    .venv/bin/python tools/packed_reference.py --engine build/release/llm --evaluate build/release/llm_eval \
+      --model "models/qwen2.5-0.5b-instruct-$format" --manifest tools/qwen2-manifest.json \
+      --output "build/release/packed-$format-reference.json"
+  done
 fi

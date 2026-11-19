@@ -1,0 +1,13 @@
+{
+  "file": "models/gguf/qwen2.5-0.5b-q4_0.gguf",
+  "token_id": 128247,
+  "token_text": "</s>",
+  "source_type": 1,
+  "runtime_type": 3,
+  "changed": true,
+  "byte_offset": 3102705,
+  "bytes": 4,
+  "reason": "Match pinned llama.cpp's control-looking-token reclassification before load; source HF tokenizer remains unchanged.",
+  "weights_strings_merges_unchanged": true,
+  "scope": "baseline-only compatibility metadata; benchmark prompt IDs independently required to match"
+}

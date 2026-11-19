@@ -1,0 +1,15 @@
+{
+  "name": "WikiText-2 test, fixed prefix",
+  "source": "https://raw.githubusercontent.com/pytorch/examples/d5678bc8ac0cdd79dbd5e44d4130271018bcec4e/word_language_model/data/wikitext-2/test.txt",
+  "revision": "d5678bc8ac0cdd79dbd5e44d4130271018bcec4e",
+  "source_sha256": "d790b833ef8cf03a90db7bf1271b7520b83c45ce07ba3c1a9699df81e239eca0",
+  "selection": "first 16384 Unicode characters, then first 2048 Qwen tokens split into eight independent 256-token windows",
+  "sample_sha256": "11365e4ddc000ac5ff3d244200e2f2d04090578a11813cb5fe373f929036bd3f",
+  "license": "CC BY-SA 3.0 (Wikipedia-derived WikiText)",
+  "attribution": "Wikipedia contributors; Merity et al., Pointer Sentinel Mixture Models (WikiText); pytorch/examples mirror",
+  "articles": [
+    "Robert Boulter",
+    "Du Fu"
+  ],
+  "normalization": "none; retain WikiText <unk> and @-@ markers"
+}

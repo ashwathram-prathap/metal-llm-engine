@@ -1,0 +1,1323 @@
+{
+  "recorded_at_utc": "2026-11-19T07:59:19Z",
+  "hardware": {
+    "chip": "Apple M5",
+    "model": "Mac17,4",
+    "memory": "24 GB",
+    "physical_memory_bytes": 25769803776,
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2\nBuildVersion:\t\t26B123",
+    "architecture": "arm64"
+  },
+  "power": {
+    "at_utc": "2026-11-19T07:59:19Z",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+    "low_power_mode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode_off": true
+  },
+  "git_parent": "712d5dd87d30c637a8b8e0ce4e1c0d4fe5b1379b",
+  "llama_version": "version: 1.0.0 (build 12359, commit b1b770d90)\nbuilt with AppleClang 21.0.0.21000401 for Darwin arm64",
+  "toolchain": {
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix",
+    "metal": "Apple metal version 32023.922 (metalfe-32023.922.4)\nTarget: air64-apple-darwin27.2.0\nThread model: posix",
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "cmake": "cmake version 4.4.5",
+    "python": {
+      "version": "3.12.12 (main, Oct 14 2025, 21:38:21) [Clang 20.1.4 ]",
+      "ssl": "OpenSSL 3.5.4 30 Sep 2025"
+    }
+  },
+  "reference_packages": [
+    "certifi==2026.10.23",
+    "charset-normalizer==3.5.2",
+    "contourpy==1.3.0",
+    "cycler==0.12.1",
+    "filelock==3.19.1",
+    "fonttools==4.60.2",
+    "fsspec==2025.10.0",
+    "hf-xet==1.8.0",
+    "huggingface-hub==0.33.4",
+    "idna==3.20",
+    "Jinja2==3.1.6",
+    "kiwisolver==1.4.7",
+    "MarkupSafe==3.0.4",
+    "matplotlib==3.9.4",
+    "mpmath==1.3.0",
+    "networkx==3.2.1",
+    "numpy==2.0.2",
+    "packaging==26.3",
+    "pillow==11.3.0",
+    "protobuf==4.25.8",
+    "pyparsing==3.3.3",
+    "python-dateutil==3.0.0",
+    "PyYAML==6.0.3",
+    "regex==2026.1.15",
+    "requests==2.32.5",
+    "safetensors==0.5.3",
+    "sentencepiece==0.2.1",
+    "setuptools==84.2.1",
+    "six==1.17.0",
+    "sympy==1.14.0",
+    "tokenizers==0.21.2",
+    "torch==2.7.1",
+    "tqdm==4.70.1",
+    "transformers==4.53.3",
+    "typing_extensions==4.16.0",
+    "tzdata==2026.6",
+    "urllib3==2.6.3"
+  ],
+  "source_sha256": {
+    "CMakeLists.txt": "c355364a754df4c64efd5378ed38d4f8118d8c009fb2c2fef352ea064f3a99eb",
+    "CMakePresets.json": "379f5073e74f4955d2a8276d99e7a283a6fd26d0f9be882d0e126fd1273dc9b4",
+    "bench/audit_milestone3.rb": "ee29cfab554589ccb58c1350e95b13293fa01e6af14b624cb00cc164689a9ae8",
+    "bench/chart.swift": "cea9bddc616e99ebe01dcda30729be5ac4d454d5c0a76694b61b6815a05d2cde",
+    "bench/chart_milestone3.swift": "828e1ebd3fff6758ae35a795d42ccb065e11d6d1ed70ae90ef5fa321bd4dd4ae",
+    "bench/chart_milestone4.swift": "a5784b52b14890619c9f28a9cc59dbe4c3e249ee91ed81aad466d392c92b2288",
+    "bench/evaluate.cpp": "2504431b845f1de50c8d46fc593184fa963962b5d3358a4ec88b0e2333020856",
+    "bench/inspect_metal_capture.rb": "3abe4ed0353a9317c342792fb3862e6aeffb0eeca96d316e12a964cac088fc67",
+    "bench/inspect_next_model.rb": "46d455b2598c1ae98c77c2cfa17dcc14aa6a6be051fc9000eb07fb0da405b1d3",
+    "bench/measure.rb": "3b575064c7794290a8cd6a451c8b1312cf1136d58fe64f597e35bcf200ed3291",
+    "bench/measure_milestone2.rb": "8551b34090a3b3fb7f6dac798b7c6604eecfbd0e8c0a5ad3d08f46dbe194dbb0",
+    "bench/measure_milestone3.rb": "69608a202715e54e8f91448d8933e3d060328118d3467360dd032a73a7643d91",
+    "bench/measure_milestone4.rb": "d055752f6ce2e1cce17f7a95bc0af72e38a2102fc3df67d0e89c4b0323639d67",
+    "bench/metal_kernels.cpp": "5f59ebc5535bbfd884a0cbe47e3def2ef3e40d50a8f65e7e85541741265c8c18",
+    "bench/metal_probe.cpp": "a03fd984a57acd00aad881d5e2ac2bbe7b430d5ff4e7b227de72e963bc1c22d1",
+    "bench/milestone2.sh": "480b6afa2da198a76118a97bb6550ff4601054975886ee207376d529e70538e6",
+    "bench/milestone3.sh": "b3f52be75ddec55a82daaa2a1837202117b21fa481ec14bd8444cf8531f4ef47",
+    "bench/milestone4.sh": "a0ee515317ca069b4afa66ed75fa5a2dd1f3fb057b4095204288104eb56593c8",
+    "bench/portable_log.rb": "37664ef906f281a0593c5cd453c7731e46b55b729317178e81e7515e4adfe7ca",
+    "bench/prepare_milestone4.rb": "910ecfcd0837d1c0b6019567f222c4f6f8e791270cf38f4387cef4a90f42273f",
+    "bench/recheck_milestone1.rb": "7b8040a855bc8bcab0e18593d596a61246ed7db27427bc35d0c17e6f1dcc9958",
+    "bench/run.sh": "bd6dd254b49ba548692b804b7de47671eb9f89a67f0490101de4e16f2f21f328",
+    "bench/summarize_milestone2.rb": "2d15cce2cecc5747691e821dc6457c5df77bd86bf3275f3141066cca9984a2af",
+    "bench/summarize_milestone3.rb": "d7aa55521effbf54e71767284526b26dc2ad37daa07d496d140f5d3c9619cdbe",
+    "bench/summarize_milestone4.rb": "21d0a1907d01b6e205a40ba4e0c5b664d8327e717c84cfccfa8fc6a4f3605859",
+    "include/engine/chat.hpp": "8e8a52bb424173f981428fca8101be26c526106b92240c0511683440329f99b4",
+    "include/engine/float_view.hpp": "92ec6605de20b7a6b91a7c14cae397b92bfdb2f9d85b61372d983bba479ee0d6",
+    "include/engine/gpt2.hpp": "f7e35984de642b031fa356325ebc17a5ea5fc10063d61d1165b4c378d97022a4",
+    "include/engine/kv_cache.hpp": "34ed1e5b85efb4c8090b6746b321f9947ee357857002e084210c30bc7be82105",
+    "include/engine/math.hpp": "7ffdd0476877a8f062bd3975e000ffe42deb8684eaae71077881324aa09464fb",
+    "include/engine/memory.hpp": "0796a63d0beefbf7ac04127b0a448ff0b031f3340bfce1b95240979c39f3dbfe",
+    "include/engine/metal/ops.hpp": "84b07eff099ea1dbb4325796587aa74c8ceaef69b21468a7709a2a9d2789e754",
+    "include/engine/metal/params.h": "5e74e3ae521b7bf1b1f98253868e908281624dbf083e7d525251737c0d20c10f",
+    "include/engine/metal/runtime.hpp": "f42df34bb27b5573c7d97390a18bf09b0cdbbf5ae582db584daae1a897d14f50",
+    "include/engine/model.hpp": "02b615ad57a32bcf5d9f7788fd75068dbc4d6979eefe83d4b5f5864cf0b1d593",
+    "include/engine/quant.hpp": "ee56b25cc3b0ca85e5cc819ad40eb25fda07a7643faa9287eff8c48ce0e82b17",
+    "include/engine/qwen2.hpp": "e669acdeaf52982f55ec33f2189cb99f56e8cda50a0db510f1be1f3da24f8cc9",
+    "include/engine/qwen2_metal.hpp": "d0b939f590e2a058f0487eda7d261bf0a8517d5b0145adffe2400e6f78653b93",
+    "include/engine/safetensors.hpp": "06d112a3d782fb5aa2a32869f6d47d90c162cb9eabf1e6979995dca7f1088195",
+    "include/engine/sampling.hpp": "232fb240fad9c7fbbc16d9633d4f449e440556f525357d73df3942ba992d26ef",
+    "include/engine/tokenizer.hpp": "0b608e742463629e16f85dc0ef61e02b2c2c9403c9f29216feb4a2c6b85b8471",
+    "kernels/packed.metal": "1e99af76339e5f6ae4f771f15babdcd077724e55f94a4eac900de6b4ff348948",
+    "kernels/qwen.metal": "5d2236ead4633122f8dda45cd13565cf46472a0fad56b718c2362b2dd4cb3faa",
+    "src/chat.cpp": "d97e7a964e7335a54cca8a71cae4dd86623094578de74dd81a1c0064fd3fc9ea",
+    "src/cli.hpp": "2ca0c2684a950a22788ae69e7a75591b79f24294beb486e849b7d7987cb57967",
+    "src/cli_generation.cpp": "9738105dcd02fd0774329b9db747dccf49adecc455e011a2ad0d3970a31481df",
+    "src/gpt2.cpp": "16f06fb8551d0385dc273ba4046263e3a23af5c3e7ee8135c0a40ad6f073ad7a",
+    "src/main.cpp": "5d6d39961b88180f668ec63e756324f27def191efcc49cc4a2c80a874f1cfe38",
+    "src/math.cpp": "d0c17894635915aa6dff51008775a42a67851d49f5b517ca2fbc17b151f193ea",
+    "src/memory.cpp": "7ffceafa1ed646914c78574f73b3eedf027e3c6c277aee66e30f9c18f3bda05e",
+    "src/metal/ops.cpp": "96e04d547bcdb6495a36308b2c426ca568b06ac1ce5e362e93950d849ac5f0ce",
+    "src/metal/qwen2_metal.cpp": "c013cb85e7c301224553d2df3a7534b9e512f2d27d3a6a3343e1aea574dee0d2",
+    "src/metal/runtime.cpp": "550b1b17d0727916a1cae340ef996949840658029eb053f3476e6a66ce1e4a36",
+    "src/model.cpp": "2a7fb07a2b058933f934318f4aa498a8378c8e03a2b30fa0b1657d334708aa7a",
+    "src/quant.cpp": "a770abcae0bf3cb5c05f525d8e78b0ce82f96a69e82faf8bbd912df90fc06e7c",
+    "src/qwen2.cpp": "463f5a6d78bde3314fb9bba66b2bd22c3b46865388ba0c57c510d31c2cbb0306",
+    "src/qwen_config.cpp": "449343455aae9dbaa8bdf6a16e3fc56d9b92d004a049874bf544131a528dbf43",
+    "src/qwen_math.cpp": "35049b17d6a25f053d3dfe56645fdb96390c315f7fb4006c97b648074ffd0642",
+    "src/safetensors.cpp": "ffcde7e58986d1ee5f4d033a6ea62bd864e36fbf71bddcc78d0f68545ff20d0c",
+    "src/sampling.cpp": "99252bc5c69391c57526de0df70a05905e14c4dd23858719f7f932d064450b14",
+    "src/tokenizer.cpp": "77eb91a2adba027beb59f400ffebe4121f738f15c138a15a89fe124399a5a8b1",
+    "tests/metal.cpp": "14125c50a92ed4347bbec2fb5ac57d39c422c4e3ee92459b07c3f452f7a65c22",
+    "tests/quant.cpp": "bb12f78afe24c4696bd142a9f99ca1e5687230cb69fb1f1de916604ff7b7d250",
+    "tests/quant_metal.cpp": "e58bc5b0a2365733661cadf76c4d3ab59bc5837053a85c46b44a9043bd1494b3",
+    "tests/qwen.cpp": "3c87bdd47a29075b1bd50c8ec18485049f0cf5b666ac39871bf8d9e6a14694f2",
+    "tests/unit.cpp": "777002219fac6b1f2b51baba762ff21ab3188f7ece9b4ae54821935c85a507af",
+    "tools/bootstrap_python.sh": "6c3f3f21ac7470b019bdc3d7d159ba1fd9718372e3c408c8bf804180636bf064",
+    "tools/check_stop_token.py": "7e9f9ed95bfe8c9c5d96ababf4799c8c031bba0f30fbd7c6bd064e5122990e2b",
+    "tools/download_model.sh": "f13e1c0d76e6d6586f8ea136846093c85ab6172d0fa30ef99d34943a263ae1f4",
+    "tools/explain_quantization_difference.py": "8faa95138f36fb4b23319c45852d11800b22188533b9156c8848bd32b9c06f92",
+    "tools/gpt2-manifest.json": "f8ed9f7331ae2acd640ffe46cf1f761f36ed2dc492f129e6638f4f9a36748ab5",
+    "tools/metal_reference.py": "a31e1bd678d1b41301389ec5ed7b279c79fb43668c944b86f1c930e3aa84ee24",
+    "tools/min-p-fixtures.json": "d02399dcab5dd2c73cfb06b988a8d8bc435c9054ec02d55f2847fb4cca2d77e7",
+    "tools/packed_reference.py": "80c53b2b6f16eb1f7f922771909632a4c999a4edb10c1daa175639437070f81f",
+    "tools/prepare_gguf_metadata.py": "681300d5e2e558bbd4e793c6ca23dfebda8b97f26392b90d2592c0a4eaf2dcf5",
+    "tools/quantize.cpp": "cbb4212cc120395de02e764016d7bad255617fa1dc98b4bc4eef1ae3a59851d9",
+    "tools/qwen2-manifest.json": "e5d29014ace28fe8c7ea1d225f04c4a5dbfa693820648a7c37cda062bafd8198",
+    "tools/qwen7b-manifest.json": "15796ac2bd48db7b71d30c10f5b6662a43311f3dd614b57b63042c08f7e31e70",
+    "tools/qwen_reference.py": "a3b381b095b44a2acadfb1d8e917496f8e0273101565cdbf2907fd6b093eb1b2",
+    "tools/reference.py": "cbf91f3730b5f8aa01f7a18980c3164d3bdaa223fd67d0b3df490a0d36b4e8be",
+    "tools/requirements.lock": "9a985270c3ebb2ab24afe74fbf1baa81aa3437c05380e214fc2bd949a26872d6",
+    "tools/requirements.txt": "6f82c147e0f916ba3654e02b37b737c8888df35a2419b12fdf5793715a829f22",
+    "tools/setup_llama_baseline.sh": "b04bc8e2e51c49b24cc636185f4c680e4dc39fc01e078adaac9ee4aebb109b23",
+    "tools/setup_reference.sh": "575e47e07062ee93e1a5d9765b2cfdd0c8ad7a66c7afaf0292b1d59768e0fe21",
+    "tools/test_all.sh": "e68be12ab8fe6e050db971bc2d706d3958b5b428a657d4b55d4e79ab3caefd56",
+    "tools/verify_gguf.py": "e5d0425421c540ee2c3ead67ee3e9ac3a861105ca8c685563584be7659b3300a"
+  },
+  "binary_sha256": {
+    "build/release/llm": "3508624ff724c37c94f60265ca8442e636560e373288500680208076c2bd8c27",
+    "build/release/llm_eval": "7604731c6c8d252205abcb5d62a93a95ec46572be8c26b07a336f4cc37867522",
+    "build/release/llm_quantize": "b5b2e4217ad8b71b8fb5476349fc262b2df65feb44cbf6a7ebdd22a27652ed1b",
+    "build/release/qwen.metallib": "da5473041ffbf0fd162922b2830c240f160a26184cd9af7738dac33542d08e27"
+  },
+  "quantization": {
+    "format": "Q4_0",
+    "group_size": 32,
+    "scale": "IEEE binary16, signed",
+    "block_bytes": 18,
+    "bits_per_matrix_weight_including_scale": 4.5,
+    "policy": "all rank-two tensors Q4_0; rank-one norms/biases F32"
+  },
+  "engine_activation_and_cache_precision": "F32",
+  "engine_reduction": "F32, no fast math or implicit FMA contraction",
+  "baseline_cache_precision": "F32 K and V; baseline internal arithmetic is not forced identical",
+  "engine_cache_capacity": "grows to fit the request, powers of two",
+  "baseline_context_tokens": 2048,
+  "timing_scope": "loading and tokenization excluded; fresh KV cache per request; three repeats",
+  "baseline_differences": [
+    "engine warms one full prompt; llama.cpp uses its built-in graph warmup",
+    "llama.cpp reserves a 2048-token context; engine cache grows with the request; memory comparisons must account for this and file-backed mappings",
+    "GGUF token 128247 (</s>) is explicitly CONTROL, matching the pinned runtime auto-reclassification; source HF tokenizer unchanged; exact benchmark prompt IDs checked",
+    "llama.cpp uses optimized fused kernels and its default auto flash attention; engine uses separate attention kernels",
+    "llama.cpp --ignore-eos masks end-of-generation tokens; engine continues fixed-length greedy sampling through EOS",
+    "llama.cpp eval timing excludes sampling; engine decode timing includes greedy selection; both total times include sampling",
+    "baseline each repeat loads in a new process; engine loads once for three repeats; load time excluded from both"
+  ],
+  "status": "measured",
+  "models": [
+    {
+      "label": "small",
+      "checkpoint": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "license": "Apache-2.0",
+      "formats": {
+        "f16": {
+          "directory": "models/qwen2.5-0.5b-instruct-f16",
+          "quantization": {
+            "activation_and_cache_dtype": "F32",
+            "file_bytes": 988240656,
+            "format": "F16",
+            "format_version": 1,
+            "group_size": null,
+            "matrix_parameters": 493961216,
+            "matrix_policy": "all rank-two weights, including embedding and untied output",
+            "other_tensors": "F32",
+            "parameters": 494032768,
+            "scale_dtype": "none",
+            "source_directory": "models/qwen2.5-0.5b-instruct",
+            "source_shards": [
+              "model.safetensors"
+            ],
+            "weight_payload_bytes": 988208640
+          },
+          "safetensors_sha256": "9a8aee6d20c094c7fb777e628a20a369473be6e9a7ffc4a091b7fb6d377aa42b",
+          "gguf_sha256": "84f74a413eaaf82cb1d05de47bd46f27469c612c0ac8bec0d4ee4021a9eba913"
+        },
+        "q4_0": {
+          "directory": "models/qwen2.5-0.5b-instruct-q4_0",
+          "quantization": {
+            "activation_and_cache_dtype": "F32",
+            "file_bytes": 278179368,
+            "format": "Q4_0",
+            "format_version": 1,
+            "group_size": 32,
+            "matrix_parameters": 493961216,
+            "matrix_policy": "all rank-two weights, including embedding and untied output",
+            "other_tensors": "F32",
+            "parameters": 494032768,
+            "scale_dtype": "F16",
+            "source_directory": "models/qwen2.5-0.5b-instruct-f16",
+            "source_shards": [
+              "model.safetensors"
+            ],
+            "weight_payload_bytes": 278139392
+          },
+          "safetensors_sha256": "5ab36c89ac91f5fc1361d768ffbebbb5518946fbf34dd4cfaa1e2a6fc5712068",
+          "gguf_sha256": "9dfdcd117f82867b6bf3bd17b8766068c1d7d79be432f7ed15ea497833aac3c0"
+        }
+      }
+    },
+    {
+      "label": "big",
+      "checkpoint": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "license": "Apache-2.0",
+      "formats": {
+        "f16": {
+          "directory": "models/qwen2.5-7b-instruct-f16",
+          "quantization": {
+            "activation_and_cache_dtype": "F32",
+            "file_bytes": 15231938384,
+            "format": "F16",
+            "format_version": 1,
+            "group_size": null,
+            "matrix_parameters": 7615283200,
+            "matrix_policy": "all rank-two weights, including embedding and untied output",
+            "other_tensors": "F32",
+            "parameters": 7615616512,
+            "scale_dtype": "none",
+            "source_directory": "models/qwen2.5-7b-instruct",
+            "source_shards": [
+              "model-00001-of-00004.safetensors",
+              "model-00002-of-00004.safetensors",
+              "model-00003-of-00004.safetensors",
+              "model-00004-of-00004.safetensors"
+            ],
+            "weight_payload_bytes": 15231899648
+          },
+          "safetensors_sha256": "9c23c170364a00cec1262b58946c65c865cacf728bb9496f470b72f2444643b6",
+          "gguf_sha256": "b0a69b5a703f426bf0307216ca05801b5d1da494204afb2972f3dea12483a2ed"
+        },
+        "q4_0": {
+          "directory": "models/qwen2.5-7b-instruct-q4_0",
+          "quantization": {
+            "activation_and_cache_dtype": "F32",
+            "file_bytes": 4284978048,
+            "format": "Q4_0",
+            "format_version": 1,
+            "group_size": 32,
+            "matrix_parameters": 7615283200,
+            "matrix_policy": "all rank-two weights, including embedding and untied output",
+            "other_tensors": "F32",
+            "parameters": 7615616512,
+            "scale_dtype": "F16",
+            "source_directory": "models/qwen2.5-7b-instruct-f16",
+            "source_shards": [
+              "model.safetensors"
+            ],
+            "weight_payload_bytes": 4284930048
+          },
+          "safetensors_sha256": "9edea512ec8e947cb392d11ab88f4093de3ee5e8cc053b8ad8fb72961b3ef17c",
+          "gguf_sha256": "0e069fdaf06fb415bd8a01af73530e2d24b6f760eb9533af77cafdcb048fdbe8"
+        }
+      }
+    }
+  ],
+  "benchmarks": [
+    {
+      "file": "small-f16-short-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-0.5b-instruct-f16",
+        "--ids",
+        "bench/results/milestone4/short-ids.json",
+        "--max-new-tokens",
+        "64",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:27Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:29Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "small",
+      "format": "f16",
+      "implementation": "engine",
+      "scenario": "short",
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "median_total_tokens_per_second": 82.78441949055004,
+      "median_decode_tokens_per_second": 90.44402096671571,
+      "median_first_token_ms": 76.520375,
+      "peak_physical_footprint_bytes": 1072743720,
+      "peak_rss_bytes": 1044905984,
+      "peak_metal_allocated_bytes": 995606528
+    },
+    {
+      "file": "small-f16-long-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-0.5b-instruct-f16",
+        "--ids",
+        "bench/results/milestone4/long-ids.json",
+        "--max-new-tokens",
+        "128",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:29Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:38Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "small",
+      "format": "f16",
+      "implementation": "engine",
+      "scenario": "long",
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "median_total_tokens_per_second": 54.12418922070258,
+      "median_decode_tokens_per_second": 86.27695716563342,
+      "median_first_token_ms": 894.577333,
+      "peak_physical_footprint_bytes": 1148650816,
+      "peak_rss_bytes": 1044889600,
+      "peak_metal_allocated_bytes": 1071710208
+    },
+    {
+      "file": "small-q4_0-short-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-0.5b-instruct-q4_0",
+        "--ids",
+        "bench/results/milestone4/short-ids.json",
+        "--max-new-tokens",
+        "64",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:43Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:46Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "small",
+      "format": "q4_0",
+      "implementation": "engine",
+      "scenario": "short",
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "median_total_tokens_per_second": 81.26156889372254,
+      "median_decode_tokens_per_second": 89.26056092277261,
+      "median_first_token_ms": 81.773792,
+      "peak_physical_footprint_bytes": 364823368,
+      "peak_rss_bytes": 335724544,
+      "peak_metal_allocated_bytes": 286375936
+    },
+    {
+      "file": "small-q4_0-long-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-0.5b-instruct-q4_0",
+        "--ids",
+        "bench/results/milestone4/long-ids.json",
+        "--max-new-tokens",
+        "128",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:46Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:55Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "small",
+      "format": "q4_0",
+      "implementation": "engine",
+      "scenario": "long",
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "median_total_tokens_per_second": 52.28314912200364,
+      "median_decode_tokens_per_second": 84.96511137842961,
+      "median_first_token_ms": 953.015625,
+      "peak_physical_footprint_bytes": 439157576,
+      "peak_rss_bytes": 335757312,
+      "peak_metal_allocated_bytes": 362479616
+    },
+    {
+      "label": "small",
+      "format": "q4_0",
+      "implementation": "llama.cpp",
+      "scenario": "short",
+      "file": "small-q4_0-short-llama.json",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "llama-completion",
+        "--model",
+        "models/gguf/qwen2.5-0.5b-q4_0.gguf",
+        "--binary-file",
+        "bench/results/milestone4/short-prompt.txt",
+        "--n-predict",
+        "64",
+        "--ctx-size",
+        "2048",
+        "--threads",
+        "1",
+        "--threads-batch",
+        "1",
+        "--gpu-layers",
+        "99",
+        "--cache-type-k",
+        "f32",
+        "--cache-type-v",
+        "f32",
+        "--temp",
+        "0",
+        "--seed",
+        "19",
+        "--repeat-penalty",
+        "1",
+        "--samplers",
+        "temperature",
+        "--ignore-eos",
+        "--no-conversation",
+        "--simple-io",
+        "--verbose-prompt",
+        "--no-display-prompt",
+        "--perf",
+        "--verbosity",
+        "4",
+        "--log-colors",
+        "off"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:55Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:56Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "median_total_tokens_per_second": 233.54254853306085,
+      "median_decode_tokens_per_second": 258.9928057553957,
+      "median_prefill_ms": 17.88,
+      "peak_physical_footprint_bytes": 157402168,
+      "peak_rss_bytes": 478609408
+    },
+    {
+      "label": "small",
+      "format": "q4_0",
+      "implementation": "llama.cpp",
+      "scenario": "long",
+      "file": "small-q4_0-long-llama.json",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "llama-completion",
+        "--model",
+        "models/gguf/qwen2.5-0.5b-q4_0.gguf",
+        "--binary-file",
+        "bench/results/milestone4/long-prompt.txt",
+        "--n-predict",
+        "128",
+        "--ctx-size",
+        "2048",
+        "--threads",
+        "1",
+        "--threads-batch",
+        "1",
+        "--gpu-layers",
+        "99",
+        "--cache-type-k",
+        "f32",
+        "--cache-type-v",
+        "f32",
+        "--temp",
+        "0",
+        "--seed",
+        "19",
+        "--repeat-penalty",
+        "1",
+        "--samplers",
+        "temperature",
+        "--ignore-eos",
+        "--no-conversation",
+        "--simple-io",
+        "--verbose-prompt",
+        "--no-display-prompt",
+        "--perf",
+        "--verbosity",
+        "4",
+        "--log-colors",
+        "off"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:56Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:59Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "median_total_tokens_per_second": 196.88672860395005,
+      "median_decode_tokens_per_second": 223.69788455780036,
+      "median_prefill_ms": 53.4,
+      "peak_physical_footprint_bytes": 162038840,
+      "peak_rss_bytes": 483622912
+    },
+    {
+      "file": "big-f16-short-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-7b-instruct-f16",
+        "--ids",
+        "bench/results/milestone4/short-ids.json",
+        "--max-new-tokens",
+        "64",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:01:22Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:02:01Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "big",
+      "format": "f16",
+      "implementation": "engine",
+      "scenario": "short",
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "median_total_tokens_per_second": 5.933056787221706,
+      "median_decode_tokens_per_second": 6.592354182533571,
+      "median_first_token_ms": 1230.464833,
+      "peak_physical_footprint_bytes": 15351835904,
+      "peak_rss_bytes": 9909387264,
+      "peak_metal_allocated_bytes": 15258976256
+    },
+    {
+      "file": "big-f16-long-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-7b-instruct-f16",
+        "--ids",
+        "bench/results/milestone4/long-ids.json",
+        "--max-new-tokens",
+        "128",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:02:01Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:04:06Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "big",
+      "format": "f16",
+      "implementation": "engine",
+      "scenario": "long",
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "median_total_tokens_per_second": 3.710478516655346,
+      "median_decode_tokens_per_second": 6.490589385088834,
+      "median_first_token_ms": 14936.292,
+      "peak_physical_footprint_bytes": 15639588072,
+      "peak_rss_bytes": 9703702528,
+      "peak_metal_allocated_bytes": 15555395584
+    },
+    {
+      "file": "big-q4_0-short-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-7b-instruct-q4_0",
+        "--ids",
+        "bench/results/milestone4/short-ids.json",
+        "--max-new-tokens",
+        "64",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:05:18Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:05:50Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "big",
+      "format": "q4_0",
+      "implementation": "engine",
+      "scenario": "short",
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "median_total_tokens_per_second": 6.272025410383395,
+      "median_decode_tokens_per_second": 7.126453909178476,
+      "median_first_token_ms": 1367.063416,
+      "peak_physical_footprint_bytes": 4394716808,
+      "peak_rss_bytes": 4343234560,
+      "peak_metal_allocated_bytes": 4312006656
+    },
+    {
+      "file": "big-q4_0-long-engine.json",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--backend",
+        "metal",
+        "--model",
+        "models/qwen2.5-7b-instruct-q4_0",
+        "--ids",
+        "bench/results/milestone4/long-ids.json",
+        "--max-new-tokens",
+        "128",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:05:50Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:07:48Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "label": "big",
+      "format": "q4_0",
+      "implementation": "engine",
+      "scenario": "long",
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "median_total_tokens_per_second": 3.793672974453154,
+      "median_decode_tokens_per_second": 6.985649419780606,
+      "median_first_token_ms": 15560.246625,
+      "peak_physical_footprint_bytes": 4687318712,
+      "peak_rss_bytes": 4343185408,
+      "peak_metal_allocated_bytes": 4608425984
+    },
+    {
+      "label": "big",
+      "format": "q4_0",
+      "implementation": "llama.cpp",
+      "scenario": "short",
+      "file": "big-q4_0-short-llama.json",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "llama-completion",
+        "--model",
+        "models/gguf/qwen2.5-7b-q4_0.gguf",
+        "--binary-file",
+        "bench/results/milestone4/short-prompt.txt",
+        "--n-predict",
+        "64",
+        "--ctx-size",
+        "2048",
+        "--threads",
+        "1",
+        "--threads-batch",
+        "1",
+        "--gpu-layers",
+        "99",
+        "--cache-type-k",
+        "f32",
+        "--cache-type-v",
+        "f32",
+        "--temp",
+        "0",
+        "--seed",
+        "19",
+        "--repeat-penalty",
+        "1",
+        "--samplers",
+        "temperature",
+        "--ignore-eos",
+        "--no-conversation",
+        "--simple-io",
+        "--verbose-prompt",
+        "--no-display-prompt",
+        "--perf",
+        "--verbosity",
+        "4",
+        "--log-colors",
+        "off"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:07:48Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:07:57Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "median_total_tokens_per_second": 25.851065548608084,
+      "median_decode_tokens_per_second": 27.448947136813395,
+      "median_prefill_ms": 166.12,
+      "peak_physical_footprint_bytes": 345559072,
+      "peak_rss_bytes": 4672487424
+    },
+    {
+      "label": "big",
+      "format": "q4_0",
+      "implementation": "llama.cpp",
+      "scenario": "long",
+      "file": "big-q4_0-long-llama.json",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "llama-completion",
+        "--model",
+        "models/gguf/qwen2.5-7b-q4_0.gguf",
+        "--binary-file",
+        "bench/results/milestone4/long-prompt.txt",
+        "--n-predict",
+        "128",
+        "--ctx-size",
+        "2048",
+        "--threads",
+        "1",
+        "--threads-batch",
+        "1",
+        "--gpu-layers",
+        "99",
+        "--cache-type-k",
+        "f32",
+        "--cache-type-v",
+        "f32",
+        "--temp",
+        "0",
+        "--seed",
+        "19",
+        "--repeat-penalty",
+        "1",
+        "--samplers",
+        "temperature",
+        "--ignore-eos",
+        "--no-conversation",
+        "--simple-io",
+        "--verbose-prompt",
+        "--no-display-prompt",
+        "--perf",
+        "--verbosity",
+        "4",
+        "--log-colors",
+        "off"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:07:57Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:08:17Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "median_total_tokens_per_second": 21.046020082506978,
+      "median_decode_tokens_per_second": 24.1584030344476,
+      "median_prefill_ms": 796.72,
+      "peak_physical_footprint_bytes": 359829512,
+      "peak_rss_bytes": 4685774848
+    }
+  ],
+  "perplexity": [
+    {
+      "file": "small-f16-ppl.json",
+      "command": [
+        "build/release/llm_eval",
+        "ppl",
+        "--model",
+        "models/qwen2.5-0.5b-instruct-f16",
+        "--ids",
+        "bench/results/milestone4/small-ppl-ids.json"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:21Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:26Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "data": {
+        "backend": "metal",
+        "elapsed_ms": 5127.828375,
+        "load_ms": 270.055833,
+        "memory": {
+          "peak_metal_allocated_bytes": 1168670720,
+          "peak_physical_footprint_bytes": 1400587800,
+          "peak_rss_bytes": 1353990144,
+          "physical_footprint_bytes": 1220724152
+        },
+        "mode": "ppl",
+        "nll": 6254.844273008108,
+        "perplexity": 21.458055739651062,
+        "policy": "independent windows; no BOS; score tokens 1..N-1 over full model vocabulary; F64 logsumexp",
+        "precision": "F16",
+        "targets": 2040,
+        "windows": [
+          {
+            "elapsed_ms": 657.33425,
+            "nll": 705.9942772969304,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 642.752458,
+            "nll": 718.0849219237582,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 645.517708,
+            "nll": 817.6345429221313,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 633.994,
+            "nll": 753.2312351091527,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 640.587792,
+            "nll": 801.4335552021906,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 633.279958,
+            "nll": 775.3605752643002,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 640.702834,
+            "nll": 858.4267620510625,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 633.562917,
+            "nll": 824.6784032385815,
+            "targets": 255,
+            "tokens": 256
+          }
+        ]
+      },
+      "label": "small",
+      "format": "f16"
+    },
+    {
+      "file": "small-q4_0-ppl.json",
+      "command": [
+        "build/release/llm_eval",
+        "ppl",
+        "--model",
+        "models/qwen2.5-0.5b-instruct-q4_0",
+        "--ids",
+        "bench/results/milestone4/small-ppl-ids.json"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T07:59:38Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T07:59:43Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "data": {
+        "backend": "metal",
+        "elapsed_ms": 5506.927,
+        "load_ms": 148.533708,
+        "memory": {
+          "peak_metal_allocated_bytes": 459440128,
+          "peak_physical_footprint_bytes": 691045432,
+          "peak_rss_bytes": 644792320,
+          "physical_footprint_bytes": 514868184
+        },
+        "mode": "ppl",
+        "nll": 6585.475279707167,
+        "perplexity": 25.23354239095058,
+        "policy": "independent windows; no BOS; score tokens 1..N-1 over full model vocabulary; F64 logsumexp",
+        "precision": "Q4_0",
+        "targets": 2040,
+        "windows": [
+          {
+            "elapsed_ms": 697.626416,
+            "nll": 748.1457452328572,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 680.924083,
+            "nll": 739.8618662033448,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 679.938042,
+            "nll": 868.4613457512803,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 692.163042,
+            "nll": 779.9789030420687,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 691.011667,
+            "nll": 829.8037718274139,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 691.669833,
+            "nll": 838.6359092452058,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 692.421916,
+            "nll": 900.041317421683,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 681.072167,
+            "nll": 880.5464209833133,
+            "targets": 255,
+            "tokens": 256
+          }
+        ]
+      },
+      "label": "small",
+      "format": "q4_0"
+    },
+    {
+      "file": "big-f16-ppl.json",
+      "command": [
+        "build/release/llm_eval",
+        "ppl",
+        "--model",
+        "models/qwen2.5-7b-instruct-f16",
+        "--ids",
+        "bench/results/milestone4/big-ppl-ids.json"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:00:11Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:01:22Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "data": {
+        "backend": "metal",
+        "elapsed_ms": 66826.048833,
+        "load_ms": 4458.274667,
+        "memory": {
+          "peak_metal_allocated_bytes": 15482552320,
+          "peak_physical_footprint_bytes": 15721590256,
+          "peak_rss_bytes": 6597918720,
+          "physical_footprint_bytes": 15448468832
+        },
+        "mode": "ppl",
+        "nll": 5271.995185133948,
+        "perplexity": 13.254158672479246,
+        "policy": "independent windows; no BOS; score tokens 1..N-1 over full model vocabulary; F64 logsumexp",
+        "precision": "F16",
+        "targets": 2040,
+        "windows": [
+          {
+            "elapsed_ms": 11170.418291,
+            "nll": 588.7535619418679,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 7863.127708,
+            "nll": 597.6960737363564,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 7991.761,
+            "nll": 670.3053185960406,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 7980.75025,
+            "nll": 673.1707580690314,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 7882.099667,
+            "nll": 710.5879372432569,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 8045.969666,
+            "nll": 663.5200307014214,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 7929.402667,
+            "nll": 723.5677306087035,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 7962.381416,
+            "nll": 644.3937742372705,
+            "targets": 255,
+            "tokens": 256
+          }
+        ]
+      },
+      "label": "big",
+      "format": "f16"
+    },
+    {
+      "file": "big-q4_0-ppl.json",
+      "command": [
+        "build/release/llm_eval",
+        "ppl",
+        "--model",
+        "models/qwen2.5-7b-instruct-q4_0",
+        "--ids",
+        "bench/results/milestone4/big-ppl-ids.json"
+      ],
+      "before_power": {
+        "at_utc": "2026-11-19T08:04:09Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "after_power": {
+        "at_utc": "2026-11-19T08:05:17Z",
+        "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+        "low_power_mode": "lowpowermode         0",
+        "on_ac": true,
+        "low_power_mode_off": true
+      },
+      "data": {
+        "backend": "metal",
+        "elapsed_ms": 67225.384958,
+        "load_ms": 847.190458,
+        "memory": {
+          "peak_metal_allocated_bytes": 4535582720,
+          "peak_physical_footprint_bytes": 4769402720,
+          "peak_rss_bytes": 4651204608,
+          "physical_footprint_bytes": 4505210600
+        },
+        "mode": "ppl",
+        "nll": 5317.364578327763,
+        "perplexity": 13.552232093220388,
+        "policy": "independent windows; no BOS; score tokens 1..N-1 over full model vocabulary; F64 logsumexp",
+        "precision": "Q4_0",
+        "targets": 2040,
+        "windows": [
+          {
+            "elapsed_ms": 8638.33475,
+            "nll": 596.6692754255483,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 8462.327,
+            "nll": 583.2070705283817,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 8424.598625,
+            "nll": 686.5987151550509,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 8424.47375,
+            "nll": 687.578014068267,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 8397.577334,
+            "nll": 702.2730733943953,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 8283.845792,
+            "nll": 664.6566796886914,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 8306.000291,
+            "nll": 732.3709255901082,
+            "targets": 255,
+            "tokens": 256
+          },
+          {
+            "elapsed_ms": 8288.116042,
+            "nll": 664.0108244773207,
+            "targets": 255,
+            "tokens": 256
+          }
+        ]
+      },
+      "label": "big",
+      "format": "q4_0"
+    }
+  ],
+  "soak": {
+    "file": "soak-summary.json",
+    "elapsed_ms": 602688.428417
+  },
+  "final_power": {
+    "at_utc": "2026-11-19T08:18:22Z",
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=0)\t100%; charged; 0:00 remaining present: true",
+    "low_power_mode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode_off": true
+  }
+}

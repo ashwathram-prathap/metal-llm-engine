@@ -27,7 +27,8 @@ public:
     MTL::Device* device() const { return device_.get(); }
     MTL::CommandQueue* queue() const { return queue_.get(); }
     MTL::ComputePipelineState* pipeline(const std::string& name) const;
-    Buffer buffer(std::size_t count, bool shared = true) const { return Buffer(device(), count, shared); }
+    Buffer buffer(std::size_t count, bool shared = true) const;
+    std::size_t peak_allocated_bytes() const { return peak_allocated_; }
     Buffer upload(FloatView values) const;
     std::string name() const;
     void start_capture(const std::filesystem::path& path) const;
@@ -36,6 +37,7 @@ private:
     NS::SharedPtr<MTL::Device> device_;
     NS::SharedPtr<MTL::CommandQueue> queue_;
     std::map<std::string, NS::SharedPtr<MTL::ComputePipelineState>> pipelines_;
+    mutable std::size_t peak_allocated_ = 0;
 };
 // One batch per forward pass. Dispatches are ordered; completion is the CPU/GPU
 // ownership boundary. GPU timestamps are useful only after waitUntilCompleted.

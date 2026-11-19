@@ -1,5 +1,66 @@
 # Build log
 
+## November 19, 2026 — verified Q4 and the 7B run
+
+The original C++ converter and Metal kernels now run Qwen2.5-7B-Instruct
+(7,615,616,512 parameters) on the 24 GB M5 MacBook Air. Q4_0 uses groups of
+32 with signed FP16 scales, 4.5 effective bits per matrix weight, and F32
+norms/biases, activations and KV cache. The pinned checkpoint is Apache-2.0;
+this is not an 8B checkpoint claim.
+
+At 47 prompt / 64 output tokens, FP16 measured
+5.933 total tokens/s and
+14.298 GiB peak physical footprint.
+Q4 measured **6.272 tokens/s** and **4.093 GiB**:
+1.06x the measured throughput and 71.4% less
+peak footprint for this workload. llama.cpp measured **25.851
+tokens/s** with identical Q4 tensor payloads; the custom engine is slower.
+All rows and both memory counters are in the
+[benchmark table](bench/results/milestone4/benchmark-table.md).
+
+| Model | FP16 perplexity | Q4_0 perplexity | Change |
+|---|---:|---:|---:|
+| Qwen2.5-0.5B | 21.4581 | 25.2335 | +17.59% |
+| Qwen2.5-7B | 13.2542 | 13.5522 | +2.25% |
+
+Quality uses the pinned WikiText-2 excerpt with 2,040 targets in independent
+256-token windows, not the complete dataset. FP16 is the unquantized baseline;
+both quantizers consume the same FP16 intermediate. An early direct-BF16
+conversion produced different zero-scale embedding blocks; the diagnostic is
+retained and the accepted per-tensor byte audits all pass. Baseline token 128247
+metadata is explicitly normalized to the classification its pinned loader
+applies automatically; weights, strings and merges remain unchanged and exact
+benchmark input IDs must match.
+
+The continuous Q4 run lasted **602.7 seconds**. Its first
+interval measured **6.196 total tokens/s**, and its last
+**6.270 total tokens/s**. Initial means the first minute of
+this run after preceding benchmarks, not a cold laptop. Every observation was
+on AC with Low Power Mode off. No temperature/GPU-clock telemetry was collected;
+no thermal throttling claim follows from these rates or from `pmset` alone.
+
+![Q4 speed, memory, quality and sustained run](bench/results/milestone4/quantization.png)
+
+Reproduce: `bash bench/milestone4.sh`. The script records hardware, power,
+exact checkpoint/revision, quantization, token IDs/lengths, raw samples,
+source/binary hashes, package versions, loss windows and baseline commands.
+The clean build and full regression run pass with zero warnings, including all
+original cases and 140 new packed Metal comparisons at unchanged bounds.
+See [the audit summary](bench/results/milestone4/summary.json),
+[metadata](bench/results/milestone4/metadata.json) and
+[soak summary](bench/results/milestone4/soak-summary.json).
+
+Suggested 20–30 second recording: show the pinned 7B model and Q4 manifest;
+run the README single-turn Metal chat command; then show the measured FP16/Q4
+and llama.cpp rows and the sustained-run chart. Use the saved measurements
+as labels, not a new unlabeled live speed claim. No recording is claimed made.
+
+Suggested factual post: “Codex built a C++20/Metal Qwen2.5 engine under my
+direction. The 7,615,616,512-parameter Q4 model measured 6.272
+tokens/s and 4.093 GiB peak footprint at 47/64 on my M5 Air.
+llama.cpp was faster at 25.851 tokens/s. Tests pass; my code
+review is in progress.”
+
 ## November 19, 2026 — direct Metal Qwen verified on the M5
 
 The complete milestone-3 machine acceptance command now passes. The previous

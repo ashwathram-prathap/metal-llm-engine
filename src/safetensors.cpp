@@ -4,6 +4,7 @@
 #include <cerrno>
 #include <cstring>
 #include <fcntl.h>
+#include <fstream>
 #include <limits>
 #include <nlohmann/json.hpp>
 #include <stdexcept>
@@ -49,7 +50,8 @@ struct SafeTensors::Impl {
     std::unordered_map<std::string, std::vector<float>> expanded;
     std::vector<std::shared_ptr<void>> allocated;
     std::unordered_map<std::string, TensorView> tensors;
-    explicit Impl(const std::filesystem::path& path, const TensorAllocator& allocate) : mapping(std::make_unique<Mapping>(path)) {
+    explicit Impl(const std::filesystem::path& path, const TensorAllocator& allocate, const PackedAllocator& packed)
+        : mapping(std::make_unique<Mapping>(path)) {
         static_assert(std::endian::native == std::endian::little);
         static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559);
         std::uint64_t header_length = 0;
@@ -70,6 +72,13 @@ struct SafeTensors::Impl {
             });
         const auto offset = 8 + static_cast<std::size_t>(header_length);
         const auto available = mapping->size - offset;
+        // Packed GPU payloads are read directly into shared storage. Touching a
+        // second mmap copy of all large-model weights would inflate the load peak.
+        std::ifstream packed_input;
+        if (packed) { packed_input.open(path, std::ios::binary); if (!packed_input) throw std::runtime_error("cannot read packed weights"); }
+        const auto metadata = header.value("__metadata__", nlohmann::json::object());
+        const bool q4 = metadata.value("llm_engine_quantization", std::string{}) == "q4_0_v1";
+        const auto q4_columns = q4 ? nlohmann::json::parse(metadata.at("llm_engine_q4_columns").get<std::string>()) : nlohmann::json::object();
         bool borrows_mapping = false;
         std::vector<std::pair<std::size_t, std::size_t>> ranges;
         for (const auto& [name, item] : header.items()) {
@@ -79,8 +88,9 @@ struct SafeTensors::Impl {
                 continue;
             }
             const auto dtype = item.at("dtype").get<std::string>();
-            if (dtype != "F32" && dtype != "BF16") throw std::runtime_error("safetensors: supported dtypes are F32 and BF16");
-            const std::size_t element_bytes = dtype == "BF16" ? 2 : 4;
+            if (dtype != "F32" && dtype != "BF16" && dtype != "F16" && !(dtype == "U8" && q4))
+                throw std::runtime_error("safetensors: unsupported dtype/quantization");
+            const std::size_t element_bytes = dtype == "U8" ? 1 : ((dtype == "BF16" || dtype == "F16") ? 2 : 4);
             if (!item.at("shape").is_array() || !item.at("data_offsets").is_array() || item.at("data_offsets").size() != 2)
                 throw std::runtime_error("safetensors: invalid shape/offsets");
             std::size_t count = 1;
@@ -98,7 +108,27 @@ struct SafeTensors::Impl {
                 || last - first != count * element_bytes)
                 throw std::runtime_error("safetensors: invalid tensor range");
             const auto* data = mapping->data + offset + first;
-            if (dtype == "BF16" || allocate) {
+            if (dtype == "F16" || dtype == "U8") {
+                const auto storage = dtype == "F16" ? WeightStorage::f16 : WeightStorage::q4_0;
+                std::size_t columns = 0;
+                if (storage == WeightStorage::q4_0) {
+                    columns = nonnegative(q4_columns.at(name));
+                    if (shape.size() != 3 || !shape[0] || shape[2] != q4_block_bytes || shape[1] != q4_row_bytes(columns) / q4_block_bytes
+                        || shape[0] > std::numeric_limits<std::size_t>::max() / columns)
+                        throw std::runtime_error("invalid packed Q4 shape");
+                    shape = {shape[0], columns}; count = shape[0] * columns;
+                }
+                if (packed) {
+                    auto allocation = packed(name, storage, last - first);
+                    if (!allocation.owner || allocation.bytes.size() != last - first || (last != first && !allocation.bytes.data()))
+                        throw std::runtime_error("invalid packed backend allocation");
+                    packed_input.seekg(static_cast<std::streamoff>(offset + first));
+                    packed_input.read(reinterpret_cast<char*>(allocation.bytes.data()), static_cast<std::streamsize>(allocation.bytes.size()));
+                    if (!packed_input) throw std::runtime_error("cannot read packed tensor payload");
+                    data = allocation.bytes.data(); allocated.push_back(std::move(allocation.owner));
+                } else borrows_mapping = true;
+                tensors.emplace(name, TensorView{std::move(shape), FloatView(data, count, storage, columns)});
+            } else if (dtype == "BF16" || allocate) {
                 std::span<float> values;
                 if (allocate) {
                     auto storage = allocate(name, count);
@@ -137,8 +167,8 @@ struct SafeTensors::Impl {
         if (!borrows_mapping) mapping.reset();
     }
 };
-SafeTensors::SafeTensors(const std::filesystem::path& path, TensorAllocator allocate)
-    : impl_(std::make_unique<Impl>(path, allocate)) {}
+SafeTensors::SafeTensors(const std::filesystem::path& path, TensorAllocator allocate, PackedAllocator packed)
+    : impl_(std::make_unique<Impl>(path, allocate, packed)) {}
 SafeTensors::~SafeTensors() = default;
 const TensorView& SafeTensors::at(const std::string& name) const { return impl_->tensors.at(name); }
 const std::unordered_map<std::string, TensorView>& SafeTensors::tensors() const { return impl_->tensors; }

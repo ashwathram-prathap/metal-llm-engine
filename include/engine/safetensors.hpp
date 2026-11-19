@@ -20,12 +20,14 @@ struct TensorAllocation {
     std::span<float> values;
 };
 using TensorAllocator = std::function<TensorAllocation(const std::string&, std::size_t)>;
+struct PackedAllocation { std::shared_ptr<void> owner; std::span<std::byte> bytes; };
+using PackedAllocator = std::function<PackedAllocation(const std::string&, WeightStorage, std::size_t)>;
 
 // Views borrow either the F32 mapping or owned BF16-to-F32 expansion buffers.
 // The SafeTensors owner must outlive every view.
 class SafeTensors {
 public:
-    explicit SafeTensors(const std::filesystem::path& path, TensorAllocator allocate = {});
+    explicit SafeTensors(const std::filesystem::path& path, TensorAllocator allocate = {}, PackedAllocator packed = {});
     ~SafeTensors();
     SafeTensors(const SafeTensors&) = delete;
     SafeTensors& operator=(const SafeTensors&) = delete;

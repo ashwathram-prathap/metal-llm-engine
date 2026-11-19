@@ -1,0 +1,67 @@
+{
+  "backend": "metal",
+  "elapsed_ms": 66826.048833,
+  "load_ms": 4458.274667,
+  "memory": {
+    "peak_metal_allocated_bytes": 15482552320,
+    "peak_physical_footprint_bytes": 15721590256,
+    "peak_rss_bytes": 6597918720,
+    "physical_footprint_bytes": 15448468832
+  },
+  "mode": "ppl",
+  "nll": 5271.995185133948,
+  "perplexity": 13.254158672479246,
+  "policy": "independent windows; no BOS; score tokens 1..N-1 over full model vocabulary; F64 logsumexp",
+  "precision": "F16",
+  "targets": 2040,
+  "windows": [
+    {
+      "elapsed_ms": 11170.418291,
+      "nll": 588.7535619418679,
+      "targets": 255,
+      "tokens": 256
+    },
+    {
+      "elapsed_ms": 7863.127708,
+      "nll": 597.6960737363564,
+      "targets": 255,
+      "tokens": 256
+    },
+    {
+      "elapsed_ms": 7991.761,
+      "nll": 670.3053185960406,
+      "targets": 255,
+      "tokens": 256
+    },
+    {
+      "elapsed_ms": 7980.75025,
+      "nll": 673.1707580690314,
+      "targets": 255,
+      "tokens": 256
+    },
+    {
+      "elapsed_ms": 7882.099667,
+      "nll": 710.5879372432569,
+      "targets": 255,
+      "tokens": 256
+    },
+    {
+      "elapsed_ms": 8045.969666,
+      "nll": 663.5200307014214,
+      "targets": 255,
+      "tokens": 256
+    },
+    {
+      "elapsed_ms": 7929.402667,
+      "nll": 723.5677306087035,
+      "targets": 255,
+      "tokens": 256
+    },
+    {
+      "elapsed_ms": 7962.381416,
+      "nll": 644.3937742372705,
+      "targets": 255,
+      "tokens": 256
+    }
+  ]
+}
