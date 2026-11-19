@@ -1,5 +1,80 @@
 # Build log
 
+## November 19, 2026 — Q4 decode unpacking optimization
+
+The new block matvec reads paired packed bytes, dequantizes four weights per lane
+into FP32 registers and shares input fragments across two output rows. The
+original partial-block path, FP16/F32 kernels and prefill matmul are retained.
+Codex wrote the change and tests under Ashwathram's direction; his review and
+hands-on implementation remain pending.
+
+**Power limitation:** `pmset` reported Battery Power with Low Power Mode off
+throughout this session's measurements. The requested AC condition was not met.
+These are matched battery before/after runs, separate from the older AC table.
+No power setting was changed and no thermal throttling is claimed.
+
+| Model | Prompt/output | Before decode tok/s | After decode tok/s | Speedup | llama.cpp rerun decode tok/s | After total tok/s |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen 0.5B | 47/64 | 89.316 | 222.186 | 2.488x | 273.996 | 176.077 |
+| Qwen 0.5B | 512/128 | 85.013 | 196.658 | 2.313x | 222.557 | 80.010 |
+| Qwen 7B | 47/64 | 7.251 | 23.550 | 3.248x | 27.557 | 15.973 |
+| Qwen 7B | 512/128 | 7.145 | 20.815 | 2.913x | 24.108 | 6.187 |
+
+For 7B at 47/64, decode improved **3.248×**, from
+**7.251 to 23.550 tok/s**. llama.cpp reran at
+**27.557 tok/s**, leaving a **1.17×** decode gap.
+The before llama.cpp measurement was 27.502 tok/s.
+The corresponding engine total rates are 6.386 and
+15.973 tok/s. All four measured decode workloads improve;
+all before/after greedy output sequences agree.
+
+The pre-change real 7B decode diagnostic assigns 136.738 ms of summed GPU time
+to matvec, reading 3,977,035,776 Q4 matrix bytes per token at 29.085 GB/s useful
+weight bandwidth. FP16 reads 14,140,571,648 bytes at 95.041 GB/s. The optimized
+Q4 matvec takes 40.958 ms at 97.101 GB/s. This is useful-payload bandwidth, not
+a physical DRAM-counter result. Profiling serializes actual dispatches; normal
+throughput is measured with profiling disabled. Full per-kernel tables and the
+threadgroup experiment are in DESIGN.md and the evidence directory.
+
+Validation: `bash tools/test_all.sh` passes, the clean build and acceptance logs
+have zero warnings, and both 7B FP16/Q4 reference suites pass at their original
+tolerances. All 140 original packed cases plus 168 added boundary/offset/guard
+checks pass. Fresh per-tensor audits confirm byte-identical Q4 payloads between
+both engines. No model, precision policy, prompt ID or output count changed.
+
+Hardware: Apple M5 MacBook Air, 24 GB, macOS 27.2. Checkpoints and revisions are
+unchanged from milestone 4: Qwen2.5-0.5B-Instruct
+`7ae557604adf67be50417f59c2c2f167def9a775` and Qwen2.5-7B-Instruct
+`a09a35458c702b33eeacc393d103063234e8bc28`, Apache-2.0. Group-32 Q4_0,
+signed FP16 scales, all rank-two weights quantized, F32 norms/biases and KV.
+The baseline is llama.cpp `b1b770d90d94cad9e9ea5b993bdbc383a522fb28`.
+Three-repeat medians exclude loading/tokenization; the documented warmup,
+EOS and sampling-timer differences are retained. Runs are sequential with no
+controlled thermal cooldown. No new perplexity or sustained-speed result is
+claimed for this optimization; the earlier results below remain historical.
+
+![Q4 decode before and after](bench/results/perf-q4/decode.png)
+
+Evidence: [summary](bench/results/perf-q4/summary.json),
+[audit](bench/results/perf-q4/audit.json), and
+[raw run metadata](bench/results/perf-q4/after/metadata.json).
+Rerun the original/optimized sources with `bash bench/perf_q4.sh before|after`
+(explicit `--battery` for this session's conditions), then
+`ruby bench/summarize_perf_q4.rb` and `ruby bench/audit_perf_q4.rb`.
+Generate the PNG with `bench/chart_perf_q4.swift`, which reads recorded JSON.
+
+Suggested 25-second recording: show the before/after chart for five seconds,
+run the README's 7B greedy chat command, then show the measured decode row and
+passing audit. Keep the Battery Power label visible. This is a recording plan,
+not a claim that a video has been recorded or published.
+
+Suggested factual post: “I directed a Q4 decode optimization with Codex on my
+M5 Air. On the fixed 7B 47/64 workload, decode went from 7.251 to
+23.550 tok/s; llama.cpp measured 27.557. The packed weights match byte
+for byte. Tests pass at the original tolerances. These runs were on battery,
+and AC verification is still pending. Codex wrote the implementation and tests;
+I am studying the components.” Nothing has been published or pushed.
+
 ## November 19, 2026 — verified Q4 and the 7B run
 
 The original C++ converter and Metal kernels now run Qwen2.5-7B-Instruct

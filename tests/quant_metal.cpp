@@ -64,6 +64,38 @@ int main(int argc, char** argv) {
                 compare("packed-last-row-offset", by.host().first(out), math::linear_transposed(std::span(x).last(width), 1, width, decoded, out));
             }
         }
+        // Keep the original fixtures and RNG stream above unchanged. Exercise
+        // complete-block tails, output-row pairs and unaligned input offsets in
+        // the new vector path, including guard values beyond the output.
+        std::mt19937 block_random(20261119);
+        for (std::size_t width : {32U,64U,96U,128U,3584U,18944U})
+        for (std::size_t out : {1U,2U,3U,7U,8U,9U,17U}) {
+            std::vector<std::byte> raw(out * q4_row_bytes(width));
+            std::vector<float> row(width), decoded(out * width), input(width + 1), bias(out);
+            for (std::size_t r = 0; r < out; ++r) {
+                for (float& v : row) v = (static_cast<float>(block_random() % 2001) / 1000.F - 1) * .1F;
+                if (r == 0) for (std::size_t i = 0; i < width; ++i)
+                    row[i] = half_to_float(static_cast<std::uint16_t>(i % 1024));
+                quantize_q4_row(row, std::span(raw).subspan(r * q4_row_bytes(width), q4_row_bytes(width)));
+            }
+            FloatView view(raw.data(), out * width, WeightStorage::q4_0, width);
+            for (std::size_t i = 0; i < decoded.size(); ++i) decoded[i] = view[i];
+            for (float& v : input) v = static_cast<float>(block_random() % 2001) / 1000.F - 1;
+            for (float& v : bias) v = -.125F;
+            auto weights = runtime.buffer((raw.size() + 3) / 4);
+            std::memcpy(weights.host().data(), raw.data(), raw.size());
+            auto bx = runtime.upload(input), bb = runtime.upload(bias), by = runtime.buffer(out + 3);
+            for (bool has_bias : {false,true}) {
+                std::fill(by.host().begin(), by.host().end(), 12345.F);
+                { metal::Batch b(runtime); metal::linear(b, bx, weights, has_bias ? &bb : nullptr, by,
+                    1, width, out, 1, WeightStorage::q4_0); b.finish(); }
+                const auto name = "q4-block-offset-1-" + std::to_string(width) + "x" + std::to_string(out) + (has_bias ? "-bias" : "");
+                compare(name, by.host().first(out), math::linear_transposed(std::span(input).subspan(1), 1,
+                    width, decoded, out, has_bias ? FloatView(bias) : FloatView(nullptr,0)));
+                const std::vector<float> guards(3, 12345.F);
+                compare(name + "-guard", by.host().subspan(out), guards, true);
+            }
+        }
         report["passed"] = true;
     } catch (const std::exception& e) { report["error"] = e.what(); }
     if (argc == 2) { std::ofstream out(argv[1]); out << report.dump(2) << '\n'; if (!out) return 2; }

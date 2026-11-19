@@ -1,0 +1,9076 @@
+{
+  "device": "Apple M5",
+  "dispatches": [
+    {
+      "gpu_ms": 0.002374988980591297,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "embedding_q4",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007374968845397234,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2546666655689478,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04395830910652876,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04516670014709234,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0021249870769679546,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0020416919142007828,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0014166580513119698,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005499983672052622,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0036249984987080097,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009374984074383974,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25987497065216303,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0018749851733446121,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00762502895668149,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3060416677035391,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.292250002734363,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00241666566580534,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.306583289988339,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0016666599549353123,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007375027053058147,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25895837461575866,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.042583385948091745,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04408333916217089,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002125045284628868,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002125045284628868,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001374981366097927,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00562501372769475,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0031249946914613247,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009333307389169931,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25862501934170723,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0014999532140791416,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0077500008046627045,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2822500430047512,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2889583595097065,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002374988980591297,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3261249987408519,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0015416881069540977,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0077500008046627045,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25099999038502574,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04095834447070956,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04412501584738493,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0022500171326100826,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0019583385437726974,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0014166580513119698,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005499983672052622,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0029999646358191967,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.010249961633235216,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.5332500440999866,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0017499551177024841,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007916649337857962,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2933749821968377,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2870000209659338,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002374988980591297,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3176249922253191,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0077500008046627045,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.24745834525674582,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04412501584738493,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04108331631869078,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002249958924949169,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00200001522898674,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001374981366097927,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0061666942201554775,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00300002284348011,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.010083371307700872,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2464166609570384,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007374968845397234,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2974583660252392,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2909999932162464,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0023333122953772545,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3221250264905393,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0015416881069540977,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007791677489876747,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2543750451877713,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04091666778549552,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0442083110101521,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002125045284628868,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002374988980591297,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005583337042480707,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0031666713766753674,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.010000017937272787,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25245832512155175,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.008750008419156075,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2882916489616036,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.293000008445233,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0024583423510193825,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3099583447910845,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001708336640149355,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007375027053058147,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.258374959230423,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04133337642997503,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04395830910652876,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00220834044739604,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00200001522898674,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0014999532140791416,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0055416603572666645,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00320834806188941,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.010166666470468044,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2508750185370445,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001374981366097927,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0072499969974160194,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.290083338972181,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.292916655074805,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00241666566580534,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3101250515319407,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0017499551177024841,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00741670373827219,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25929161347448826,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04087499110028148,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.044249987695366144,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002125045284628868,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0020416919142007828,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001374981366097927,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0056666904129087925,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0031249946914613247,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009874987881630659,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2589999930933118,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0077500008046627045,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.6525416285730898,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.293708337470889,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0023750471882522106,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3107499689795077,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001708336640149355,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007416645530611277,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.257666630204767,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04087504930794239,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0439999857917428,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0022500171326100826,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002083310391753912,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005541718564927578,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.003249966539442539,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00945833744481206,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25679165264591575,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0014166580513119698,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0076249707490205765,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.283541671000421,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2859166599810123,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002374988980591297,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3065833481959999,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0019999570213258266,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007375027053058147,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25916664162650704,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04087499110028148,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0439999857917428,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0021249870769679546,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002083310391753912,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0014166580513119698,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00600004568696022,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0031666713766753674,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009333307389169931,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25412498507648706,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.008124974556267262,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3144999975338578,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.7441250383853912,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0026249908842146397,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3127917191013694,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0015416881069540977,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007375027053058147,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2540416899137199,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04391669062897563,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04408333916217089,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0021249870769679546,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0021249870769679546,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001374981366097927,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00583333894610405,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0031249946914613247,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009500014130026102,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25391665985807776,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0014999532140791416,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007708382327109575,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2906250194646418,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2882499722763896,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002791639417409897,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3188750017434359,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0016249832697212696,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00783335417509079,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2453750348649919,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04395830910652876,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04075001925230026,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0022500171326100826,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0018749851733446121,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001374981366097927,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005999987479299307,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002916669473052025,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.010083313100039959,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.24654169101268053,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0016249832697212696,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007333350367844105,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.297208305913955,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.289208303205669,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0022500171326100826,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3216250226832926,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0077500008046627045,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.24158332962542772,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04391669062897563,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04091666778549552,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00220834044739604,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0019166618585586548,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0013750395737588406,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00600004568696022,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0030416413210332394,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.010083313100039959,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.24612498236820102,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007374968845397234,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2991250259801745,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2954166741110384,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0024167238734662533,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.320375013165176,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007875030860304832,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.24875003146007657,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.041041639633476734,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04474999150261283,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0023333122953772545,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00200001522898674,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005916692316532135,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00300002284348011,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.010083313100039959,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2411666209809482,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0072499969974160194,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2977083679288626,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.298666640650481,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0022500171326100826,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3166666612960398,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001625041477382183,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007916649337857962,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2515832893550396,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04095834447070956,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04374998388811946,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002249958924949169,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0018749851733446121,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005583337042480707,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.003041699528694153,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009916664566844702,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2496250090189278,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0015833647921681404,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007374968845397234,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2932500103488564,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2987916707061231,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002374988980591297,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3164999545551836,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001625041477382183,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007708324119448662,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2523750299587846,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04254165105521679,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04437501775100827,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0022500171326100826,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0018750433810055256,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.006083340849727392,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00300002284348011,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.010041636414825916,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.24491670774295926,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007583294063806534,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2911666417494416,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.5531249810010195,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002874992787837982,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.31387502187863,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0016249832697212696,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007499998901039362,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25462498888373375,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04429166438058019,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0451250234618783,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002249958924949169,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0020416919142007828,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0013750395737588406,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005875015631318092,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0033333199098706245,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009375042282044888,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2540416899137199,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0028333161026239395,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0077500008046627045,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2898333370685577,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2838749680668116,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002374988980591297,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.31312501616776,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001625041477382183,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0077500008046627045,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2466249861754477,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0442083110101521,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04091666778549552,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0022500171326100826,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0019583385437726974,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001374981366097927,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005791662260890007,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0032082898542284966,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009500014130026102,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2538333064876497,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0019999570213258266,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007666647434234619,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.288625004235655,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.283458317629993,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002333370503038168,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3120833318680525,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0018750433810055256,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007374968845397234,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25433331029489636,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.044124957639724016,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04483328666538,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0022500171326100826,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0019999570213258266,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0013750395737588406,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005499983672052622,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.003249966539442539,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009500014130026102,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25874999118968844,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0013750395737588406,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0076249707490205765,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2869999627582729,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2817083043046296,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002583314199000597,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3144583208486438,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0015416881069540977,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007791677489876747,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2523750299587846,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04412501584738493,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04274997627362609,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0021666637621819973,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002083310391753912,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0014166580513119698,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005958369001746178,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0031666713766753674,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009374984074383974,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2578750136308372,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001583306584507227,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0077500008046627045,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3438750174827874,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2867083423770964,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002541695721447468,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3463333598338068,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0016666599549353123,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007791677489876747,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2447500010021031,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0439999857917428,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04070834256708622,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002874992787837982,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0019583385437726974,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005958369001746178,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0031249946914613247,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.010000017937272787,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2435000496916473,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0076249707490205765,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2966250069439411,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2993333511985838,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002374988980591297,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.315291679929942,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0015416298992931843,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007666705641895533,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25245832512155175,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.041000021155923605,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0439999857917428,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0022500171326100826,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002125045284628868,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0014999532140791416,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005624955520033836,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00320834806188941,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.010041636414825916,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2524166484363377,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007583352271467447,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2867499608546495,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2887499760836363,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0023750471882522106,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3126250123605132,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007291673682630062,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25258329696953297,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0439999857917428,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.040833314415067434,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002125045284628868,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002083310391753912,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001374981366097927,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00641669612377882,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00320834806188941,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009375042282044888,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2538333064876497,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0014999532140791416,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0077500008046627045,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2905416660942137,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.287874998524785,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002374988980591297,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3180000241845846,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007833295967429876,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.24608330568298697,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04412501584738493,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04087499110028148,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002249958924949169,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001958280336111784,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0014583347365260124,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.006083282642066479,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0029999646358191967,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009874987881630659,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2517083194106817,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001583306584507227,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0072499969974160194,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.296416623517871,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2890000361949205,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002500019036233425,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3082500081509352,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0017500133253633976,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007291673682630062,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25237497175112367,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04412501584738493,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04333333345130086,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0021249870769679546,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0020416919142007828,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0013750395737588406,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0061666942201554775,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0031666713766753674,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009374984074383974,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2589999930933118,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0015833647921681404,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0077500008046627045,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.287041639443487,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.284958329051733,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00241666566580534,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3169999583624303,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0015833647921681404,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.008083356078714132,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.24749996373429894,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04437501775100827,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04087499110028148,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002833374310284853,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0019166618585586548,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0014583347365260124,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005999987479299307,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0031249946914613247,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009416660759598017,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2501250128261745,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0015416881069540977,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007291673682630062,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2959166197106242,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2947499635629356,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00241666566580534,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3250833144411445,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007708324119448662,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.24925003526732326,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04125002305954695,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04466669633984566,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002249958924949169,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0018749851733446121,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0059166341088712215,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0029999646358191967,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009999959729611874,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.24120829766616225,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001583306584507227,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007416645530611277,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2974999845027924,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2984999921172857,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002374988980591297,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3166249846108258,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0016249832697212696,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007749942597001791,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2519999979995191,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.04095828626304865,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.044249987695366144,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00220834044739604,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0020416919142007828,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0055416603572666645,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.003249966539442539,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.010000017937272787,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.2500000409781933,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0014166580513119698,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.00762502895668149,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2901250156573951,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.293708337470889,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0027500209398567677,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3304166495800018,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0016249832697212696,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007791677489876747,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25162496604025364,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 14336,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.041000021155923605,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0442083110101521,
+      "groups": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 2048,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 512,
+        "output_bytes": 2048,
+        "rows": 1,
+        "weight_bytes": 1032192
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0021249870769679546,
+      "groups": [
+        7,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0019999570213258266,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rope",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.001500011421740055,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "kernel": "kv_append",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.005999987479299307,
+      "groups": [
+        336,
+        1,
+        1
+      ],
+      "kernel": "attention_scores",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0032500247471034527,
+      "groups": [
+        28,
+        1,
+        1
+      ],
+      "kernel": "softmax_rows",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.009958341252058744,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "attention_values",
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.25174999609589577,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 7225344
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0015416298992931843,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007708324119448662,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2866249890066683,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.2944999616593122,
+      "groups": [
+        4736,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 18944,
+        "output_bytes": 75776,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.002374988980591297,
+      "groups": [
+        74,
+        1,
+        1
+      ],
+      "kernel": "swiglu",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 1.3267083559185266,
+      "groups": [
+        896,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 18944,
+        "input_bytes": 75776,
+        "input_offset": 0,
+        "out": 3584,
+        "output_bytes": 14336,
+        "rows": 1,
+        "weight_bytes": 38191104
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.0016666599549353123,
+      "groups": [
+        14,
+        1,
+        1
+      ],
+      "kernel": "residual_add",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 0.007499998901039362,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "rmsnorm",
+      "threads": [
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "gpu_ms": 10.298250010237098,
+      "groups": [
+        38016,
+        1,
+        1
+      ],
+      "kernel": "matvec_q4",
+      "linear": {
+        "bias_bytes": 0,
+        "in": 3584,
+        "input_bytes": 14336,
+        "input_offset": 0,
+        "out": 152064,
+        "output_bytes": 608256,
+        "rows": 1,
+        "weight_bytes": 306561024
+      },
+      "threads": [
+        128,
+        1,
+        1
+      ]
+    }
+  ],
+  "limitation": "Serialization changes scheduling/cache residency and includes GPU command overhead. CPU submit/wait excluded. Payload bandwidth is not physical DRAM traffic.",
+  "method": "Actual decode operations isolated into one command buffer each; GPUStartTime/GPUEndTime after completion",
+  "summed_dispatch_gpu_ms": 138.7268747203052
+}

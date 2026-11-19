@@ -1,0 +1,2 @@
+Caching attention keys and values speeds up language model generation by reducing redundant computations. Once keys and values are computed for a token, they can be reused for subsequent tokens, eliminating the need to recalculate them. This optimization allows the model to focus on updating the attention scores for the current token, significantly accelerating the inference process
+

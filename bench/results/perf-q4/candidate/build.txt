@@ -1,0 +1,32 @@
+[  1%] Generating qwen.metallib
+[ 41%] Built target pcre2-8-static
+[ 44%] Built target pcre2-posix-static
+[ 44%] Built target metal_kernels
+[ 47%] Building CXX object CMakeFiles/engine.dir/src/metal/runtime.cpp.o
+[ 47%] Building CXX object CMakeFiles/engine.dir/src/metal/profile.cpp.o
+[ 48%] Building CXX object CMakeFiles/engine.dir/src/metal/ops.cpp.o
+[ 50%] Linking CXX static library libengine.a
+[ 67%] Built target engine
+[ 72%] Linking CXX executable llm
+[ 72%] Linking CXX executable llm_quantize
+[ 72%] Linking CXX executable engine_tests
+[ 72%] Linking CXX executable qwen_tests
+[ 79%] Built target llm_quantize
+[ 79%] Built target engine_tests
+[ 79%] Built target llm
+[ 79%] Built target qwen_tests
+[ 83%] Linking CXX executable llm_eval
+[ 83%] Linking CXX executable decode_profile
+[ 83%] Linking CXX executable quant_tests
+[ 85%] Building CXX object CMakeFiles/quant_metal_tests.dir/tests/quant_metal.cpp.o
+[ 86%] Built target quant_tests
+[ 89%] Built target llm_eval
+[ 90%] Built target decode_profile
+[ 93%] Linking CXX executable metal_probe
+[ 93%] Linking CXX executable metal_bench
+[ 94%] Linking CXX executable metal_tests
+[ 98%] Built target metal_bench
+[ 98%] Built target metal_probe
+[ 98%] Built target metal_tests
+[100%] Linking CXX executable quant_metal_tests
+[100%] Built target quant_metal_tests

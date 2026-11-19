@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "requested_ac_validation_met": false,
+  "warning_count": 0,
+  "original_test_sources_and_cases_retained": true,
+  "original_packed_cases": 140,
+  "total_packed_cases": 308,
+  "reference_reports_passed": [
+    "reference",
+    "qwen-reference",
+    "metal-kernels",
+    "packed-kernels",
+    "metal-reference",
+    "packed-f16-reference",
+    "packed-q4_0-reference",
+    "big-f16-reference",
+    "big-q4_0-reference"
+  ],
+  "original_tolerances_retained": true,
+  "model_payloads_unchanged": true,
+  "all_four_greedy_sequences_unchanged": true,
+  "all_four_decode_workloads_improved": true
+}

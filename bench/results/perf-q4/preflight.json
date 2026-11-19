@@ -1,0 +1,98 @@
+{
+  "at_utc": "2026-11-19T08:58:47Z",
+  "observations": [
+    {
+      "command": [
+        "pmset",
+        "-g",
+        "batt"
+      ],
+      "stdout": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=0)\t100%; discharging; 20:00 remaining present: true\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "pmset",
+        "-g",
+        "custom"
+      ],
+      "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         2\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         10\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "sw_vers"
+      ],
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2\nBuildVersion:\t\t26B123\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "uname",
+        "-m"
+      ],
+      "stdout": "arm64\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "stdout": "25769803776\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "clang++",
+        "--version"
+      ],
+      "stdout": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cmake",
+        "--version"
+      ],
+      "stdout": "cmake version 4.4.5\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "stdout": "Xcode 27.2\nBuild version 27B52\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "xcrun",
+        "metal",
+        "--version"
+      ],
+      "stdout": "Apple metal version 32023.922 (metalfe-32023.922.4)\nTarget: air64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /private/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.xzwiDz/Metal.xctoolchain/usr/metal/current/bin\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/llama-completion",
+        "--version"
+      ],
+      "stdout": "",
+      "stderr": "version: 1.0.0 (build 12359, commit b1b770d90)\nbuilt with AppleClang 21.0.0.21000401 for Darwin arm64\n",
+      "exit_code": 0
+    }
+  ]
+}

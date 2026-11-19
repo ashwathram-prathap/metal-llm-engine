@@ -598,3 +598,149 @@ The final selected measurements and byte audits are in `bench/results/milestone4
 At 47/64, Q4 measured 6.272 total tokens/s and 4.093 GiB
 peak physical footprint, versus 5.933 tokens/s and
 14.298 GiB for FP16. The baseline remained faster.
+
+## November 19 perf-q4: diagnosis before changing the kernel
+
+The session started from `967c625` on `perf-q4`. `pmset` reported **Battery
+Power**, Low Power Mode off, rather than the requested AC power. These new
+diagnostics are labelled battery runs and cannot establish an AC result. The
+historical milestone-4 AC measurements remain separate. No power setting was
+changed. Preflight, raw profiles and summaries live in `bench/results/perf-q4/`.
+
+`decode_profile` loads the real pinned Qwen2.5-7B weights, prefills the unchanged
+47-token prompt, and profiles its next one-token decode. There is one warmup and
+three measured repetitions; each profiled result must match an uninstrumented
+decode bit for bit. The M5 reports stage counter sampling but no dispatch counter
+sampling. An initial stage-counter experiment had overlapping encoder intervals,
+so summing those intervals would double-count work. Its initial conversion also
+incorrectly treated Metal's CPU nanoseconds as Mach ticks. Neither is used for
+the analysis. The retained profiler instead submits each actual operation in its
+own command buffer and reads `GPUStartTime/GPUEndTime` after completion. This
+isolates dispatches and excludes CPU submit/wait, but changes scheduling/cache
+residency and includes GPU command overhead. It is diagnostic, not the throughput
+benchmark. Normal execution still uses one command buffer and one CPU wait.
+
+Before any matvec change, median sums across one decode step were:
+
+| Kernel | Dispatches | Q4 GPU ms | FP16 GPU ms |
+|---|---:|---:|---:|
+| Embedding | 1 | 0.002333 | 0.003125 |
+| RMSNorm | 57 | 0.434792 | 0.479916 |
+| Matvec | 197 | 136.737958 | 148.783625 |
+| RoPE | 56 | 0.118042 | 0.169458 |
+| KV append | 28 | 0.040208 | 0.040958 |
+| Attention scores | 28 | 0.163125 | 0.163917 |
+| Softmax | 28 | 0.088083 | 0.087875 |
+| Attention values | 28 | 0.273375 | 0.273250 |
+| Residual add | 56 | 0.090125 | 0.104209 |
+| SwiGLU | 28 | 0.068792 | 0.085042 |
+
+The median total of the dispatch times is 138.051583 ms for Q4 and 150.709583 ms
+for FP16; independently taking each row's median need not sum to that total.
+Uninstrumented whole-decode host latency is 138.390916 ms and 152.078458 ms,
+respectively. Thus projections dominate this short-context Q4 workload; attention
+and sampling cannot explain most of the historical gap.
+
+The 197 matvecs read 7,070,285,824 matrix weights per token: the seven projections
+in each of 28 layers plus the vocabulary head. They do not scan the entire
+embedding table. Q4 reads **3,977,035,776 weight bytes**, including its 18-byte
+blocks; FP16 reads **14,140,571,648 weight bytes**. Adding the distinct input vector
+and bias bytes used by each dispatch gives **3,982,096,384** and
+**14,145,632,256** read-payload bytes. Dividing by the measured matvec GPU time
+gives **29.085 / 29.122 GB/s** for Q4 weight/payload bandwidth and
+**95.041 / 95.075 GB/s** for FP16. GB is decimal. Output writes are excluded.
+These are achieved useful-payload rates, not measurements of physical DRAM
+transactions: repeated lane loads may hit caches, and no DRAM counter was
+collected. Counting every scalar load as a DRAM read would be misleading.
+
+Q4 transfers 3.556 times fewer weight bytes but its matvec is only 1.088 times
+faster here. The old kernel uses one SIMD group per row, four rows per threadgroup,
+and handles one weight per lane per iteration. All 32 lanes repeatedly load and
+convert the same scale, and pairs of lanes read the same code byte for its two
+nibbles. It performs address arithmetic and conditional half decoding for every
+weight, with a long scalar accumulation chain. The measured bandwidth difference
+and source inspection support an instruction/dependency bottleneck in the Q4
+unpacking path, rather than exhaustion of the bandwidth already demonstrated by
+FP16. They do not identify an exact hardware execution-unit utilization.
+
+The next experiment will assign packed-block fragments to lanes, load code pairs
+with aligned 16-bit reads, decode their low/high nibbles in registers, amortize
+scale conversion, and retain SIMD-group reduction. It will preserve FP32
+reconstruction and accumulation, half-subnormal handling, the packed layout,
+and every existing tolerance/case. No speedup is claimed until the unchanged
+acceptance suite and same-power before/after workloads pass.
+
+Rerun profiles with `build/release/decode_profile MODEL_DIR
+bench/results/milestone4/short-ids.json OUTPUT_DIR`, then
+`ruby bench/summarize_decode_profile.rb OUTPUT_DIR`. The `--decode-only` option
+on the milestone-4 measurement script selects its original Q4 workloads and
+baseline commands without perplexity/FP16 throughput/soak. Its default still
+requires AC. Explicit `--battery` labels and requires battery power for every
+observation; it never silently substitutes battery results for AC validation.
+
+### Packed-block matvec experiment
+
+The candidate assigns eight lanes to each 32-weight block. Each lane reads one
+aligned `ushort` containing two code bytes and reconstructs four weights into
+FP32 registers. Four independent accumulators shorten the dependency chains;
+one SIMD group handles two adjacent output rows with shared input fragments.
+Four SIMD groups give eight output rows per 128-thread group. `packed_float2`
+input reads permit an odd float offset; Q4's 18-byte blocks guarantee only
+two-byte alignment, so casting the codes to four-byte `uint` loads was rejected.
+Widths not divisible by 32 retain the original scalar path. FP16, F32 and tiled
+prefill kernels are unchanged. The vocabulary projection also benefits, including
+the final-row matvec performed after prefill.
+
+The pinned local llama.cpp source was studied for ideas, specifically
+[`block_q_n_dot_y` and `mul_vec_q_n_f32_impl`](https://github.com/ggml-org/llama.cpp/blob/b1b770d90d94cad9e9ea5b993bdbc383a522fb28/ggml/src/ggml-metal/kernels/mul_mv.metal).
+The general ideas adapted are paired 16-bit code loads, reusing input values
+across output rows, and SIMD-group reduction. This implementation was written
+independently: its lane/block mapping, four-value register reconstruction,
+subnormal-safe scale decoding and accumulation order differ. It does not copy
+the baseline's masked dot-product algebra or move scale multiplication outside
+the dot product. Keeping `(code-8)*scale` in FP32 before multiplying by the input
+preserves the decoded-weight semantics. Reduction order still changes and must
+pass the original CPU packed tolerances and model/greedy checks.
+
+The original 140 packed fixtures and their RNG stream remain unchanged. Added
+checks cover small block counts, partial output groups, odd input offsets, bias,
+half-subnormal scales and output guard values at the real 7B matrix widths.
+
+### Validation, tuning and measured outcome
+
+The selected 128-thread configuration has a median summed Q4 matvec time of
+40.957917 ms (samples 40.957917, 40.792375, 41.230916), versus the 256-thread
+experiment's 40.776542 ms (41.725750, 40.776542, 40.719125). Both pass all 308
+packed checks. These overlapping samples do not establish a benefit from
+doubling the threadgroup size, so the final kernel retains 128 threads.
+The chosen kernel's weight/payload rates are 97.101/97.224 GB/s. The byte
+counts are unchanged. Its uninstrumented one-step host median is 42.033875 ms.
+
+The full acceptance command and both large-model reference suites pass with
+zero warnings. The audit checks original test sources, appended-case-only
+changes, unchanged tolerances, actual greedy sequences, benchmark command
+equality, hardware/power equality, unchanged model hashes and fresh tensor
+byte audits. Human review and quizzes remain pending.
+
+| Model | Prompt/output | Before decode tok/s | After decode tok/s | Speedup | llama.cpp rerun decode tok/s | After total tok/s |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen 0.5B | 47/64 | 89.316 | 222.186 | 2.488x | 273.996 | 176.077 |
+| Qwen 0.5B | 512/128 | 85.013 | 196.658 | 2.313x | 222.557 | 80.010 |
+| Qwen 7B | 47/64 | 7.251 | 23.550 | 3.248x | 27.557 | 15.973 |
+| Qwen 7B | 512/128 | 7.145 | 20.815 | 2.913x | 24.108 | 6.187 |
+
+All four decode workloads improved, so the kernel change is retained. The
+7B short decode gap to the rerun baseline is 1.17×; the long gap is
+1.16×. Long-prompt total throughput remains limited by the unchanged
+generic tiled prefill path. The original diagnosis establishes that matvec
+unpacking dominated short-context Q4 decode, but the remaining performance
+difference is not assigned to specific llama.cpp optimizations without
+further profiling. No bonus architecture/precision changes were introduced.
+
+The engine and baseline used the same Battery Power observations and Low
+Power Mode off. There was no controlled cooldown or GPU clock/temperature
+telemetry. The requested AC condition remains unmet, so these results must
+not be represented as AC validation or mixed with the earlier AC numbers.
+The result summaries are reproducible from the raw JSON with
+`ruby bench/summarize_perf_q4.rb`; `ruby bench/audit_perf_q4.rb` verifies the
+completed checks and explicitly reports the unmet AC condition.

@@ -97,7 +97,10 @@ std::vector<float> Qwen2Metal::logits_cached(std::span<const int> ids, KVCache& 
         if (const auto* path = std::getenv("LLM_METAL_CAPTURE"); path && offset == 0) {
             r.start_capture(path); capturing = true;
         }
-        metal::Batch batch(r);
+        const auto* profile = std::getenv("LLM_METAL_PROFILE");
+        // Only one-token decode calls are instrumented, never the prompt.
+        // The profiler driver sets this variable only around the requested call.
+        metal::Batch batch(r, profile && offset > 0 && n == 1 ? profile : "");
         s.reserve(batch, r, c, offset, offset + n);
         s.scratch(r, c, n, offset + n, all);
         impl_->peak_allocated = std::max(impl_->peak_allocated, r.peak_allocated_bytes());

@@ -1,0 +1,746 @@
+Read 2819 bytes from binary file bench/results/perf-q4/after/long-prompt.txt
+0.00.031.091 I llama_completion: llama backend init
+0.00.031.095 I llama_completion: load the model and apply lora adapter, if any
+0.00.031.100 I cmn  common_fit_a: fitting params to device memory ...
+0.00.031.101 I cmn  common_fit_a: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.00.031.106 I common_params_fit_impl: getting device memory data for initial parameters:
+0.00.087.932 I common_memory_breakdown_print: | memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+0.00.087.935 I common_memory_breakdown_print: |   - MTL0 (Apple M5)    | 18186 = 18185 + ( 619 =   265 +      48 +     305) +        -618 |
+0.00.087.935 I common_memory_breakdown_print: |   - Host               |                    91 =    73 +       0 +      18                |
+0.00.091.697 I common_params_fit_impl: projected to use 619 MiB of device memory vs. 18185 MiB of free device memory
+0.00.091.699 I common_params_fit_impl: will leave 17566 >= 1024 MiB of free device memory, no changes needed
+0.00.091.699 I common_fit_params: successfully fit params to free device memory
+0.00.091.701 I common_fit_params: fitting params to free memory took 0.06 seconds
+0.00.108.683 I llama_model_loader: loaded meta data with 41 key-value pairs and 290 tensors from models/gguf/qwen2.5-0.5b-q4_0.gguf (version GGUF V3 (latest))
+0.00.108.690 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.108.691 I llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+0.00.108.691 I llama_model_loader: - kv   1:                               general.type str              = model
+0.00.108.692 I llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 20
+0.00.108.694 I llama_model_loader: - kv   3:                     general.sampling.top_p f32              = 0.800000
+0.00.108.694 I llama_model_loader: - kv   4:                      general.sampling.temp f32              = 0.700000
+0.00.108.695 I llama_model_loader: - kv   5:            general.sampling.penalty_repeat f32              = 1.100000
+0.00.108.696 I llama_model_loader: - kv   6:                               general.name str              = Qwen2.5 0.5b Instruct
+0.00.108.696 I llama_model_loader: - kv   7:                           general.finetune str              = instruct
+0.00.108.696 I llama_model_loader: - kv   8:                           general.basename str              = qwen2.5
+0.00.108.697 I llama_model_loader: - kv   9:                         general.size_label str              = 0.5B
+0.00.108.697 I llama_model_loader: - kv  10:                            general.license str              = apache-2.0
+0.00.108.699 I llama_model_loader: - kv  11:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-0...
+0.00.108.700 I llama_model_loader: - kv  12:                   general.base_model.count u32              = 1
+0.00.108.700 I llama_model_loader: - kv  13:                  general.base_model.0.name str              = Qwen2.5 0.5B
+0.00.108.700 I llama_model_loader: - kv  14:          general.base_model.0.organization str              = Qwen
+0.00.108.701 I llama_model_loader: - kv  15:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-0.5B
+0.00.108.702 I llama_model_loader: - kv  16:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+0.00.108.703 I llama_model_loader: - kv  17:                          general.languages arr[str,1]       = ["en"]
+0.00.108.703 I llama_model_loader: - kv  18:                          qwen2.block_count u32              = 24
+0.00.108.704 I llama_model_loader: - kv  19:                       qwen2.context_length u32              = 32768
+0.00.108.704 I llama_model_loader: - kv  20:                     qwen2.embedding_length u32              = 896
+0.00.108.704 I llama_model_loader: - kv  21:                  qwen2.feed_forward_length u32              = 4864
+0.00.108.705 I llama_model_loader: - kv  22:                 qwen2.attention.head_count u32              = 14
+0.00.108.705 I llama_model_loader: - kv  23:              qwen2.attention.head_count_kv u32              = 2
+0.00.108.705 I llama_model_loader: - kv  24:                       qwen2.rope.freq_base f32              = 1000000.000000
+0.00.108.706 I llama_model_loader: - kv  25:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+0.00.108.706 I llama_model_loader: - kv  26:                       tokenizer.ggml.model str              = gpt2
+0.00.108.707 I llama_model_loader: - kv  27:                         tokenizer.ggml.pre str              = qwen2
+0.00.108.708 I llama_model_loader: - kv  28:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+0.00.108.710 I llama_model_loader: - kv  29:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+0.00.108.711 I llama_model_loader: - kv  30:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+0.00.108.712 I llama_model_loader: - kv  31:                tokenizer.ggml.eos_token_id u32              = 151645
+0.00.108.712 I llama_model_loader: - kv  32:            tokenizer.ggml.padding_token_id u32              = 151643
+0.00.108.712 I llama_model_loader: - kv  33:                tokenizer.ggml.bos_token_id u32              = 151643
+0.00.108.712 I llama_model_loader: - kv  34:               tokenizer.ggml.add_bos_token bool             = false
+0.00.108.713 I llama_model_loader: - kv  35:               tokenizer.ggml.add_eos_token bool             = false
+0.00.108.714 I llama_model_loader: - kv  36:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+0.00.108.714 I llama_model_loader: - kv  37:              tokenizer.ggml.normalizer.nfc bool             = true
+0.00.108.714 I llama_model_loader: - kv  38:                tokenizer.ggml.clean_spaces bool             = false
+0.00.108.715 I llama_model_loader: - kv  39:               general.quantization_version u32              = 2
+0.00.108.715 I llama_model_loader: - kv  40:                          general.file_type u32              = 2
+0.00.108.715 I llama_model_loader: - type  f32:  121 tensors
+0.00.108.715 I llama_model_loader: - type q4_0:  169 tensors
+0.00.108.716 I print_info: file format = GGUF V3 (latest)
+0.00.108.716 I print_info: file type   = Q4_0
+0.00.108.717 I print_info: file size   = 265.25 MiB (4.50 BPW) 
+0.00.108.721 I llama_prepare_model_devices: using device MTL0 (Apple M5) (unknown id) - 18185 MiB free
+0.00.126.242 I load: 0 unused tokens
+0.00.132.660 I load: printing all EOG tokens:
+0.00.132.662 I load:   - 128247 ('</s>')
+0.00.132.662 I load:   - 151643 ('<|endoftext|>')
+0.00.132.662 I load:   - 151645 ('<|im_end|>')
+0.00.132.663 I load:   - 151662 ('<|fim_pad|>')
+0.00.132.663 I load:   - 151663 ('<|repo_name|>')
+0.00.132.663 I load:   - 151664 ('<|file_sep|>')
+0.00.132.746 I load: special tokens cache size = 23
+0.00.141.247 I load: token to piece cache size = 0.9310 MB
+0.00.141.253 I print_info: arch                  = qwen2
+0.00.141.253 I print_info: vocab_only            = 0
+0.00.141.253 I print_info: no_alloc              = 0
+0.00.141.253 I print_info: n_ctx_train           = 32768
+0.00.141.254 I print_info: n_embd_inp            = 896
+0.00.141.254 I print_info: n_embd                = 896
+0.00.141.254 I print_info: n_embd_out            = 896
+0.00.141.254 I print_info: n_layer               = 24
+0.00.141.255 I print_info: n_layer_all           = 24
+0.00.141.257 I print_info: n_head                = 14
+0.00.141.257 I print_info: n_head_kv             = 2
+0.00.141.258 I print_info: n_rot                 = 64
+0.00.141.258 I print_info: n_swa                 = 0
+0.00.141.258 I print_info: is_swa_any            = 0
+0.00.141.258 I print_info: non_causal_type       = 0
+0.00.141.258 I print_info: n_embd_head_k         = 64
+0.00.141.258 I print_info: n_embd_head_v         = 64
+0.00.141.259 I print_info: n_gqa                 = 7
+0.00.141.259 I print_info: n_embd_k_gqa          = 128
+0.00.141.260 I print_info: n_embd_v_gqa          = 128
+0.00.141.260 I print_info: f_norm_eps            = 0.0e+00
+0.00.141.261 I print_info: f_norm_rms_eps        = 1.0e-06
+0.00.141.261 I print_info: f_clamp_kqv           = 0.0e+00
+0.00.141.261 I print_info: f_max_alibi_bias      = 0.0e+00
+0.00.141.261 I print_info: f_logit_scale         = 0.0e+00
+0.00.141.262 I print_info: f_attn_scale          = 0.0e+00
+0.00.141.262 I print_info: f_attn_value_scale    = 0.0000
+0.00.141.262 I print_info: n_ff                  = 4864
+0.00.141.263 I print_info: n_expert              = 0
+0.00.141.263 I print_info: n_expert_used         = 0
+0.00.141.263 I print_info: n_expert_groups       = 0
+0.00.141.263 I print_info: n_group_used          = 0
+0.00.141.263 I print_info: causal attn           = 1
+0.00.141.263 I print_info: pooling type          = -1
+0.00.141.263 I print_info: rope type             = 2
+0.00.141.264 I print_info: rope scaling          = linear
+0.00.141.264 I print_info: freq_base_train       = 1000000.0
+0.00.141.264 I print_info: freq_scale_train      = 1
+0.00.141.264 I print_info: n_ctx_orig_yarn       = 32768
+0.00.141.265 I print_info: rope_yarn_log_mul     = 0.0000
+0.00.141.265 I print_info: rope_finetuned        = unknown
+0.00.141.265 I print_info: model type            = 1B
+0.00.141.266 I print_info: model params          = 494.03 M
+0.00.141.266 I print_info: general.name          = Qwen2.5 0.5b Instruct
+0.00.141.266 I print_info: vocab type            = BPE
+0.00.141.267 I print_info: n_vocab               = 151936
+0.00.141.267 I print_info: n_merges              = 151387
+0.00.141.267 I print_info: BOS token             = 151643 '<|endoftext|>'
+0.00.141.267 I print_info: EOS token             = 151645 '<|im_end|>'
+0.00.141.267 I print_info: EOT token             = 151645 '<|im_end|>'
+0.00.141.268 I print_info: PAD token             = 151643 '<|endoftext|>'
+0.00.141.268 I print_info: LF token              = 198 'Ċ'
+0.00.141.268 I print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+0.00.141.268 I print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+0.00.141.268 I print_info: FIM MID token         = 151660 '<|fim_middle|>'
+0.00.141.269 I print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+0.00.141.269 I print_info: FIM REP token         = 151663 '<|repo_name|>'
+0.00.141.269 I print_info: FIM SEP token         = 151664 '<|file_sep|>'
+0.00.141.269 I print_info: EOG token             = 128247 '</s>'
+0.00.141.269 I print_info: EOG token             = 151643 '<|endoftext|>'
+0.00.141.270 I print_info: EOG token             = 151645 '<|im_end|>'
+0.00.141.270 I print_info: EOG token             = 151662 '<|fim_pad|>'
+0.00.141.270 I print_info: EOG token             = 151663 '<|repo_name|>'
+0.00.141.270 I print_info: EOG token             = 151664 '<|file_sep|>'
+0.00.141.270 I print_info: max token length      = 256
+0.00.141.272 I load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+0.00.149.554 I load_tensors: offloading output layer to GPU
+0.00.149.555 I load_tensors: offloading 23 repeating layers to GPU
+0.00.149.555 I load_tensors: offloaded 25/25 layers to GPU
+0.00.149.556 I load_tensors:   CPU_Mapped model buffer size =    73.03 MiB
+0.00.149.557 I load_tensors:  MTL0_Mapped model buffer size =   265.25 MiB
+...........................................................
+0.00.150.487 I cmn  common_init_: added </s> logit bias = -inf
+0.00.150.571 I cmn  common_init_: added <|endoftext|> logit bias = -inf
+0.00.150.572 I cmn  common_init_: added <|im_end|> logit bias = -inf
+0.00.150.572 I cmn  common_init_: added <|fim_pad|> logit bias = -inf
+0.00.150.572 I cmn  common_init_: added <|repo_name|> logit bias = -inf
+0.00.150.573 I cmn  common_init_: added <|file_sep|> logit bias = -inf
+0.00.150.590 I llama_context: constructing llama_context
+0.00.150.591 I llama_context: n_seq_max             = 1
+0.00.150.591 I llama_context: n_ctx                 = 2048
+0.00.150.592 I llama_context: n_ctx_seq             = 2048
+0.00.150.592 I llama_context: n_batch               = 2048
+0.00.150.592 I llama_context: n_ubatch              = 512
+0.00.150.592 I llama_context: causal_attn           = 1
+0.00.150.592 I llama_context: flash_attn            = auto
+0.00.150.592 I llama_context: kv_unified            = false
+0.00.150.593 I llama_context: freq_base             = 1000000.0
+0.00.150.593 I llama_context: freq_scale            = 1
+0.00.150.593 I llama_context: n_rs_seq              = 0
+0.00.150.593 I llama_context: n_outputs_max         = 2048
+0.00.150.593 I llama_context: n_outputs_max_per_seq = 1
+0.00.150.594 I llama_context: n_ctx_seq (2048) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+0.00.150.609 I ggml_metal_init: allocating
+0.00.150.619 I ggml_metal_init: found device: Apple M5
+0.00.150.620 I ggml_metal_init: picking default device: Apple M5
+0.00.150.632 I ggml_metal_init: use fusion         = true
+0.00.150.633 I ggml_metal_init: use concurrency    = true
+0.00.150.633 I ggml_metal_init: use graph optimize = true
+0.00.150.672 I llama_context:        CPU  output buffer size =     0.58 MiB
+0.00.152.962 I llama_kv_cache:       MTL0 KV buffer size =    48.00 MiB
+0.00.152.964 I llama_kv_cache: size =   48.00 MiB (  2048 cells,  24 layers,  1/1 seqs), K (f32):   24.00 MiB, V (f32):   24.00 MiB
+0.00.152.965 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 64
+0.00.152.965 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 64
+0.00.152.968 I sched_reserve: reserving ...
+0.00.153.696 I resolve_fused_ops: Flash Attention enabled
+0.00.153.697 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+0.00.154.346 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+0.00.154.979 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+0.00.155.612 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
+0.00.162.767 I sched_reserve:       MTL0 compute buffer size =   305.77 MiB
+0.00.162.768 I sched_reserve:        CPU compute buffer size =     9.02 MiB
+0.00.162.769 I sched_reserve: graph: nodes = 873, splits = 2, input objects = 4, input tensors = 9
+0.00.162.770 I sched_reserve: reserve took 9.80 ms, sched copies = 1
+0.00.162.838 I cmn          init: llama threadpool init, n_threads = 1
+0.00.162.845 I cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.00.176.583 I 
+0.00.176.592 I system_info: n_threads = 1 (n_threads_batch = 1) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.176.592 I 
+0.00.177.042 I llama_completion: prompt: 'The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for earlier tokens. This avoids recomputing their projections when a new token arrives. The engine stores attention keys and values for'
+0.00.177.043 I llama_completion: number of tokens in prompt = 512
+0.00.177.044 I    785 -> 'The'
+0.00.177.044 I   4712 -> ' engine'
+0.00.177.044 I  10533 -> ' stores'
+0.00.177.045 I   6529 -> ' attention'
+0.00.177.045 I   6894 -> ' keys'
+0.00.177.045 I    323 -> ' and'
+0.00.177.045 I   2750 -> ' values'
+0.00.177.046 I    369 -> ' for'
+0.00.177.046 I   6788 -> ' earlier'
+0.00.177.046 I  11211 -> ' tokens'
+0.00.177.046 I     13 -> '.'
+0.00.177.047 I   1096 -> ' This'
+0.00.177.047 I  54852 -> ' avoids'
+0.00.177.047 I  37201 -> ' recom'
+0.00.177.047 I    628 -> 'put'
+0.00.177.047 I    287 -> 'ing'
+0.00.177.048 I    862 -> ' their'
+0.00.177.048 I  40479 -> ' projections'
+0.00.177.048 I    979 -> ' when'
+0.00.177.048 I    264 -> ' a'
+0.00.177.049 I    501 -> ' new'
+0.00.177.049 I   3950 -> ' token'
+0.00.177.049 I  29682 -> ' arrives'
+0.00.177.049 I     13 -> '.'
+0.00.177.049 I    576 -> ' The'
+0.00.177.050 I   4712 -> ' engine'
+0.00.177.050 I  10533 -> ' stores'
+0.00.177.050 I   6529 -> ' attention'
+0.00.177.050 I   6894 -> ' keys'
+0.00.177.050 I    323 -> ' and'
+0.00.177.050 I   2750 -> ' values'
+0.00.177.050 I    369 -> ' for'
+0.00.177.050 I   6788 -> ' earlier'
+0.00.177.051 I  11211 -> ' tokens'
+0.00.177.051 I     13 -> '.'
+0.00.177.051 I   1096 -> ' This'
+0.00.177.051 I  54852 -> ' avoids'
+0.00.177.051 I  37201 -> ' recom'
+0.00.177.051 I    628 -> 'put'
+0.00.177.051 I    287 -> 'ing'
+0.00.177.051 I    862 -> ' their'
+0.00.177.052 I  40479 -> ' projections'
+0.00.177.052 I    979 -> ' when'
+0.00.177.052 I    264 -> ' a'
+0.00.177.052 I    501 -> ' new'
+0.00.177.052 I   3950 -> ' token'
+0.00.177.052 I  29682 -> ' arrives'
+0.00.177.052 I     13 -> '.'
+0.00.177.052 I    576 -> ' The'
+0.00.177.052 I   4712 -> ' engine'
+0.00.177.053 I  10533 -> ' stores'
+0.00.177.053 I   6529 -> ' attention'
+0.00.177.053 I   6894 -> ' keys'
+0.00.177.053 I    323 -> ' and'
+0.00.177.053 I   2750 -> ' values'
+0.00.177.053 I    369 -> ' for'
+0.00.177.053 I   6788 -> ' earlier'
+0.00.177.054 I  11211 -> ' tokens'
+0.00.177.054 I     13 -> '.'
+0.00.177.054 I   1096 -> ' This'
+0.00.177.054 I  54852 -> ' avoids'
+0.00.177.054 I  37201 -> ' recom'
+0.00.177.054 I    628 -> 'put'
+0.00.177.054 I    287 -> 'ing'
+0.00.177.054 I    862 -> ' their'
+0.00.177.055 I  40479 -> ' projections'
+0.00.177.055 I    979 -> ' when'
+0.00.177.055 I    264 -> ' a'
+0.00.177.055 I    501 -> ' new'
+0.00.177.055 I   3950 -> ' token'
+0.00.177.055 I  29682 -> ' arrives'
+0.00.177.055 I     13 -> '.'
+0.00.177.056 I    576 -> ' The'
+0.00.177.056 I   4712 -> ' engine'
+0.00.177.056 I  10533 -> ' stores'
+0.00.177.056 I   6529 -> ' attention'
+0.00.177.056 I   6894 -> ' keys'
+0.00.177.056 I    323 -> ' and'
+0.00.177.056 I   2750 -> ' values'
+0.00.177.056 I    369 -> ' for'
+0.00.177.056 I   6788 -> ' earlier'
+0.00.177.057 I  11211 -> ' tokens'
+0.00.177.057 I     13 -> '.'
+0.00.177.057 I   1096 -> ' This'
+0.00.177.057 I  54852 -> ' avoids'
+0.00.177.057 I  37201 -> ' recom'
+0.00.177.057 I    628 -> 'put'
+0.00.177.057 I    287 -> 'ing'
+0.00.177.058 I    862 -> ' their'
+0.00.177.058 I  40479 -> ' projections'
+0.00.177.058 I    979 -> ' when'
+0.00.177.058 I    264 -> ' a'
+0.00.177.058 I    501 -> ' new'
+0.00.177.058 I   3950 -> ' token'
+0.00.177.058 I  29682 -> ' arrives'
+0.00.177.058 I     13 -> '.'
+0.00.177.059 I    576 -> ' The'
+0.00.177.059 I   4712 -> ' engine'
+0.00.177.059 I  10533 -> ' stores'
+0.00.177.059 I   6529 -> ' attention'
+0.00.177.059 I   6894 -> ' keys'
+0.00.177.059 I    323 -> ' and'
+0.00.177.059 I   2750 -> ' values'
+0.00.177.059 I    369 -> ' for'
+0.00.177.060 I   6788 -> ' earlier'
+0.00.177.060 I  11211 -> ' tokens'
+0.00.177.060 I     13 -> '.'
+0.00.177.060 I   1096 -> ' This'
+0.00.177.060 I  54852 -> ' avoids'
+0.00.177.060 I  37201 -> ' recom'
+0.00.177.060 I    628 -> 'put'
+0.00.177.060 I    287 -> 'ing'
+0.00.177.061 I    862 -> ' their'
+0.00.177.061 I  40479 -> ' projections'
+0.00.177.061 I    979 -> ' when'
+0.00.177.061 I    264 -> ' a'
+0.00.177.061 I    501 -> ' new'
+0.00.177.061 I   3950 -> ' token'
+0.00.177.061 I  29682 -> ' arrives'
+0.00.177.061 I     13 -> '.'
+0.00.177.062 I    576 -> ' The'
+0.00.177.062 I   4712 -> ' engine'
+0.00.177.062 I  10533 -> ' stores'
+0.00.177.062 I   6529 -> ' attention'
+0.00.177.062 I   6894 -> ' keys'
+0.00.177.062 I    323 -> ' and'
+0.00.177.062 I   2750 -> ' values'
+0.00.177.062 I    369 -> ' for'
+0.00.177.063 I   6788 -> ' earlier'
+0.00.177.063 I  11211 -> ' tokens'
+0.00.177.063 I     13 -> '.'
+0.00.177.063 I   1096 -> ' This'
+0.00.177.063 I  54852 -> ' avoids'
+0.00.177.063 I  37201 -> ' recom'
+0.00.177.063 I    628 -> 'put'
+0.00.177.063 I    287 -> 'ing'
+0.00.177.063 I    862 -> ' their'
+0.00.177.064 I  40479 -> ' projections'
+0.00.177.064 I    979 -> ' when'
+0.00.177.064 I    264 -> ' a'
+0.00.177.064 I    501 -> ' new'
+0.00.177.064 I   3950 -> ' token'
+0.00.177.064 I  29682 -> ' arrives'
+0.00.177.064 I     13 -> '.'
+0.00.177.064 I    576 -> ' The'
+0.00.177.064 I   4712 -> ' engine'
+0.00.177.065 I  10533 -> ' stores'
+0.00.177.065 I   6529 -> ' attention'
+0.00.177.065 I   6894 -> ' keys'
+0.00.177.065 I    323 -> ' and'
+0.00.177.065 I   2750 -> ' values'
+0.00.177.065 I    369 -> ' for'
+0.00.177.065 I   6788 -> ' earlier'
+0.00.177.065 I  11211 -> ' tokens'
+0.00.177.065 I     13 -> '.'
+0.00.177.066 I   1096 -> ' This'
+0.00.177.066 I  54852 -> ' avoids'
+0.00.177.066 I  37201 -> ' recom'
+0.00.177.066 I    628 -> 'put'
+0.00.177.066 I    287 -> 'ing'
+0.00.177.066 I    862 -> ' their'
+0.00.177.066 I  40479 -> ' projections'
+0.00.177.067 I    979 -> ' when'
+0.00.177.067 I    264 -> ' a'
+0.00.177.067 I    501 -> ' new'
+0.00.177.067 I   3950 -> ' token'
+0.00.177.067 I  29682 -> ' arrives'
+0.00.177.067 I     13 -> '.'
+0.00.177.067 I    576 -> ' The'
+0.00.177.067 I   4712 -> ' engine'
+0.00.177.067 I  10533 -> ' stores'
+0.00.177.068 I   6529 -> ' attention'
+0.00.177.068 I   6894 -> ' keys'
+0.00.177.068 I    323 -> ' and'
+0.00.177.068 I   2750 -> ' values'
+0.00.177.068 I    369 -> ' for'
+0.00.177.068 I   6788 -> ' earlier'
+0.00.177.068 I  11211 -> ' tokens'
+0.00.177.068 I     13 -> '.'
+0.00.177.068 I   1096 -> ' This'
+0.00.177.069 I  54852 -> ' avoids'
+0.00.177.069 I  37201 -> ' recom'
+0.00.177.069 I    628 -> 'put'
+0.00.177.069 I    287 -> 'ing'
+0.00.177.069 I    862 -> ' their'
+0.00.177.069 I  40479 -> ' projections'
+0.00.177.069 I    979 -> ' when'
+0.00.177.069 I    264 -> ' a'
+0.00.177.069 I    501 -> ' new'
+0.00.177.070 I   3950 -> ' token'
+0.00.177.070 I  29682 -> ' arrives'
+0.00.177.070 I     13 -> '.'
+0.00.177.070 I    576 -> ' The'
+0.00.177.070 I   4712 -> ' engine'
+0.00.177.070 I  10533 -> ' stores'
+0.00.177.070 I   6529 -> ' attention'
+0.00.177.070 I   6894 -> ' keys'
+0.00.177.070 I    323 -> ' and'
+0.00.177.070 I   2750 -> ' values'
+0.00.177.070 I    369 -> ' for'
+0.00.177.070 I   6788 -> ' earlier'
+0.00.177.071 I  11211 -> ' tokens'
+0.00.177.071 I     13 -> '.'
+0.00.177.071 I   1096 -> ' This'
+0.00.177.071 I  54852 -> ' avoids'
+0.00.177.071 I  37201 -> ' recom'
+0.00.177.071 I    628 -> 'put'
+0.00.177.071 I    287 -> 'ing'
+0.00.177.071 I    862 -> ' their'
+0.00.177.071 I  40479 -> ' projections'
+0.00.177.071 I    979 -> ' when'
+0.00.177.071 I    264 -> ' a'
+0.00.177.071 I    501 -> ' new'
+0.00.177.072 I   3950 -> ' token'
+0.00.177.072 I  29682 -> ' arrives'
+0.00.177.072 I     13 -> '.'
+0.00.177.072 I    576 -> ' The'
+0.00.177.072 I   4712 -> ' engine'
+0.00.177.072 I  10533 -> ' stores'
+0.00.177.072 I   6529 -> ' attention'
+0.00.177.072 I   6894 -> ' keys'
+0.00.177.072 I    323 -> ' and'
+0.00.177.072 I   2750 -> ' values'
+0.00.177.072 I    369 -> ' for'
+0.00.177.072 I   6788 -> ' earlier'
+0.00.177.073 I  11211 -> ' tokens'
+0.00.177.073 I     13 -> '.'
+0.00.177.073 I   1096 -> ' This'
+0.00.177.073 I  54852 -> ' avoids'
+0.00.177.073 I  37201 -> ' recom'
+0.00.177.073 I    628 -> 'put'
+0.00.177.073 I    287 -> 'ing'
+0.00.177.073 I    862 -> ' their'
+0.00.177.073 I  40479 -> ' projections'
+0.00.177.073 I    979 -> ' when'
+0.00.177.074 I    264 -> ' a'
+0.00.177.074 I    501 -> ' new'
+0.00.177.074 I   3950 -> ' token'
+0.00.177.074 I  29682 -> ' arrives'
+0.00.177.074 I     13 -> '.'
+0.00.177.074 I    576 -> ' The'
+0.00.177.074 I   4712 -> ' engine'
+0.00.177.074 I  10533 -> ' stores'
+0.00.177.074 I   6529 -> ' attention'
+0.00.177.074 I   6894 -> ' keys'
+0.00.177.075 I    323 -> ' and'
+0.00.177.075 I   2750 -> ' values'
+0.00.177.075 I    369 -> ' for'
+0.00.177.075 I   6788 -> ' earlier'
+0.00.177.075 I  11211 -> ' tokens'
+0.00.177.075 I     13 -> '.'
+0.00.177.075 I   1096 -> ' This'
+0.00.177.075 I  54852 -> ' avoids'
+0.00.177.075 I  37201 -> ' recom'
+0.00.177.075 I    628 -> 'put'
+0.00.177.076 I    287 -> 'ing'
+0.00.177.076 I    862 -> ' their'
+0.00.177.076 I  40479 -> ' projections'
+0.00.177.076 I    979 -> ' when'
+0.00.177.076 I    264 -> ' a'
+0.00.177.076 I    501 -> ' new'
+0.00.177.076 I   3950 -> ' token'
+0.00.177.076 I  29682 -> ' arrives'
+0.00.177.077 I     13 -> '.'
+0.00.177.077 I    576 -> ' The'
+0.00.177.077 I   4712 -> ' engine'
+0.00.177.077 I  10533 -> ' stores'
+0.00.177.077 I   6529 -> ' attention'
+0.00.177.077 I   6894 -> ' keys'
+0.00.177.077 I    323 -> ' and'
+0.00.177.077 I   2750 -> ' values'
+0.00.177.077 I    369 -> ' for'
+0.00.177.077 I   6788 -> ' earlier'
+0.00.177.077 I  11211 -> ' tokens'
+0.00.177.077 I     13 -> '.'
+0.00.177.078 I   1096 -> ' This'
+0.00.177.078 I  54852 -> ' avoids'
+0.00.177.078 I  37201 -> ' recom'
+0.00.177.078 I    628 -> 'put'
+0.00.177.078 I    287 -> 'ing'
+0.00.177.078 I    862 -> ' their'
+0.00.177.078 I  40479 -> ' projections'
+0.00.177.078 I    979 -> ' when'
+0.00.177.078 I    264 -> ' a'
+0.00.177.078 I    501 -> ' new'
+0.00.177.078 I   3950 -> ' token'
+0.00.177.078 I  29682 -> ' arrives'
+0.00.177.079 I     13 -> '.'
+0.00.177.079 I    576 -> ' The'
+0.00.177.079 I   4712 -> ' engine'
+0.00.177.079 I  10533 -> ' stores'
+0.00.177.079 I   6529 -> ' attention'
+0.00.177.079 I   6894 -> ' keys'
+0.00.177.079 I    323 -> ' and'
+0.00.177.079 I   2750 -> ' values'
+0.00.177.079 I    369 -> ' for'
+0.00.177.079 I   6788 -> ' earlier'
+0.00.177.079 I  11211 -> ' tokens'
+0.00.177.079 I     13 -> '.'
+0.00.177.080 I   1096 -> ' This'
+0.00.177.080 I  54852 -> ' avoids'
+0.00.177.080 I  37201 -> ' recom'
+0.00.177.080 I    628 -> 'put'
+0.00.177.080 I    287 -> 'ing'
+0.00.177.080 I    862 -> ' their'
+0.00.177.080 I  40479 -> ' projections'
+0.00.177.080 I    979 -> ' when'
+0.00.177.080 I    264 -> ' a'
+0.00.177.080 I    501 -> ' new'
+0.00.177.080 I   3950 -> ' token'
+0.00.177.081 I  29682 -> ' arrives'
+0.00.177.081 I     13 -> '.'
+0.00.177.081 I    576 -> ' The'
+0.00.177.081 I   4712 -> ' engine'
+0.00.177.081 I  10533 -> ' stores'
+0.00.177.081 I   6529 -> ' attention'
+0.00.177.081 I   6894 -> ' keys'
+0.00.177.081 I    323 -> ' and'
+0.00.177.081 I   2750 -> ' values'
+0.00.177.081 I    369 -> ' for'
+0.00.177.081 I   6788 -> ' earlier'
+0.00.177.082 I  11211 -> ' tokens'
+0.00.177.082 I     13 -> '.'
+0.00.177.082 I   1096 -> ' This'
+0.00.177.082 I  54852 -> ' avoids'
+0.00.177.082 I  37201 -> ' recom'
+0.00.177.082 I    628 -> 'put'
+0.00.177.082 I    287 -> 'ing'
+0.00.177.082 I    862 -> ' their'
+0.00.177.082 I  40479 -> ' projections'
+0.00.177.082 I    979 -> ' when'
+0.00.177.083 I    264 -> ' a'
+0.00.177.083 I    501 -> ' new'
+0.00.177.083 I   3950 -> ' token'
+0.00.177.083 I  29682 -> ' arrives'
+0.00.177.083 I     13 -> '.'
+0.00.177.083 I    576 -> ' The'
+0.00.177.083 I   4712 -> ' engine'
+0.00.177.083 I  10533 -> ' stores'
+0.00.177.083 I   6529 -> ' attention'
+0.00.177.083 I   6894 -> ' keys'
+0.00.177.083 I    323 -> ' and'
+0.00.177.084 I   2750 -> ' values'
+0.00.177.084 I    369 -> ' for'
+0.00.177.084 I   6788 -> ' earlier'
+0.00.177.084 I  11211 -> ' tokens'
+0.00.177.084 I     13 -> '.'
+0.00.177.084 I   1096 -> ' This'
+0.00.177.084 I  54852 -> ' avoids'
+0.00.177.084 I  37201 -> ' recom'
+0.00.177.084 I    628 -> 'put'
+0.00.177.084 I    287 -> 'ing'
+0.00.177.084 I    862 -> ' their'
+0.00.177.085 I  40479 -> ' projections'
+0.00.177.085 I    979 -> ' when'
+0.00.177.085 I    264 -> ' a'
+0.00.177.085 I    501 -> ' new'
+0.00.177.085 I   3950 -> ' token'
+0.00.177.085 I  29682 -> ' arrives'
+0.00.177.085 I     13 -> '.'
+0.00.177.085 I    576 -> ' The'
+0.00.177.085 I   4712 -> ' engine'
+0.00.177.085 I  10533 -> ' stores'
+0.00.177.085 I   6529 -> ' attention'
+0.00.177.086 I   6894 -> ' keys'
+0.00.177.086 I    323 -> ' and'
+0.00.177.086 I   2750 -> ' values'
+0.00.177.086 I    369 -> ' for'
+0.00.177.086 I   6788 -> ' earlier'
+0.00.177.086 I  11211 -> ' tokens'
+0.00.177.086 I     13 -> '.'
+0.00.177.086 I   1096 -> ' This'
+0.00.177.086 I  54852 -> ' avoids'
+0.00.177.086 I  37201 -> ' recom'
+0.00.177.086 I    628 -> 'put'
+0.00.177.087 I    287 -> 'ing'
+0.00.177.087 I    862 -> ' their'
+0.00.177.087 I  40479 -> ' projections'
+0.00.177.087 I    979 -> ' when'
+0.00.177.087 I    264 -> ' a'
+0.00.177.087 I    501 -> ' new'
+0.00.177.087 I   3950 -> ' token'
+0.00.177.087 I  29682 -> ' arrives'
+0.00.177.087 I     13 -> '.'
+0.00.177.087 I    576 -> ' The'
+0.00.177.087 I   4712 -> ' engine'
+0.00.177.088 I  10533 -> ' stores'
+0.00.177.088 I   6529 -> ' attention'
+0.00.177.090 I   6894 -> ' keys'
+0.00.177.090 I    323 -> ' and'
+0.00.177.090 I   2750 -> ' values'
+0.00.177.090 I    369 -> ' for'
+0.00.177.090 I   6788 -> ' earlier'
+0.00.177.090 I  11211 -> ' tokens'
+0.00.177.090 I     13 -> '.'
+0.00.177.090 I   1096 -> ' This'
+0.00.177.090 I  54852 -> ' avoids'
+0.00.177.091 I  37201 -> ' recom'
+0.00.177.091 I    628 -> 'put'
+0.00.177.091 I    287 -> 'ing'
+0.00.177.091 I    862 -> ' their'
+0.00.177.091 I  40479 -> ' projections'
+0.00.177.091 I    979 -> ' when'
+0.00.177.091 I    264 -> ' a'
+0.00.177.091 I    501 -> ' new'
+0.00.177.091 I   3950 -> ' token'
+0.00.177.091 I  29682 -> ' arrives'
+0.00.177.093 I     13 -> '.'
+0.00.177.093 I    576 -> ' The'
+0.00.177.093 I   4712 -> ' engine'
+0.00.177.093 I  10533 -> ' stores'
+0.00.177.093 I   6529 -> ' attention'
+0.00.177.093 I   6894 -> ' keys'
+0.00.177.094 I    323 -> ' and'
+0.00.177.094 I   2750 -> ' values'
+0.00.177.094 I    369 -> ' for'
+0.00.177.094 I   6788 -> ' earlier'
+0.00.177.096 I  11211 -> ' tokens'
+0.00.177.096 I     13 -> '.'
+0.00.177.096 I   1096 -> ' This'
+0.00.177.096 I  54852 -> ' avoids'
+0.00.177.096 I  37201 -> ' recom'
+0.00.177.096 I    628 -> 'put'
+0.00.177.096 I    287 -> 'ing'
+0.00.177.096 I    862 -> ' their'
+0.00.177.096 I  40479 -> ' projections'
+0.00.177.098 I    979 -> ' when'
+0.00.177.098 I    264 -> ' a'
+0.00.177.098 I    501 -> ' new'
+0.00.177.098 I   3950 -> ' token'
+0.00.177.099 I  29682 -> ' arrives'
+0.00.177.099 I     13 -> '.'
+0.00.177.099 I    576 -> ' The'
+0.00.177.099 I   4712 -> ' engine'
+0.00.177.099 I  10533 -> ' stores'
+0.00.177.099 I   6529 -> ' attention'
+0.00.177.100 I   6894 -> ' keys'
+0.00.177.101 I    323 -> ' and'
+0.00.177.101 I   2750 -> ' values'
+0.00.177.101 I    369 -> ' for'
+0.00.177.101 I   6788 -> ' earlier'
+0.00.177.101 I  11211 -> ' tokens'
+0.00.177.101 I     13 -> '.'
+0.00.177.101 I   1096 -> ' This'
+0.00.177.101 I  54852 -> ' avoids'
+0.00.177.101 I  37201 -> ' recom'
+0.00.177.103 I    628 -> 'put'
+0.00.177.103 I    287 -> 'ing'
+0.00.177.103 I    862 -> ' their'
+0.00.177.103 I  40479 -> ' projections'
+0.00.177.103 I    979 -> ' when'
+0.00.177.103 I    264 -> ' a'
+0.00.177.103 I    501 -> ' new'
+0.00.177.103 I   3950 -> ' token'
+0.00.177.104 I  29682 -> ' arrives'
+0.00.177.105 I     13 -> '.'
+0.00.177.105 I    576 -> ' The'
+0.00.177.105 I   4712 -> ' engine'
+0.00.177.105 I  10533 -> ' stores'
+0.00.177.105 I   6529 -> ' attention'
+0.00.177.105 I   6894 -> ' keys'
+0.00.177.106 I    323 -> ' and'
+0.00.177.106 I   2750 -> ' values'
+0.00.177.106 I    369 -> ' for'
+0.00.177.106 I   6788 -> ' earlier'
+0.00.177.107 I  11211 -> ' tokens'
+0.00.177.107 I     13 -> '.'
+0.00.177.107 I   1096 -> ' This'
+0.00.177.108 I  54852 -> ' avoids'
+0.00.177.108 I  37201 -> ' recom'
+0.00.177.108 I    628 -> 'put'
+0.00.177.108 I    287 -> 'ing'
+0.00.177.108 I    862 -> ' their'
+0.00.177.108 I  40479 -> ' projections'
+0.00.177.110 I    979 -> ' when'
+0.00.177.110 I    264 -> ' a'
+0.00.177.110 I    501 -> ' new'
+0.00.177.110 I   3950 -> ' token'
+0.00.177.110 I  29682 -> ' arrives'
+0.00.177.110 I     13 -> '.'
+0.00.177.110 I    576 -> ' The'
+0.00.177.110 I   4712 -> ' engine'
+0.00.177.110 I  10533 -> ' stores'
+0.00.177.110 I   6529 -> ' attention'
+0.00.177.112 I   6894 -> ' keys'
+0.00.177.112 I    323 -> ' and'
+0.00.177.112 I   2750 -> ' values'
+0.00.177.112 I    369 -> ' for'
+0.00.177.112 I   6788 -> ' earlier'
+0.00.177.112 I  11211 -> ' tokens'
+0.00.177.112 I     13 -> '.'
+0.00.177.112 I   1096 -> ' This'
+0.00.177.112 I  54852 -> ' avoids'
+0.00.177.113 I  37201 -> ' recom'
+0.00.177.114 I    628 -> 'put'
+0.00.177.114 I    287 -> 'ing'
+0.00.177.114 I    862 -> ' their'
+0.00.177.114 I  40479 -> ' projections'
+0.00.177.114 I    979 -> ' when'
+0.00.177.114 I    264 -> ' a'
+0.00.177.114 I    501 -> ' new'
+0.00.177.115 I   3950 -> ' token'
+0.00.177.115 I  29682 -> ' arrives'
+0.00.177.116 I     13 -> '.'
+0.00.177.116 I    576 -> ' The'
+0.00.177.116 I   4712 -> ' engine'
+0.00.177.116 I  10533 -> ' stores'
+0.00.177.116 I   6529 -> ' attention'
+0.00.177.117 I   6894 -> ' keys'
+0.00.177.124 I    323 -> ' and'
+0.00.177.124 I   2750 -> ' values'
+0.00.177.125 I    369 -> ' for'
+0.00.177.125 I 
+0.00.177.126 I sampler seed: 4294967295
+0.00.177.130 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.800, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.177.133 I sampler chain: logits -> logit-bias -> temp-ext -> greedy 
+0.00.177.134 I generate: n_ctx = 2048, n_batch = 2048, n_predict = 128, n_keep = 0
+0.00.177.134 I 
+0.00.829.467 I common_perf_print:    sampling time =      26.92 ms
+0.00.829.468 I common_perf_print:    samplers time =      17.98 ms /   640 tokens
+0.00.829.468 I common_perf_print:        load time =      66.18 ms
+0.00.829.469 I common_perf_print: prompt eval time =      55.26 ms /   512 tokens (    0.11 ms per token,  9265.79 tokens per second)
+0.00.829.470 I common_perf_print:        eval time =     569.56 ms /   127 runs   (    4.48 ms per token,   222.98 tokens per second)
+0.00.829.470 I common_perf_print:       total time =     652.88 ms /   639 tokens
+0.00.829.470 I common_perf_print: unaccounted time =       1.15 ms /   0.2 %      (total - sampling - prompt eval - eval) / (total)
+0.00.829.471 I common_perf_print:    graphs reused =        126
+0.00.829.471 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+0.00.829.483 I common_memory_breakdown_print: | memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+0.00.829.483 I common_memory_breakdown_print: |   - MTL0 (Apple M5)    | 18186 = 17566 + ( 619 =   265 +      48 +     305) +           0 |
+0.00.829.484 I common_memory_breakdown_print: |   - Host               |                    82 =    73 +       0 +       9                |
+0.00.829.506 I ggml_metal_free: deallocating
+        0.85 real         0.22 user         0.04 sys
+           483557376  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               32030  page reclaims
+                  21  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  88  voluntary context switches
+                1582  involuntary context switches
+          4831099503  instructions retired
+          1140884819  cycles elapsed
+           162153504  peak memory footprint

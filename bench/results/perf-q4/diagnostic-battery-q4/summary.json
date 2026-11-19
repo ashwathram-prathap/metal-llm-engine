@@ -1,0 +1,152 @@
+{
+  "model": "models/qwen2.5-7b-instruct-q4_0",
+  "precision": "Q4_0",
+  "prompt_tokens": 47,
+  "decode_tokens": 1,
+  "method": "Actual decode operations isolated into one command buffer each; GPUStartTime/GPUEndTime after completion",
+  "limitation": "Serialization changes scheduling/cache residency and includes GPU command overhead. CPU submit/wait excluded. Payload bandwidth is not physical DRAM traffic.",
+  "median_uninstrumented_host_ms": 138.390916,
+  "median_summed_gpu_ms": 138.0515833152458,
+  "kernels": [
+    {
+      "kernel": "embedding_q4",
+      "dispatches": 1,
+      "summed_gpu_ms_samples": [
+        0.0023333122953772545,
+        0.0023333122953772545,
+        0.002374988980591297
+      ],
+      "median_summed_gpu_ms": 0.0023333122953772545,
+      "weight_bytes": null,
+      "read_payload_bytes": null,
+      "weight_gb_per_second": null,
+      "read_payload_gb_per_second": null
+    },
+    {
+      "kernel": "rmsnorm",
+      "dispatches": 57,
+      "summed_gpu_ms_samples": [
+        0.43350004125386477,
+        0.4350832896307111,
+        0.4347916110418737
+      ],
+      "median_summed_gpu_ms": 0.4347916110418737,
+      "weight_bytes": null,
+      "read_payload_bytes": null,
+      "weight_gb_per_second": null,
+      "read_payload_gb_per_second": null
+    },
+    {
+      "kernel": "matvec_q4",
+      "dispatches": 197,
+      "summed_gpu_ms_samples": [
+        136.73795812064782,
+        136.57904119463637,
+        137.44662469252944
+      ],
+      "median_summed_gpu_ms": 136.73795812064782,
+      "weight_bytes": 3977035776,
+      "read_payload_bytes": 3982096384,
+      "weight_gb_per_second": 29.085089690244953,
+      "read_payload_gb_per_second": 29.122099223439346
+    },
+    {
+      "kernel": "rope",
+      "dispatches": 56,
+      "summed_gpu_ms_samples": [
+        0.11574995005503297,
+        0.11804176028817892,
+        0.11941674165427685
+      ],
+      "median_summed_gpu_ms": 0.11804176028817892,
+      "weight_bytes": null,
+      "read_payload_bytes": null,
+      "weight_gb_per_second": null,
+      "read_payload_gb_per_second": null
+    },
+    {
+      "kernel": "kv_append",
+      "dispatches": 28,
+      "summed_gpu_ms_samples": [
+        0.04054163582623005,
+        0.040083599742501974,
+        0.040208338759839535
+      ],
+      "median_summed_gpu_ms": 0.040208338759839535,
+      "weight_bytes": null,
+      "read_payload_bytes": null,
+      "weight_gb_per_second": null,
+      "read_payload_gb_per_second": null
+    },
+    {
+      "kernel": "attention_scores",
+      "dispatches": 28,
+      "summed_gpu_ms_samples": [
+        0.16304163727909327,
+        0.1631251652725041,
+        0.16337516717612743
+      ],
+      "median_summed_gpu_ms": 0.1631251652725041,
+      "weight_bytes": null,
+      "read_payload_bytes": null,
+      "weight_gb_per_second": null,
+      "read_payload_gb_per_second": null
+    },
+    {
+      "kernel": "softmax_rows",
+      "dispatches": 28,
+      "summed_gpu_ms_samples": [
+        0.08895841892808676,
+        0.08733331924304366,
+        0.08808320853859186
+      ],
+      "median_summed_gpu_ms": 0.08808320853859186,
+      "weight_bytes": null,
+      "read_payload_bytes": null,
+      "weight_gb_per_second": null,
+      "read_payload_gb_per_second": null
+    },
+    {
+      "kernel": "attention_values",
+      "dispatches": 28,
+      "summed_gpu_ms_samples": [
+        0.2738750772550702,
+        0.2731667482294142,
+        0.2733748988248408
+      ],
+      "median_summed_gpu_ms": 0.2733748988248408,
+      "weight_bytes": null,
+      "read_payload_bytes": null,
+      "weight_gb_per_second": null,
+      "read_payload_gb_per_second": null
+    },
+    {
+      "kernel": "residual_add",
+      "dispatches": 56,
+      "summed_gpu_ms_samples": [
+        0.08841679664328694,
+        0.09633338777348399,
+        0.09012495866045356
+      ],
+      "median_summed_gpu_ms": 0.09012495866045356,
+      "weight_bytes": null,
+      "read_payload_bytes": null,
+      "weight_gb_per_second": null,
+      "read_payload_gb_per_second": null
+    },
+    {
+      "kernel": "swiglu",
+      "dispatches": 28,
+      "summed_gpu_ms_samples": [
+        0.10720832506194711,
+        0.0687916181050241,
+        0.06850011413916945
+      ],
+      "median_summed_gpu_ms": 0.0687916181050241,
+      "weight_bytes": null,
+      "read_payload_bytes": null,
+      "weight_gb_per_second": null,
+      "read_payload_gb_per_second": null
+    }
+  ]
+}

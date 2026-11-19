@@ -1,0 +1,103 @@
+Start testing: Nov 19 04:12 EST
+----------------------------------------------------------
+1/5 Testing: components
+1/5 Test: components
+Command: "build/reference/engine_tests"
+Directory: build/reference
+"components" start time: Nov 19 04:12 EST
+Output:
+----------------------------------------------------------
+89 component checks passed
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"components" end time: Nov 19 04:12 EST
+"components" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: qwen_components
+2/5 Test: qwen_components
+Command: "build/reference/qwen_tests"
+Directory: build/reference
+"qwen_components" start time: Nov 19 04:12 EST
+Output:
+----------------------------------------------------------
+242 Qwen/cache/sampling checks passed
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"qwen_components" end time: Nov 19 04:12 EST
+"qwen_components" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/5 Testing: quant_components
+3/5 Test: quant_components
+Command: "build/reference/quant_tests"
+Directory: build/reference
+"quant_components" start time: Nov 19 04:12 EST
+Output:
+----------------------------------------------------------
+85707 quantization checks passed
+<end of output>
+Test time =   0.13 sec
+----------------------------------------------------------
+Test Passed.
+"quant_components" end time: Nov 19 04:12 EST
+"quant_components" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/5 Testing: reference
+4/5 Test: reference
+Command: ".venv/bin/python" "tools/reference.py" "--engine" "build/reference/llm" "--model" "models/gpt2" "--output" "build/reference/reference.json"
+Directory: build/reference
+"reference" start time: Nov 19 04:12 EST
+Output:
+----------------------------------------------------------
+Tokenizer: 56 reference cases passed
+Logits case 0: max abs error 6.56481e-06, 0 violations
+Logits case 1: max abs error 1.98766e-05, 0 violations
+Logits case 2: max abs error 4.54075e-05, 0 violations
+Logits case 3: max abs error 6.39952e-05, 0 violations
+Logits case 4: max abs error 1.73967e-05, 0 violations
+Supplementary HF F32 case 5: {'required': False, 'max_abs_error': 0.002826690673828125, 'violations': 1, 'max_tolerance_fraction': 1.0097077956487985, 'hf_fp32_vs_fp64_max_abs_error': 0.0027502073401421967}
+Logits case 5: max abs error 0.000501421, 0 violations
+PASS: 5628784 logits match HF F64; original short HF F32 checks and both greedy references pass
+<end of output>
+Test time =  16.06 sec
+----------------------------------------------------------
+Test Passed.
+"reference" end time: Nov 19 04:12 EST
+"reference" time elapsed: 00:00:16
+----------------------------------------------------------
+
+5/5 Testing: qwen_reference
+5/5 Test: qwen_reference
+Command: ".venv/bin/python" "tools/qwen_reference.py" "--engine" "build/reference/llm" "--model" "models/qwen2.5-0.5b-instruct" "--output" "build/reference/qwen-reference.json"
+Directory: build/reference
+"qwen_reference" start time: Nov 19 04:12 EST
+Output:
+----------------------------------------------------------
+Tokenizer: 82 HF cases and 82 plain-text cases passed
+Chat template and real-command literal-control-token security checks passed
+Logits 0: 1 tokens, max error 8.9168549e-05, zero violations; cache exact
+Logits 1: 5 tokens, max error 0.00028538704, zero violations; cache exact
+Logits 2: 14 tokens, max error 0.00054359436, zero violations; cache exact
+Logits 3: 9 tokens, max error 0.00067520142, zero violations; cache exact
+Logits 4: 40 tokens, max error 0.00036525726, zero violations; cache exact
+Logits 5: 272 tokens, max error 0.00030612946, zero violations; cache exact
+Greedy: 5 prompt tokens, 8 outputs, cached/full/HF identical
+Greedy: 40 prompt tokens, 8 outputs, cached/full/HF identical
+Greedy: 272 prompt tokens, 2 outputs, cached/full/HF identical
+Greedy generation: cached = full recomputation = HF on short, chat and long prompts
+PASS: 51810176 Qwen logits; tokenizer, security, cache, sampling, chat
+<end of output>
+Test time = 552.53 sec
+----------------------------------------------------------
+Test Passed.
+"qwen_reference" end time: Nov 19 04:21 EST
+"qwen_reference" time elapsed: 00:09:12
+----------------------------------------------------------
+
+End testing: Nov 19 04:21 EST

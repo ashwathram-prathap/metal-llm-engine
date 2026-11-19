@@ -1,0 +1,15 @@
+[  1%] Built target metal_kernels
+[ 41%] Built target pcre2-8-static
+[ 44%] Built target pcre2-posix-static
+[ 67%] Built target engine
+[ 79%] Built target qwen_tests
+[ 79%] Built target engine_tests
+[ 79%] Built target llm_quantize
+[ 79%] Built target llm
+[ 91%] Built target quant_tests
+[ 91%] Built target decode_profile
+[ 91%] Built target llm_eval
+[ 91%] Built target quant_metal_tests
+[100%] Built target metal_bench
+[100%] Built target metal_tests
+[100%] Built target metal_probe

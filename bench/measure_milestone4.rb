@@ -8,6 +8,11 @@ require 'shellwords'
 
 $stdout.sync = true
 OUT = ARGV.fetch(0)
+OPTIONS = ARGV.drop(1)
+DECODE_ONLY = OPTIONS.include?('--decode-only')
+BATTERY_RUN = OPTIONS.include?('--battery')
+raise 'usage: measure_milestone4.rb OUTPUT [--decode-only [--battery]]' unless
+  (OPTIONS - %w[--decode-only --battery]).empty? && OPTIONS.uniq == OPTIONS && (!BATTERY_RUN || DECODE_ONLY)
 raise 'use a repo-relative output path' if Pathname.new(OUT).absolute? || OUT.split('/').include?('..')
 ROOT = Dir.pwd
 SESSION_LOG = 'bench/results/session-log-2026-11-19.txt'
@@ -26,8 +31,9 @@ end
 def power
   battery = capture('pmset', '-g', 'batt')
   low = capture('pmset', '-g').lines.grep(/lowpowermode/i).join.strip
-  raise 'AC power / Low Power Mode precondition failed' unless battery.include?("'AC Power'") && low.match?(/lowpowermode\s+0\b/)
-  {at_utc: Time.now.utc.iso8601, battery: battery, low_power_mode: low, on_ac: true, low_power_mode_off: true}
+  expected = BATTERY_RUN ? "'Battery Power'" : "'AC Power'"
+  raise 'power source / Low Power Mode precondition failed' unless battery.include?(expected) && low.match?(/lowpowermode\s+0\b/)
+  {at_utc: Time.now.utc.iso8601, battery: battery, low_power_mode: low, on_ac: !BATTERY_RUN, low_power_mode_off: true}
 end
 def thermal
   {at_utc: Time.now.utc.iso8601, pmset_therm: capture('pmset', '-g', 'therm'), power: power}
@@ -50,6 +56,8 @@ log(['llama-completion', '--version'])
 version_out, version_err, version_status = Open3.capture3('llama-completion', '--version')
 raise 'cannot read llama.cpp version' unless version_status.success?
 metadata = {recorded_at_utc: Time.now.utc.iso8601,
+  measurement_scope: DECODE_ONLY ? 'Q4 throughput only; no perplexity, FP16 throughput or soak' : 'full milestone 4',
+  power_requirement: BATTERY_RUN ? 'Explicit battery diagnostic; does not fulfill requested AC validation' : 'AC power required',
   hardware: {chip: hardware.fetch('chip_type'), model: hardware.fetch('machine_model'), memory: hardware.fetch('physical_memory'),
     physical_memory_bytes: capture('sysctl', '-n', 'hw.memsize').to_i, os: capture('sw_vers'), architecture: capture('uname', '-m')}, power: power,
   git_parent: capture('git', 'rev-parse', 'HEAD'),
@@ -81,13 +89,15 @@ save('metadata.json', metadata)
 [['small', 'qwen2.5-0.5b', 'tools/qwen2-manifest.json'], ['big', 'qwen2.5-7b', 'tools/qwen7b-manifest.json']].each do |label, stem, manifest_path|
   manifest = JSON.parse(File.read(manifest_path))
   model_record = {label: label, checkpoint: manifest.fetch('model'), revision: manifest.fetch('revision'), license: manifest.fetch('license'), formats: {}}
-  %w[f16 q4_0].each do |format|
+  (DECODE_ONLY ? %w[q4_0] : %w[f16 q4_0]).each do |format|
     directory = "models/#{stem}-instruct-#{format}"
     model_record[:formats][format] = {directory: directory, quantization: JSON.parse(File.read(directory + '/quantization.json')),
       safetensors_sha256: Digest::SHA256.file(directory + '/model.safetensors').hexdigest,
       gguf_sha256: Digest::SHA256.file("models/gguf/#{stem}-#{format}.gguf").hexdigest}
-    result = run_json("#{label}-#{format}-ppl", ['build/release/llm_eval', 'ppl', '--model', directory, '--ids', File.join(OUT, "#{label}-ppl-ids.json")])
-    metadata[:perplexity] << result.merge(label: label, format: format)
+    unless DECODE_ONLY
+      result = run_json("#{label}-#{format}-ppl", ['build/release/llm_eval', 'ppl', '--model', directory, '--ids', File.join(OUT, "#{label}-ppl-ids.json")])
+      metadata[:perplexity] << result.merge(label: label, format: format)
+    end
     [['short',47,64], ['long',512,128]].each do |scenario, prompt, output|
       name = "#{label}-#{format}-#{scenario}-engine"
       result = run_json(name, ['build/release/llm', 'bench', '--backend', 'metal', '--model', directory,
@@ -150,6 +160,14 @@ save('metadata.json', metadata)
     save('metadata.json', metadata)
     puts "Measured #{name}"
   end
+end
+
+if DECODE_ONLY
+  metadata[:final_power] = power
+  metadata[:status] = 'measured'
+  save('metadata.json', metadata)
+  puts 'All Q4 throughput measurements complete.'
+  exit
 end
 
 # A single loaded engine process continuously performs fixed-size requests for

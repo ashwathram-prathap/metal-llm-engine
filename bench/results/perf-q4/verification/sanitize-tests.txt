@@ -1,0 +1,51 @@
+Start testing: Nov 19 04:21 EST
+----------------------------------------------------------
+1/3 Testing: components
+1/3 Test: components
+Command: "build/sanitize/engine_tests"
+Directory: build/sanitize
+"components" start time: Nov 19 04:21 EST
+Output:
+----------------------------------------------------------
+89 component checks passed
+<end of output>
+Test time =   0.52 sec
+----------------------------------------------------------
+Test Passed.
+"components" end time: Nov 19 04:21 EST
+"components" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/3 Testing: qwen_components
+2/3 Test: qwen_components
+Command: "build/sanitize/qwen_tests"
+Directory: build/sanitize
+"qwen_components" start time: Nov 19 04:21 EST
+Output:
+----------------------------------------------------------
+242 Qwen/cache/sampling checks passed
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"qwen_components" end time: Nov 19 04:21 EST
+"qwen_components" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/3 Testing: quant_components
+3/3 Test: quant_components
+Command: "build/sanitize/quant_tests"
+Directory: build/sanitize
+"quant_components" start time: Nov 19 04:21 EST
+Output:
+----------------------------------------------------------
+85707 quantization checks passed
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"quant_components" end time: Nov 19 04:21 EST
+"quant_components" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 19 04:21 EST

@@ -65,6 +65,45 @@ kernel void NAME(device const uchar* w [[buffer(0)]], device const int* ids [[bu
 }
 PACKED_VEC(matvec_f16, false)
 PACKED_VEC(matvec_q4, true)
+
+// Eight lanes split a 32-weight block; a SIMD group advances four blocks at a
+// time. Each lane loads two code bytes once and uses both nibbles in registers.
+// Adjacent output rows reuse the same input fragment. Full blocks only: the
+// original scalar kernel retains the padded/partial-row behavior.
+kernel void matvec_block_q4(device const float* x [[buffer(0)]], device const uchar* w [[buffer(1)]],
+    device const float* bias [[buffer(2)]], device float* y [[buffer(3)]], constant LinearParams& p [[buffer(4)]],
+    uint group [[threadgroup_position_in_grid]], uint tid [[thread_index_in_threadgroup]],
+    uint lane [[thread_index_in_simdgroup]]) {
+    const uint first_row = (group * q4_simd_groups + tid / 32) * q4_rows_per_simd;
+    const uint blocks = p.in / 32, pair = (lane % 8) * 2;
+    float4 sums[q4_rows_per_simd];
+    for (uint row = 0; row < q4_rows_per_simd; ++row) sums[row] = float4(0);
+    if (first_row < p.out) for (uint block = lane / 8; block < blocks; block += 4) {
+        const uint column = p.x_offset + block * 32 + pair;
+        // packed_float2 needs only float alignment, including odd input offsets.
+        const float2 low = *reinterpret_cast<device const packed_float2*>(x + column);
+        const float2 high = *reinterpret_cast<device const packed_float2*>(x + column + 16);
+        const float4 input(low, high);
+        for (uint row = 0; row < q4_rows_per_simd; ++row) if (first_row + row < p.out) {
+            device const uchar* packed = w + ((first_row + row) * blocks + block) * 18;
+            // Every block/pair is two-byte aligned, but not necessarily four-byte
+            // aligned: a uint load would be invalid for alternate 18-byte blocks.
+            const uint codes = reinterpret_cast<device const ushort*>(packed + 2)[pair / 2];
+            const float scale = stored_half(packed, 0);
+            const float4 weight = (float4(uint4(codes & 15u, (codes >> 8) & 15u,
+                (codes >> 4) & 15u, (codes >> 12) & 15u)) - 8.0f) * scale;
+            // Keep per-weight F32 reconstruction before multiplying by x. Moving
+            // the scale outside the dot would change its rounding semantics.
+            sums[row] += input * weight;
+        }
+    }
+    for (uint row = 0; row < q4_rows_per_simd; ++row) {
+        const float4 sum = sums[row];
+        const float value = simd_sum((sum.x + sum.y) + (sum.z + sum.w));
+        const uint out = first_row + row;
+        if (out < p.out && lane == 0) y[out] = value + (p.bias ? bias[out] : 0.0f);
+    }
+}
 PACKED_MATRIX(matmul_f16, false)
 PACKED_MATRIX(matmul_q4, true)
 PACKED_EMBED(embedding_f16, false)

@@ -1,0 +1,10 @@
+[  2%] Built target metal_kernels
+[ 62%] Built target pcre2-8-static
+[ 66%] Building CXX object CMakeFiles/engine.dir/src/metal/runtime.cpp.o
+[ 66%] Building CXX object CMakeFiles/engine.dir/src/metal/profile.cpp.o
+[ 68%] Building CXX object CMakeFiles/engine.dir/src/metal/ops.cpp.o
+[ 70%] Building CXX object CMakeFiles/engine.dir/src/metal/qwen2_metal.cpp.o
+[ 72%] Linking CXX static library libengine.a
+[ 96%] Built target engine
+[ 98%] Linking CXX executable decode_profile
+[100%] Built target decode_profile

@@ -1,0 +1,9 @@
+{
+  "counter_sampling_dispatch": false,
+  "counter_sampling_stage": true,
+  "default_device_available": true,
+  "device": "Apple M5",
+  "enumerated_devices": 1,
+  "passed": true,
+  "unified_memory": true
+}

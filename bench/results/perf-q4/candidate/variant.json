@@ -1,0 +1,11 @@
+{
+  "rows_per_simd": 2,
+  "simd_groups": 4,
+  "threads": 128,
+  "sha256": {
+    "kernels/packed.metal": "7aaa6333341a05cdd0d27abe084c616bce0a61f521a544cf5995319fbf4b71f4",
+    "include/engine/metal/params.h": "cb9b0d526d18a2dad679e0e8e4d4d31309cfd355e1f580cc8597ac1e6a8a63d3",
+    "src/metal/ops.cpp": "a0016a4a1ef6a386e609570971b54b3e84975b1dbeaf25f230588e2a0ce7595e",
+    "build/release/qwen.metallib": "e687f2903aa388367fd7d1b74d733cb6bfd7b8a4b2307774504e41832804ff7b"
+  }
+}

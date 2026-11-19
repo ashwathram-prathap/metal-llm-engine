@@ -46,7 +46,9 @@ void linear(Batch& b, const Buffer& x, const Buffer& weights, const Buffer* bias
     const auto buffers = std::array{x, weights, bias ? *bias : weights, y};
     const auto* vec = storage == WeightStorage::f32 ? "matvec" : (storage == WeightStorage::f16 ? "matvec_f16" : "matvec_q4");
     const auto* matrix = storage == WeightStorage::f32 ? "matmul" : (storage == WeightStorage::f16 ? "matmul_f16" : "matmul_q4");
-    if (rows == 1) run(b, vec, buffers, params, {groups(out, 4), 1, 1}, {128, 1, 1});
+    if (rows == 1 && storage == WeightStorage::q4_0 && in % 32 == 0)
+        run(b, "matvec_block_q4", buffers, params, {groups(out, q4_rows_per_simd * q4_simd_groups), 1, 1}, {32 * q4_simd_groups, 1, 1});
+    else if (rows == 1) run(b, vec, buffers, params, {groups(out, 4), 1, 1}, {128, 1, 1});
     else run(b, matrix, buffers, params, {groups(out, 16), groups(rows, 16), 1}, {16, 16, 1});
 }
 void rms_norm(Batch& b, const Buffer& x, const Buffer& scale, const Buffer& y, std::size_t rows, std::size_t width, float epsilon) {

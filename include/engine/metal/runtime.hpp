@@ -4,10 +4,12 @@
 #include <Metal/Metal.hpp>
 #include <filesystem>
 #include <map>
+#include <memory>
 #include <span>
 #include <string>
 
 namespace engine::metal {
+class DispatchProfiler;
 // Metal owns these allocations. Shared storage is directly addressable by CPU/GPU;
 // private storage is used for the persistent KV cache and never read by the CPU.
 class Buffer {
@@ -43,7 +45,7 @@ private:
 // ownership boundary. GPU timestamps are useful only after waitUntilCompleted.
 class Batch {
 public:
-    explicit Batch(const Runtime& runtime);
+    explicit Batch(const Runtime& runtime, const std::filesystem::path& profile_path = {});
     ~Batch();
     Batch(const Batch&) = delete;
     Batch& operator=(const Batch&) = delete;
@@ -52,10 +54,12 @@ public:
                   std::size_t parameter_bytes, MTL::Size groups, MTL::Size threads);
     double finish(); // GPU command-buffer execution milliseconds, excludes CPU submit/wait.
 private:
+    double submit();
     const Runtime& runtime_;
     NS::SharedPtr<NS::AutoreleasePool> pool_;
     NS::SharedPtr<MTL::CommandBuffer> command_;
     MTL::ComputeCommandEncoder* encoder_ = nullptr;
+    std::unique_ptr<DispatchProfiler> profiler_;
     bool finished_ = false;
 };
 std::size_t product(std::size_t a, std::size_t b);

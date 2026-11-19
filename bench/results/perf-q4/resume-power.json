@@ -1,0 +1,22 @@
+[
+  {
+    "command": [
+      "pmset",
+      "-g",
+      "batt"
+    ],
+    "stdout": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=0)\t100%; discharging; 20:00 remaining present: true\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "pmset",
+      "-g",
+      "custom"
+    ],
+    "stdout": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         2\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         10\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+]

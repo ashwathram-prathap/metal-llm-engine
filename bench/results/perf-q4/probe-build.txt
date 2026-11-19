@@ -1,0 +1,6 @@
+[  2%] Built target metal_kernels
+[ 62%] Built target pcre2-8-static
+[ 96%] Built target engine
+[ 98%] Building CXX object CMakeFiles/metal_probe.dir/bench/metal_probe.cpp.o
+[100%] Linking CXX executable metal_probe
+[100%] Built target metal_probe

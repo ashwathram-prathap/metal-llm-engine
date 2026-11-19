@@ -1,6 +1,7 @@
 #define NS_PRIVATE_IMPLEMENTATION
 #define MTL_PRIVATE_IMPLEMENTATION
 #include "engine/metal/runtime.hpp"
+#include "profile.hpp"
 #include <algorithm>
 #include <limits>
 #include <stdexcept>
@@ -41,7 +42,7 @@ Runtime::Runtime() {
     if (!library) throw std::runtime_error("cannot load Metal library: " + error_text(error));
     for (const auto* name : {"embedding", "matvec", "matmul", "rmsnorm", "softmax_rows", "rope", "kv_append",
                             "attention_scores", "attention_values", "swiglu", "residual_add",
-                            "embedding_f16", "embedding_q4", "matvec_f16", "matvec_q4", "matmul_f16", "matmul_q4"}) {
+                            "embedding_f16", "embedding_q4", "matvec_f16", "matvec_q4", "matvec_block_q4", "matmul_f16", "matmul_q4"}) {
         auto function = NS::TransferPtr(library->newFunction(NS::String::string(name, NS::UTF8StringEncoding)));
         if (!function) throw std::runtime_error(std::string("missing Metal kernel: ") + name);
         auto pipeline = NS::TransferPtr(device_->newComputePipelineState(function.get(), &error));
@@ -79,9 +80,10 @@ void Runtime::start_capture(const std::filesystem::path& path) const {
     if (!manager->startCapture(descriptor.get(), &error)) throw std::runtime_error("Metal capture failed: " + error_text(error));
 }
 void Runtime::stop_capture() const { MTL::CaptureManager::sharedCaptureManager()->stopCapture(); }
-Batch::Batch(const Runtime& runtime) : runtime_(runtime), pool_(NS::TransferPtr(NS::AutoreleasePool::alloc()->init())),
+Batch::Batch(const Runtime& runtime, const std::filesystem::path& profile_path) : runtime_(runtime), pool_(NS::TransferPtr(NS::AutoreleasePool::alloc()->init())),
     command_(NS::RetainPtr(runtime.queue()->commandBuffer())) {
     if (!command_) throw std::runtime_error("cannot create Metal command buffer");
+    if (!profile_path.empty()) profiler_ = std::make_unique<DispatchProfiler>(runtime.device(), profile_path);
 }
 Batch::~Batch() { if (encoder_) encoder_->endEncoding(); }
 void Batch::copy(const Buffer& source, const Buffer& target, std::size_t count) {
@@ -91,6 +93,10 @@ void Batch::copy(const Buffer& source, const Buffer& target, std::size_t count) 
     if (!blit) throw std::runtime_error("cannot create Metal blit encoder");
     blit->copyFromBuffer(source.get(), 0, target.get(), 0, product(count, sizeof(float)));
     blit->endEncoding();
+    if (profiler_) {
+        profiler_->record("kv_growth_copy", nullptr, 0, {count, 1, 1}, {1, 1, 1}, submit());
+        command_ = NS::RetainPtr(runtime_.queue()->commandBuffer());
+    }
 }
 void Batch::dispatch(const char* kernel, std::span<const Buffer> buffers, const void* params,
                      std::size_t bytes, MTL::Size groups, MTL::Size threads) {
@@ -102,15 +108,25 @@ void Batch::dispatch(const char* kernel, std::span<const Buffer> buffers, const 
     for (std::size_t i = 0; i < buffers.size(); ++i) encoder_->setBuffer(buffers[i].get(), 0, i);
     encoder_->setBytes(params, bytes, buffers.size());
     encoder_->dispatchThreadgroups(groups, threads);
+    if (profiler_) {
+        encoder_->endEncoding(); encoder_ = nullptr;
+        profiler_->record(kernel, params, bytes, groups, threads, submit());
+        command_ = NS::RetainPtr(runtime_.queue()->commandBuffer());
+    }
 }
 double Batch::finish() {
     if (finished_) throw std::logic_error("Metal batch already completed");
     if (encoder_) { encoder_->endEncoding(); encoder_ = nullptr; }
+    finished_ = true;
+    return profiler_ ? profiler_->complete() : submit();
+}
+double Batch::submit() {
+    if (!command_) throw std::runtime_error("cannot create Metal command buffer");
     command_->commit();
     command_->waitUntilCompleted();
-    finished_ = true;
     if (command_->status() != MTL::CommandBufferStatusCompleted)
         throw std::runtime_error("Metal execution failed: " + error_text(command_->error()));
-    return 1000 * (command_->GPUEndTime() - command_->GPUStartTime());
+    const double gpu_ms = 1000 * (command_->GPUEndTime() - command_->GPUStartTime());
+    return gpu_ms;
 }
 }

@@ -9,6 +9,8 @@ using UInt = uint;
 using UInt = std::uint32_t;
 #endif
 struct LinearParams { UInt rows, in, out, bias, x_offset; };
+// Shared by the host grid and the complete-block Q4 decode kernel.
+enum : UInt { q4_rows_per_simd = 2, q4_simd_groups = 4 };
 struct NormParams { UInt rows, width; float epsilon; };
 struct RowsParams { UInt rows, width; };
 struct RopeParams { UInt rows, heads, dim; };
