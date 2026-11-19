@@ -1,0 +1,91 @@
+Start testing: Nov 18 21:16 EST
+----------------------------------------------------------
+1/4 Testing: components
+1/4 Test: components
+Command: "build/reference/engine_tests"
+Directory: build/reference
+"components" start time: Nov 18 21:16 EST
+Output:
+----------------------------------------------------------
+89 component checks passed
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"components" end time: Nov 18 21:16 EST
+"components" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/4 Testing: qwen_components
+2/4 Test: qwen_components
+Command: "build/reference/qwen_tests"
+Directory: build/reference
+"qwen_components" start time: Nov 18 21:16 EST
+Output:
+----------------------------------------------------------
+195 Qwen/cache/sampling checks passed
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"qwen_components" end time: Nov 18 21:16 EST
+"qwen_components" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/4 Testing: reference
+3/4 Test: reference
+Command: ".venv/bin/python" "tools/reference.py" "--engine" "build/reference/llm" "--model" "models/gpt2" "--output" "build/reference/reference.json"
+Directory: build/reference
+"reference" start time: Nov 18 21:16 EST
+Output:
+----------------------------------------------------------
+.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Tokenizer: 56 reference cases passed
+Logits case 0: max abs error 6.56481e-06, 0 violations
+Logits case 1: max abs error 1.98766e-05, 0 violations
+Logits case 2: max abs error 4.54075e-05, 0 violations
+Logits case 3: max abs error 6.39952e-05, 0 violations
+Logits case 4: max abs error 1.73967e-05, 0 violations
+Supplementary HF F32 case 5: {'required': False, 'max_abs_error': 0.002826690673828125, 'violations': 1, 'max_tolerance_fraction': 1.0097077956487985, 'hf_fp32_vs_fp64_max_abs_error': 0.0027502073401421967}
+Logits case 5: max abs error 0.000501421, 0 violations
+PASS: 5628784 logits match HF F64; original short HF F32 checks and both greedy references pass
+<end of output>
+Test time =  22.84 sec
+----------------------------------------------------------
+Test Passed.
+"reference" end time: Nov 18 21:16 EST
+"reference" time elapsed: 00:00:22
+----------------------------------------------------------
+
+4/4 Testing: qwen_reference
+4/4 Test: qwen_reference
+Command: ".venv/bin/python" "tools/qwen_reference.py" "--engine" "build/reference/llm" "--model" "models/qwen2.5-0.5b-instruct" "--output" "build/reference/qwen-reference.json"
+Directory: build/reference
+"qwen_reference" start time: Nov 18 21:16 EST
+Output:
+----------------------------------------------------------
+.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Tokenizer: 82 HF cases and 82 plain-text cases passed
+Chat template and real-command literal-control-token security checks passed
+Logits 0: 1 tokens, max error 8.9168549e-05, zero violations; cache exact
+Logits 1: 5 tokens, max error 0.00028538704, zero violations; cache exact
+Logits 2: 14 tokens, max error 0.00054359436, zero violations; cache exact
+Logits 3: 9 tokens, max error 0.00067520142, zero violations; cache exact
+Logits 4: 40 tokens, max error 0.00036525726, zero violations; cache exact
+Logits 5: 272 tokens, max error 0.00030612946, zero violations; cache exact
+Greedy: 5 prompt tokens, 8 outputs, cached/full/HF identical
+Greedy: 40 prompt tokens, 8 outputs, cached/full/HF identical
+Greedy: 272 prompt tokens, 2 outputs, cached/full/HF identical
+Greedy generation: cached = full recomputation = HF on short, chat and long prompts
+PASS: 51810176 Qwen logits; tokenizer, security, cache, sampling, chat
+<end of output>
+Test time = 871.82 sec
+----------------------------------------------------------
+Test Passed.
+"qwen_reference" end time: Nov 18 21:31 EST
+"qwen_reference" time elapsed: 00:14:31
+----------------------------------------------------------
+
+End testing: Nov 18 21:31 EST

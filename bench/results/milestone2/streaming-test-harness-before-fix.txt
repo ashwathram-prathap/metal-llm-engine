@@ -1,0 +1,207 @@
+No broken requirements found.
+Verified config.json
+Verified merges.txt
+Verified model.safetensors
+Verified tokenizer_config.json
+Verified vocab.json
+Verified README.md
+Verified LICENSE
+Verified LICENSE
+Verified README.md
+Verified config.json
+Verified generation_config.json
+Verified merges.txt
+Verified tokenizer.json
+Verified tokenizer_config.json
+Verified vocab.json
+Verified model.safetensors
+Executing workflow step 1 of 3: configure preset "release"
+
+-- Using the multi-header code from .cache/json/include/
+-- 
+-- 
+-- PCRE2-10.46 configuration summary:
+-- 
+--   Install prefix .................... : /usr/local
+--   C compiler ........................ : /usr/bin/cc
+--   C compiler flags .................. : -O3 -DNDEBUG
+-- 
+--   Build type ........................ : Release
+--   Build 8 bit PCRE2 library ......... : ON
+--   Build 16 bit PCRE2 library ........ : OFF
+--   Build 32 bit PCRE2 library ........ : OFF
+--   Include debugging code ............ : IfDebugBuild
+--   Enable JIT compiling support ...... : OFF
+--   Use SELinux allocator in JIT ...... : IGNORE
+--   Enable Unicode support ............ : ON
+--   Newline char/sequence ............. : LF
+--   \R matches only ANYCRLF ........... : OFF
+--   \C is disabled .................... : OFF
+--   EBCDIC coding ..................... : OFF
+--   EBCDIC coding with NL=0x25 ........ : OFF
+--   Rebuild char tables ............... : OFF
+--   Internal link size ................ : 2
+--   Maximum variable lookbehind ....... : 255
+--   Parentheses nest limit ............ : 250
+--   Heap limit ........................ : 20000000
+--   Match limit ....................... : 10000000
+--   Match depth limit ................. : MATCH_LIMIT
+--   Build shared libs ................. : OFF
+--   Build static libs ................. : ON
+--      with PIC enabled ............... : OFF
+--   Build pcre2grep ................... : OFF
+--   Enable JIT in pcre2grep ........... : ON
+--   Enable callouts in pcre2grep ...... : ON
+--   Enable callout fork in pcre2grep .. : ON
+--   Buffer size for pcre2grep ......... : 20480
+--   Build tests (implies pcre2test .... : OFF
+--                and pcre2grep)
+--   Link pcre2grep with libz .......... : ON
+--   Link pcre2grep with libbz2 ........ : ON
+--   Link pcre2test with libeditline ... : OFF
+--   Link pcre2test with libreadline ... : ON
+--   Support Valgrind .................. : OFF
+--   Use %zu and %td ................... : AUTO
+-- 
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: build/release
+
+Executing workflow step 2 of 3: build preset "release"
+
+[ 61%] Built target pcre2-8-static
+[ 65%] Built target pcre2-posix-static
+[ 85%] Built target engine
+[ 93%] Built target qwen_tests
+[ 93%] Built target engine_tests
+[100%] Built target llm
+
+Executing workflow step 3 of 3: test preset "release"
+
+Test project build/release
+    Start 1: components
+1/2 Test #1: components .......................   Passed    0.08 sec
+    Start 2: qwen_components
+2/2 Test #2: qwen_components ..................   Passed    0.06 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.15 sec
+Executing workflow step 1 of 3: configure preset "reference"
+
+-- Using the multi-header code from build/reference/_deps/json-src/include/
+-- 
+-- 
+-- PCRE2-10.46 configuration summary:
+-- 
+--   Install prefix .................... : /usr/local
+--   C compiler ........................ : /usr/bin/cc
+--   C compiler flags .................. : -O3 -DNDEBUG
+-- 
+--   Build type ........................ : Release
+--   Build 8 bit PCRE2 library ......... : ON
+--   Build 16 bit PCRE2 library ........ : OFF
+--   Build 32 bit PCRE2 library ........ : OFF
+--   Include debugging code ............ : IfDebugBuild
+--   Enable JIT compiling support ...... : OFF
+--   Use SELinux allocator in JIT ...... : IGNORE
+--   Enable Unicode support ............ : ON
+--   Newline char/sequence ............. : LF
+--   \R matches only ANYCRLF ........... : OFF
+--   \C is disabled .................... : OFF
+--   EBCDIC coding ..................... : OFF
+--   EBCDIC coding with NL=0x25 ........ : OFF
+--   Rebuild char tables ............... : OFF
+--   Internal link size ................ : 2
+--   Maximum variable lookbehind ....... : 255
+--   Parentheses nest limit ............ : 250
+--   Heap limit ........................ : 20000000
+--   Match limit ....................... : 10000000
+--   Match depth limit ................. : MATCH_LIMIT
+--   Build shared libs ................. : OFF
+--   Build static libs ................. : ON
+--      with PIC enabled ............... : OFF
+--   Build pcre2grep ................... : OFF
+--   Enable JIT in pcre2grep ........... : ON
+--   Enable callouts in pcre2grep ...... : ON
+--   Enable callout fork in pcre2grep .. : ON
+--   Buffer size for pcre2grep ......... : 20480
+--   Build tests (implies pcre2test .... : OFF
+--                and pcre2grep)
+--   Link pcre2grep with libz .......... : ON
+--   Link pcre2grep with libbz2 ........ : ON
+--   Link pcre2test with libeditline ... : OFF
+--   Link pcre2test with libreadline ... : ON
+--   Support Valgrind .................. : OFF
+--   Use %zu and %td ................... : AUTO
+-- 
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: build/reference
+
+Executing workflow step 2 of 3: build preset "reference"
+
+[ 61%] Built target pcre2-8-static
+[ 65%] Built target pcre2-posix-static
+[ 67%] Building CXX object CMakeFiles/engine.dir/src/safetensors.cpp.o
+[ 69%] Building CXX object CMakeFiles/engine.dir/src/math.cpp.o
+[ 73%] Building CXX object CMakeFiles/engine.dir/src/tokenizer.cpp.o
+[ 73%] Building CXX object CMakeFiles/engine.dir/src/gpt2.cpp.o
+[ 75%] Building CXX object CMakeFiles/engine.dir/src/qwen_math.cpp.o
+[ 77%] Building CXX object CMakeFiles/engine.dir/src/qwen2.cpp.o
+[ 79%] Building CXX object CMakeFiles/engine.dir/src/sampling.cpp.o
+[ 81%] Building CXX object CMakeFiles/engine.dir/src/chat.cpp.o
+[ 83%] Building CXX object CMakeFiles/engine.dir/src/model.cpp.o
+[ 85%] Linking CXX static library libengine.a
+[ 85%] Built target engine
+[ 87%] Building CXX object CMakeFiles/qwen_tests.dir/tests/qwen.cpp.o
+[ 93%] Building CXX object CMakeFiles/llm.dir/src/main.cpp.o
+[ 93%] Building CXX object CMakeFiles/engine_tests.dir/tests/unit.cpp.o
+[ 93%] Building CXX object CMakeFiles/llm.dir/src/cli_generation.cpp.o
+[ 95%] Linking CXX executable engine_tests
+[ 95%] Built target engine_tests
+[ 97%] Linking CXX executable qwen_tests
+[ 97%] Built target qwen_tests
+[100%] Linking CXX executable llm
+[100%] Built target llm
+
+Executing workflow step 3 of 3: test preset "reference"
+
+Test project build/reference
+    Start 1: components
+1/4 Test #1: components .......................   Passed    0.13 sec
+    Start 2: qwen_components
+2/4 Test #2: qwen_components ..................   Passed    0.06 sec
+    Start 3: reference
+3/4 Test #3: reference ........................   Passed   22.64 sec
+    Start 4: qwen_reference
+4/4 Test #4: qwen_reference ...................***Failed  873.90 sec
+.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Tokenizer: 82 HF cases and 82 plain-text cases passed
+Chat template and real-command literal-control-token security checks passed
+Logits 0: 1 tokens, max error 8.9168549e-05, zero violations; cache exact
+Logits 1: 5 tokens, max error 0.00028538704, zero violations; cache exact
+Logits 2: 14 tokens, max error 0.00054359436, zero violations; cache exact
+Logits 3: 9 tokens, max error 0.00067520142, zero violations; cache exact
+Logits 4: 40 tokens, max error 0.00036525726, zero violations; cache exact
+Logits 5: 272 tokens, max error 0.00030612946, zero violations; cache exact
+Greedy: 5 prompt tokens, 8 outputs, cached/full/HF identical
+Greedy: 40 prompt tokens, 8 outputs, cached/full/HF identical
+Greedy: 272 prompt tokens, 2 outputs, cached/full/HF identical
+Greedy generation: cached = full recomputation = HF on short, chat and long prompts
+Traceback (most recent call last):
+  File "tools/qwen_reference.py", line 222, in <module>
+    main()
+  File "tools/qwen_reference.py", line 203, in main
+    assert first_byte + rest == (tokenizer.decode(visible) + "\n").encode("utf-8")
+AssertionError
+
+
+75% tests passed, 1 tests failed out of 4
+
+Total Test time (real) = 896.73 sec
+
+The following tests FAILED:
+	  4 - qwen_reference (Failed)
+Errors while running CTest

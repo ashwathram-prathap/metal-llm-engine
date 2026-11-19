@@ -1,0 +1,55 @@
+[  8%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/pcre2_chartables.c.o
+[  8%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_auto_possess.c.o
+[  8%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_chkdint.c.o
+[  8%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_compile.c.o
+[ 10%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_compile_class.c.o
+[ 12%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_config.c.o
+[ 14%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_context.c.o
+[ 16%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_convert.c.o
+[ 18%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_dfa_match.c.o
+[ 20%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_error.c.o
+[ 22%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_extuni.c.o
+[ 24%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_find_bracket.c.o
+[ 26%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_jit_compile.c.o
+[ 28%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_maketables.c.o
+[ 30%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_match.c.o
+[ 32%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_match_data.c.o
+[ 34%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_newline.c.o
+[ 36%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_ord2utf.c.o
+[ 38%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_pattern_info.c.o
+[ 40%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_script_run.c.o
+[ 42%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_serialize.c.o
+[ 44%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_string_utils.c.o
+[ 46%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_study.c.o
+[ 48%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_substitute.c.o
+[ 51%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_substring.c.o
+[ 53%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_tables.c.o
+[ 55%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_ucd.c.o
+[ 57%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_valid_utf.c.o
+[ 59%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_xclass.c.o
+[ 61%] Linking C static library libpcre2-8.a
+[ 61%] Built target pcre2-8-static
+[ 67%] Building CXX object CMakeFiles/engine.dir/src/safetensors.cpp.o
+[ 67%] Building CXX object CMakeFiles/engine.dir/src/math.cpp.o
+[ 67%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-posix-static.dir/src/pcre2posix.c.o
+[ 69%] Building CXX object CMakeFiles/engine.dir/src/tokenizer.cpp.o
+[ 71%] Linking C static library libpcre2-posix.a
+[ 71%] Built target pcre2-posix-static
+[ 73%] Building CXX object CMakeFiles/engine.dir/src/gpt2.cpp.o
+[ 75%] Building CXX object CMakeFiles/engine.dir/src/qwen_math.cpp.o
+[ 77%] Building CXX object CMakeFiles/engine.dir/src/qwen2.cpp.o
+[ 79%] Building CXX object CMakeFiles/engine.dir/src/sampling.cpp.o
+[ 81%] Building CXX object CMakeFiles/engine.dir/src/chat.cpp.o
+[ 83%] Building CXX object CMakeFiles/engine.dir/src/model.cpp.o
+[ 85%] Linking CXX static library libengine.a
+[ 85%] Built target engine
+[ 93%] Building CXX object CMakeFiles/llm.dir/src/main.cpp.o
+[ 93%] Building CXX object CMakeFiles/llm.dir/src/cli_generation.cpp.o
+[ 93%] Building CXX object CMakeFiles/engine_tests.dir/tests/unit.cpp.o
+[ 93%] Building CXX object CMakeFiles/qwen_tests.dir/tests/qwen.cpp.o
+[ 95%] Linking CXX executable engine_tests
+[ 95%] Built target engine_tests
+[ 97%] Linking CXX executable qwen_tests
+[ 97%] Built target qwen_tests
+[100%] Linking CXX executable llm
+[100%] Built target llm

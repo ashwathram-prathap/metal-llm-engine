@@ -1,6 +1,6 @@
 Executing workflow step 1 of 3: configure preset "release"
 
--- Using the multi-header code from /Users/user/Projects/llm-engine/.cache/json/include/
+-- Using the multi-header code from .cache/json/include/
 -- 
 -- 
 -- PCRE2-10.46 configuration summary:
@@ -48,7 +48,7 @@ Executing workflow step 1 of 3: configure preset "release"
 -- 
 -- Configuring done (0.1s)
 -- Generating done (0.0s)
--- Build files have been written to: /Users/user/Projects/llm-engine/build/release
+-- Build files have been written to: build/release
 
 Executing workflow step 2 of 3: build preset "release"
 
@@ -60,7 +60,7 @@ Executing workflow step 2 of 3: build preset "release"
 
 Executing workflow step 3 of 3: test preset "release"
 
-Test project /Users/user/Projects/llm-engine/build/release
+Test project build/release
     Start 1: components
 1/1 Test #1: components .......................   Passed    0.01 sec
 

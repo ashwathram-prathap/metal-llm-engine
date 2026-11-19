@@ -6,10 +6,10 @@ if [[ -e "$output" ]]; then printf 'Choose a new output directory: %s\n' "$outpu
 mkdir -p "$output" .cache/matplotlib
 export MPLCONFIGDIR="$PWD/.cache/matplotlib"
 bash tools/download_model.sh > "$output/model-verification.txt"
-cmake --workflow --preset build > "$output/build.txt" 2>&1
+cmake --workflow --preset build 2>&1 | ruby bench/portable_log.rb > "$output/build.txt"
 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false .venv/bin/python tools/reference.py \
   --engine build/release/llm --model models/gpt2 \
-  --output "$output/reference.json" --plot "$output/reference.png" > "$output/reference.txt" 2>&1
+  --output "$output/reference.json" --plot "$output/reference.png" 2>&1 | ruby bench/portable_log.rb > "$output/reference.txt"
 # Reference and engine benchmark run sequentially to avoid CPU contention.
 ruby bench/measure.rb "$output"
 printf 'Saved evidence and chart to %s\n' "$output"

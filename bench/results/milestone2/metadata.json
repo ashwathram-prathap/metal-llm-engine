@@ -1,0 +1,173 @@
+{
+  "recorded_at_utc": "2026-11-19T02:32:39Z",
+  "hardware": {
+    "chip": "Apple M5",
+    "model": "Mac17,4",
+    "machine": "MacBook Air",
+    "memory": "24 GB",
+    "cpu_topology": "proc 10:4:0:6",
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2\nBuildVersion:\t\t26B123",
+    "architecture": "arm64"
+  },
+  "toolchain": {
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix",
+    "cmake": "cmake version 4.4.5\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "ruby": "ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin26]",
+    "build": "Release, C++20, -O3 -DNDEBUG, -ffp-contract=off; no fast-math"
+  },
+  "git_parent": "ffc94a2d5138be0555d6c8a8a20880fcc43edcd2",
+  "git_status": "M AGENTS.md\n M BUILDLOG.md\n M CMakeLists.txt\n M DESIGN.md\n M LEARNING.md\n M PROGRESS.md\n M README.md\n M bench/measure.rb\n M bench/results/milestone1/build.txt\n M bench/results/milestone1/metadata.json\n M bench/results/milestone1/reference.txt\n M bench/results/milestone1/verification.txt\n M bench/run.sh\n M include/engine/gpt2.hpp\n M include/engine/math.hpp\n M include/engine/safetensors.hpp\n M include/engine/tokenizer.hpp\n M src/gpt2.cpp\n M src/main.cpp\n M src/safetensors.cpp\n M src/tokenizer.cpp\n M tools/download_model.sh\n M tools/test_all.sh\n?? bench/chart.swift\n?? bench/inspect_next_model.rb\n?? bench/measure_milestone2.rb\n?? bench/milestone2.sh\n?? bench/portable_log.rb\n?? bench/results/milestone2/\n?? bench/summarize_milestone2.rb\n?? include/engine/chat.hpp\n?? include/engine/kv_cache.hpp\n?? include/engine/model.hpp\n?? include/engine/qwen2.hpp\n?? include/engine/sampling.hpp\n?? src/chat.cpp\n?? src/cli.hpp\n?? src/cli_generation.cpp\n?? src/model.cpp\n?? src/qwen2.cpp\n?? src/qwen_math.cpp\n?? src/sampling.cpp\n?? tests/qwen.cpp\n?? tools/min-p-fixtures.json\n?? tools/qwen2-manifest.json\n?? tools/qwen_reference.py",
+  "source_sha256": {
+    ".github/workflows/cpu.yml": "c7775559489b236f6f47cd7fcbe9545f54cb556ef31ffeaebbe9a4de93e59cec",
+    "CMakeLists.txt": "e6922301c2e29954a78153869fd5a4bdf89730d58af9167d1d855cd60a4e3a25",
+    "CMakePresets.json": "e24afce95563b55c93d0bdd5229e04d586c1c15622ea891414cd9232a48429e6",
+    "bench/chart.swift": "cea9bddc616e99ebe01dcda30729be5ac4d454d5c0a76694b61b6815a05d2cde",
+    "bench/inspect_next_model.rb": "46d455b2598c1ae98c77c2cfa17dcc14aa6a6be051fc9000eb07fb0da405b1d3",
+    "bench/measure.rb": "3b575064c7794290a8cd6a451c8b1312cf1136d58fe64f597e35bcf200ed3291",
+    "bench/measure_milestone2.rb": "8551b34090a3b3fb7f6dac798b7c6604eecfbd0e8c0a5ad3d08f46dbe194dbb0",
+    "bench/milestone2.sh": "480b6afa2da198a76118a97bb6550ff4601054975886ee207376d529e70538e6",
+    "bench/portable_log.rb": "d7232d5f999411f5344562b99588dd3eaa28a39ee82c040e148c350fdb3892a9",
+    "bench/run.sh": "bd6dd254b49ba548692b804b7de47671eb9f89a67f0490101de4e16f2f21f328",
+    "bench/summarize_milestone2.rb": "2d15cce2cecc5747691e821dc6457c5df77bd86bf3275f3141066cca9984a2af",
+    "include/engine/chat.hpp": "8e8a52bb424173f981428fca8101be26c526106b92240c0511683440329f99b4",
+    "include/engine/float_view.hpp": "a992a90ea21669693894d857716ee44646579636ad8492fd0eba536b7553877e",
+    "include/engine/gpt2.hpp": "f7e35984de642b031fa356325ebc17a5ea5fc10063d61d1165b4c378d97022a4",
+    "include/engine/kv_cache.hpp": "6756550155e18534097b1d6627c8b885e3b0c6b41f4f428ae45dd7187d5e3c46",
+    "include/engine/math.hpp": "e872d5e0eb73e856cde8cf9cecc9e9070b0e4678e1532b0268d2ebac731b8614",
+    "include/engine/model.hpp": "a5db2815675bba4deac734e24fac2b7384fd08886726728844ba2184b08b4e82",
+    "include/engine/qwen2.hpp": "d2ed8fdd57599eb90b2a17b947eb722b89352a60871b1f4bcc39365c855b7e92",
+    "include/engine/safetensors.hpp": "c9b81a7acd84096f4ca368a83c2da9798ba61e80f550212c1351e3250fa26780",
+    "include/engine/sampling.hpp": "232fb240fad9c7fbbc16d9633d4f449e440556f525357d73df3942ba992d26ef",
+    "include/engine/tokenizer.hpp": "0b608e742463629e16f85dc0ef61e02b2c2c9403c9f29216feb4a2c6b85b8471",
+    "src/chat.cpp": "d97e7a964e7335a54cca8a71cae4dd86623094578de74dd81a1c0064fd3fc9ea",
+    "src/cli.hpp": "1f073570d15ab8f7af9aacec584c435a2641b2b175a929596c49aacbb633d027",
+    "src/cli_generation.cpp": "b03e8e18d03cdee135ab86ae702498db3ee729805db65e8a5648540ed0c2e335",
+    "src/gpt2.cpp": "16f06fb8551d0385dc273ba4046263e3a23af5c3e7ee8135c0a40ad6f073ad7a",
+    "src/main.cpp": "11f1b3d11e8d373c3d95573e88a38915b51a5aae5e4c527420cf3f644d58f850",
+    "src/math.cpp": "d0c17894635915aa6dff51008775a42a67851d49f5b517ca2fbc17b151f193ea",
+    "src/model.cpp": "ae8a573b16a117d3b5b1982ac32fae3d4f41f251d00f37179e23fc6d2e9a03c7",
+    "src/qwen2.cpp": "fff5a2b16ebca14cda5347e3eac45f2a135c3f9d4000b632ef07de252d31ff76",
+    "src/qwen_math.cpp": "6fa606b3dd940e966ea6b4d585f3e486845dfe47296be6297c4d9561b9ab1996",
+    "src/safetensors.cpp": "14e21d9018740d302638e5742c32a45afc99869d492384ba5a1734abdd8f14e3",
+    "src/sampling.cpp": "99252bc5c69391c57526de0df70a05905e14c4dd23858719f7f932d064450b14",
+    "src/tokenizer.cpp": "77eb91a2adba027beb59f400ffebe4121f738f15c138a15a89fe124399a5a8b1",
+    "tests/qwen.cpp": "a5aa430267066311b989643d59ed61c31fc9ac2acca3025f90a3e87c0159361a",
+    "tests/unit.cpp": "777002219fac6b1f2b51baba762ff21ab3188f7ece9b4ae54821935c85a507af",
+    "tools/check_stop_token.py": "7e9f9ed95bfe8c9c5d96ababf4799c8c031bba0f30fbd7c6bd064e5122990e2b",
+    "tools/download_model.sh": "4087d39f10a056e177417daa05971f82615e644e6ec68c6e83d5d82f87f27ad3",
+    "tools/gpt2-manifest.json": "f8ed9f7331ae2acd640ffe46cf1f761f36ed2dc492f129e6638f4f9a36748ab5",
+    "tools/min-p-fixtures.json": "d02399dcab5dd2c73cfb06b988a8d8bc435c9054ec02d55f2847fb4cca2d77e7",
+    "tools/qwen2-manifest.json": "e5d29014ace28fe8c7ea1d225f04c4a5dbfa693820648a7c37cda062bafd8198",
+    "tools/qwen_reference.py": "a3b381b095b44a2acadfb1d8e917496f8e0273101565cdbf2907fd6b093eb1b2",
+    "tools/reference.py": "cbf91f3730b5f8aa01f7a18980c3164d3bdaa223fd67d0b3df490a0d36b4e8be",
+    "tools/requirements.lock": "e4598b255f5f45c5003d502332531f60d09980bcf3bfa904a31b75a855c9656c",
+    "tools/requirements.txt": "6f82c147e0f916ba3654e02b37b737c8888df35a2419b12fdf5793715a829f22",
+    "tools/setup_reference.sh": "b764c7c7af1ae159953609198e21fbd1d9cf0a36efe0d87baedd5b717070f903",
+    "tools/test_all.sh": "142ce94a309dd2af7ea4e84feb5348d8ab427ff039fe7de7225712cc3b79cd7b"
+  },
+  "engine_binary_sha256": "669d744d7f0b60643b8010732ba7f3413acdd56b14ad223eaa8d9e5bc746228f",
+  "backend": "naive_cpu",
+  "engine_threads": 1,
+  "quantization": {
+    "scheme": "none",
+    "group_size": null
+  },
+  "precision": "F32 weights/activations/cache, F64 reductions; Qwen checkpoint BF16 expanded exactly at load",
+  "timing_scope": "load/tokenization excluded; first token includes prefill + selection; decode is subsequent steps only",
+  "warmup_policy": "one prompt-only forward per process, cache cleared before each sample",
+  "power_and_temperature": "not controlled or measured",
+  "thermal_soak": false,
+  "rss_scope": "process high-water RSS including mapping/conversion, tokenizer, activations and cache; independent process per case",
+  "reference_reports": [
+    "gpt2-reference.json",
+    "qwen-reference.json"
+  ],
+  "cases": [
+    {
+      "name": "gpt2-short-uncached",
+      "file": "gpt2-short-uncached.json",
+      "prompt_tokens": 5,
+      "output_tokens": 8,
+      "model": "openai-community/gpt2",
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "kv_cache": false,
+      "summary": {
+        "median_tokens_per_second": 5.747402729129616,
+        "min_tokens_per_second": 5.744515026470811,
+        "max_tokens_per_second": 5.747500623020088,
+        "median_first_token_ms": 116.256333,
+        "median_decode_tokens_per_second": 5.48730628218485,
+        "peak_rss_bytes": 517963776
+      }
+    },
+    {
+      "name": "gpt2-short-cached",
+      "file": "gpt2-short-cached.json",
+      "prompt_tokens": 5,
+      "output_tokens": 8,
+      "model": "openai-community/gpt2",
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "kv_cache": true,
+      "summary": {
+        "median_tokens_per_second": 16.960228793486422,
+        "min_tokens_per_second": 16.956067887856804,
+        "max_tokens_per_second": 16.96290946194652,
+        "median_first_token_ms": 116.354209,
+        "median_decode_tokens_per_second": 19.704521301216666,
+        "peak_rss_bytes": 515391488
+      }
+    },
+    {
+      "name": "gpt2-long-uncached",
+      "file": "gpt2-long-uncached.json",
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "model": "openai-community/gpt2",
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "kv_cache": false,
+      "summary": {
+        "median_tokens_per_second": 0.08249600026220892,
+        "min_tokens_per_second": 0.0756400122875043,
+        "max_tokens_per_second": 0.08266677825312907,
+        "median_first_token_ms": 10422.870208,
+        "median_decode_tokens_per_second": 0.08240506472629783,
+        "peak_rss_bytes": 638009344
+      }
+    },
+    {
+      "name": "gpt2-long-cached",
+      "file": "gpt2-long-cached.json",
+      "prompt_tokens": 512,
+      "output_tokens": 128,
+      "model": "openai-community/gpt2",
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "kv_cache": true,
+      "summary": {
+        "median_tokens_per_second": 7.021218290677345,
+        "min_tokens_per_second": 6.607346290218962,
+        "max_tokens_per_second": 7.0300221007006325,
+        "median_first_token_ms": 10415.258917,
+        "median_decode_tokens_per_second": 16.23746167597538,
+        "peak_rss_bytes": 629751808
+      }
+    },
+    {
+      "name": "qwen-chat-cached",
+      "file": "qwen-chat-cached.json",
+      "prompt_tokens": 47,
+      "output_tokens": 64,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "kv_cache": true,
+      "summary": {
+        "median_tokens_per_second": 1.4410650308088648,
+        "min_tokens_per_second": 1.4398221482188636,
+        "max_tokens_per_second": 1.455921119369773,
+        "median_first_token_ms": 15600.570416,
+        "median_decode_tokens_per_second": 2.1931661772465545,
+        "peak_rss_bytes": 3008659456
+      }
+    }
+  ]
+}

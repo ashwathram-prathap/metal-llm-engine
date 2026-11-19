@@ -1,5 +1,6 @@
 #pragma once
 #include "engine/safetensors.hpp"
+#include "engine/kv_cache.hpp"
 #include <filesystem>
 #include <span>
 #include <string>
@@ -16,6 +17,8 @@ public:
     const GPT2Config& config() const { return config_; }
     // Row-major [tokens, vocab] when all_positions is true; otherwise last row.
     std::vector<float> logits(std::span<const int> ids, bool all_positions = false) const;
+    KVCache make_cache() const { return KVCache(this, config_.layers, config_.width); }
+    std::vector<float> logits_cached(std::span<const int> new_ids, KVCache& cache, bool all_positions = false) const;
 private:
     GPT2Config config_;
     SafeTensors weights_;

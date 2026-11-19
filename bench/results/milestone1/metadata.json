@@ -128,10 +128,10 @@
   "power_and_temperature": "not controlled or measured",
   "timing_scope": "model load/tokenization excluded; each output token recomputes the full prefix; no KV cache",
   "command": [
-    "/Users/user/Projects/llm-engine/build/release/llm",
+    "build/release/llm",
     "bench",
     "--model",
-    "/Users/user/Projects/llm-engine/models/gpt2",
+    "models/gpt2",
     "--prompt",
     "The capital of France is",
     "--max-new-tokens",

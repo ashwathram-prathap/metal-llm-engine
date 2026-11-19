@@ -55,16 +55,23 @@ void GPT2::require_shape(const std::string& name, std::vector<std::size_t> shape
     if (tensor(name).shape != shape) throw std::runtime_error("unexpected tensor shape: " + name);
 }
 std::vector<float> GPT2::logits(std::span<const int> ids, bool all_positions) const {
+    auto cache = make_cache();
+    return logits_cached(ids, cache, all_positions);
+}
+std::vector<float> GPT2::logits_cached(std::span<const int> ids, KVCache& cache, bool all_positions) const {
     const auto& c = config_;
     const auto n = ids.size();
-    if (!n || n > c.positions) throw std::invalid_argument("input must contain 1.." + std::to_string(c.positions) + " tokens");
+    cache.validate(this, n, c.positions);
+    const auto offset = cache.size();
+    for (const int id : ids) if (id < 0 || static_cast<std::size_t>(id) >= c.vocab) throw std::out_of_range("invalid input token ID");
+    try {
     const auto embedding = tensor("wte.weight").values;
     const auto position = tensor("wpe.weight").values;
     std::vector<float> x(n * c.width);
     for (std::size_t t = 0; t < n; ++t) {
         if (ids[t] < 0 || static_cast<std::size_t>(ids[t]) >= c.vocab) throw std::out_of_range("invalid input token ID");
         for (std::size_t d = 0; d < c.width; ++d)
-            x[t * c.width + d] = embedding[static_cast<std::size_t>(ids[t]) * c.width + d] + position[t * c.width + d];
+            x[t * c.width + d] = embedding[static_cast<std::size_t>(ids[t]) * c.width + d] + position[(offset + t) * c.width + d];
     }
     auto norm = [this, &c](std::span<const float> v, const std::string& name) {
         return math::layer_norm(v, c.width, tensor(name + ".weight").values, tensor(name + ".bias").values, c.epsilon);
@@ -76,7 +83,14 @@ std::vector<float> GPT2::logits(std::span<const int> ids, bool all_positions) co
     for (std::size_t l = 0; l < c.layers; ++l) {
         const auto p = "h." + std::to_string(l) + ".";
         auto qkv = project(norm(x, p + "ln_1"), p + "attn.c_attn");
-        auto attention = math::causal_attention(qkv, n, c.width, c.heads);
+        std::vector<float> q(n * c.width), k(q.size()), v(q.size());
+        for (std::size_t t = 0; t < n; ++t) {
+            std::copy_n(qkv.begin() + static_cast<std::ptrdiff_t>(t * 3 * c.width), c.width, q.begin() + static_cast<std::ptrdiff_t>(t * c.width));
+            std::copy_n(qkv.begin() + static_cast<std::ptrdiff_t>((t * 3 + 1) * c.width), c.width, k.begin() + static_cast<std::ptrdiff_t>(t * c.width));
+            std::copy_n(qkv.begin() + static_cast<std::ptrdiff_t>((t * 3 + 2) * c.width), c.width, v.begin() + static_cast<std::ptrdiff_t>(t * c.width));
+        }
+        const auto& stored = cache.append(l, k, v);
+        auto attention = math::grouped_attention(q, stored.keys, stored.values, c.heads, c.heads, c.width / c.heads, offset);
         math::add_in_place(x, project(attention, p + "attn.c_proj"));
         auto hidden = project(norm(x, p + "ln_2"), p + "mlp.c_fc");
         math::gelu(hidden);
@@ -94,7 +108,9 @@ std::vector<float> GPT2::logits(std::span<const int> ids, bool all_positions) co
             result[r * c.vocab + word] = static_cast<float>(dot);
         }
     }
+    cache.length_ += n;
     return result;
+    } catch (...) { cache.clear(); throw; }
 }
 int greedy(std::span<const float> values) {
     if (values.empty() || values.size() > static_cast<std::size_t>(std::numeric_limits<int>::max())) throw std::invalid_argument("invalid logit vector");

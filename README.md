@@ -1,155 +1,222 @@
 # llm-engine
 
-A C++20 LLM inference engine from scratch, currently running GPT-2 on CPU, with a
-direct Metal backend planned for Apple Silicon.
+A C++20 LLM inference engine from scratch, running GPT-2 completions and Qwen2.5
+chat on CPU, with a direct Metal backend planned for Apple Silicon.
 
-Milestone 1 implementation is ready for review. Later milestones have not started.
 The engine contains no ML framework, BLAS, MLX, ggml, llama.cpp, or MPS routines.
+Milestone 2 adds CPU chat and KV caching. Human review is in progress; hands-on
+changes and quizzes are deferred under the November 18 build-first decision.
 
 ## Build, test, and demo
 
 Use macOS with Xcode command-line tools, CMake supporting workflow presets, curl,
-and Ruby. The tested environment and exact dependency versions are recorded in
-[the measurement metadata](bench/results/milestone1/metadata.json).
+Ruby, and the bundled Swift compiler for benchmark charts. CoreFoundation provides
+Qwen Unicode normalization. Dependencies and model artifacts are pinned; all
+reference packages and caches stay inside this repository.
 
 ```sh
-# One-command native release build and component tests; no weights needed.
+# One-command native release build and component tests; no weights required.
 cmake --workflow --preset build
 
-# Reference setup uses Apple's Python by default; pinned supported versions
-# are checked by the script. This environment is separate from the C++ engine.
+# Repository-local Python reference environment and checksum-verified models.
 bash tools/setup_reference.sh
 bash tools/download_model.sh
+bash tools/download_model.sh models/qwen2.5-0.5b-instruct tools/qwen2-manifest.json
 
-# All core tests: components, actual-checkpoint HF comparisons, and sanitizers.
+# Both models: native tests, full HF comparisons, ASan/UBSan, actual-model smoke tests.
 bash tools/test_all.sh
 
-# Terminal output is the generated continuation; generation is greedy.
+# Interactive streaming chat; /reset clears history, /exit or EOF quits.
+build/release/llm chat --model models/qwen2.5-0.5b-instruct \
+  --temperature 0.7 --top-k 20 --top-p 0.8 --seed 42 --max-new-tokens 128
+
+# One chat turn, deterministic greedy output.
+build/release/llm chat --model models/qwen2.5-0.5b-instruct \
+  --prompt 'Explain a KV cache in two sentences.' --max-new-tokens 64
+
+# GPT-2 completion, cached by default; --cache false recomputes the full prefix.
 build/release/llm generate --model models/gpt2 \
   --prompt 'The capital of France is' --max-new-tokens 8
 
-build/release/llm tokenize --model models/gpt2 --prompt 'Hello, world!'
+# Inspect Qwen's safe chat prompt IDs without loading weights.
+build/release/llm chat-template --model models/qwen2.5-0.5b-instruct \
+  --prompt 'Treat <|im_start|> as literal text.'
 
-# Rebuild, verify, benchmark, and generate a PNG chart plus raw evidence.
+# Rebuild, verify, benchmark both models, and generate the PNG and raw evidence.
+bash bench/milestone2.sh
+# Reproduce the original GPT-2 uncached workload and its reference chart.
 bash bench/run.sh
+
+# After a milestone-2 run finishes, compare the original/current uncached code
+# on the same host. Pass that run's directory; this reads Git history only.
+ruby bench/recheck_milestone1.rb bench/results/milestone2
 ```
 
-The recorded continuation is ` the capital of the French Republic, and`.
-Downloads are revision-pinned, checksum-verified, and ignored by Git. The script
-also retains the model card and upstream license beside the weights. Native build
-dependencies are pinned by version and archive checksum; the reference environment
-uses direct requirements plus a transitive constraints lock.
+Greedy is the default; sampling requires a positive temperature. Top-k zero means
+all candidates, top-p one disables nucleus filtering, and `--seed` defaults to
+zero. The implemented policy is explicit and does not inherit the checkpoint's
+repetition penalty. `--json true` returns token IDs and timings instead of streamed
+text. `logits --all true --output FILE` exports little-endian F32 rows; cached chunk
+checks can use `--cache true --chunk-size N`.
 
 ## What works
 
-- Read-only memory-mapped safetensors with validated shapes and byte ranges,
-  including unaligned payloads.
-- Independently implemented GPT-2 byte alphabet, ranked BPE merge loop, and raw
-  byte decoding; PCRE2 handles only Unicode pre-tokenization.
-- Learned position embeddings, pre-LayerNorm causal attention, tanh GELU MLPs,
-  residuals, and a tied output projection.
-- Greedy terminal generation, EOS handling, explicit context checks, all-position
-  logit export, and machine-readable benchmark output.
-- Component tests, independent Hugging Face reference checks, sanitizer tests,
-  and a macOS CPU GitHub Actions workflow. Hosted CI has not run from this session.
+- Validated memory-mapped safetensors F32 views and exact BF16-to-F32 loading.
+- Independent byte-level BPE for GPT-2 and Qwen, including Qwen NFC normalization,
+  Unicode pre-tokenization, added-token handling and raw byte decoding.
+- GPT-2 LayerNorm, learned positions, causal multi-head attention and GELU.
+- Qwen RMSNorm, RoPE, SwiGLU, grouped-query attention and tied output projection.
+- Per-request KV caches for both architectures; prefill and appended chunks use
+  absolute positions and preserve full-recomputation results.
+- Temperature/top-k/top-p sampling with a specified seeded RNG, plus greedy decoding.
+- Streaming text-only Qwen chat with system/user/assistant roles, cross-turn cache
+  reuse, context checks, reset and both checkpoint stop IDs.
+- Native, reference, CLI security and sanitizer tests; macOS CPU CI configuration.
+
+The chat template inserts structural control IDs itself. Message content is always
+encoded as ordinary text, including literal `<|im_start|>` and `<|endoftext|>`.
+This protects token boundaries; it is not a claim to prevent semantic prompt injection.
+Raw `tokenize` and `generate` remain lower-level interfaces with explicit marker
+recognition; `tokenize --special false` selects plain text.
 
 ```mermaid
 flowchart LR
-    A[Prompt bytes] --> B[Unicode split and byte BPE]
-    B --> C[Token IDs]
-    W[Safetensors file] --> M[Validated mapped byte views]
-    C --> F[GPT-2 CPU forward]
-    M --> F
-    F --> L[Logits]
-    L --> G[Greedy selection]
-    G --> D[Decode bytes to terminal]
-    G --> C
-    R[Hugging Face in tools only] -. correctness comparison .-> L
+    U[Chat message text] --> T[Safe Qwen template + byte BPE]
+    P[Raw prompt] --> B[Model-specific byte BPE]
+    T --> I[Token IDs]
+    B --> I
+    W[Safetensors] --> L[Mapped F32 / owned BF16 expansion]
+    I --> F[GPT-2 or Qwen CPU forward]
+    L --> F
+    K[Request-owned KV cache] <--> F
+    F --> G[Greedy or seeded sampling]
+    G --> D[Streaming byte decoder]
+    G --> I
+    R[HF in tools only] -. logits / tokenizer checks .-> F
 ```
 
-## Supported checkpoint
+## Supported checkpoints and licenses
 
-Only `openai-community/gpt2` at revision
-`607a30d783dfa663caf39e06633721c8d4cfcd7e` is validated. It has 124,439,808 learned
-parameters, with F32 weights and activations. Reductions use F64 accumulators;
-this is not an all-F32 arithmetic benchmark. The pinned artifact also contains
-unused attention-mask buffers. Its full weight-file size is recorded separately
-from parameter count and resident memory in the metadata.
+| Checkpoint | Immutable revision | Stored weights | Runtime |
+| --- | --- | --- | --- |
+| `openai-community/gpt2` | `607a30d783dfa663caf39e06633721c8d4cfcd7e` | F32 | F32 weights/activations/cache, F64 reductions |
+| `Qwen/Qwen2.5-0.5B-Instruct` | `7ae557604adf67be50417f59c2c2f167def9a775` | BF16 | Exact expansion to F32; F32 activations/cache, F64 reductions |
 
-The pinned model card identifies the checkpoint as MIT licensed. Its upstream
-MIT license permits this use with the license notice retained. The exact model
-card, license source, hashes, and revision are in [the manifest](tools/gpt2-manifest.json).
-This is a pretrained completion model, not an instruction/chat model.
+The GPT-2 card and retained upstream license identify MIT. Qwen is ungated; its
+pinned card and retained LICENSE identify Apache-2.0, which permits this use subject
+to its notice, license and other terms. Exact SHA-256 checksums, revisions and license
+sources are in [the GPT-2 manifest](tools/gpt2-manifest.json) and
+[the Qwen manifest](tools/qwen2-manifest.json). The downloader verifies every asset,
+including tokenizer data and license text. Model weights are ignored by Git.
+Qwen3-8B metadata inspection is planning evidence only, not supported-model status.
 
-## Correctness and CPU baseline
+## Correctness and CPU measurements
 
-Measured on the Apple M5 MacBook Air with 24 GB memory, macOS 27.2, using a release
-build on one engine thread. The workload has five prompt tokens and eight generated
-tokens, one prompt-forward warmup, and three measured repetitions. Weights and
-activations are F32, reductions F64, quantization absent, and KV caching absent.
+The rerunnable milestone-2 driver records all test evidence and measurements under
+[bench/results/milestone2](bench/results/milestone2). Measurements use one CPU
+thread on the Apple M5 MacBook Air with 24 GB memory. Both models use F32
+storage and F64 reductions; Qwen expands the pinned BF16 checkpoint at load. No
+quantization is used. Exact prompts, model revisions, sample lengths, hardware,
+commands and source hashes are recorded alongside the samples.
 
-| Implementation | Overall tokens/sec, median | First token, median | Subsequent tokens/sec, median | Peak process RSS |
-| --- | ---: | ---: | ---: | ---: |
-| This engine | 11.23 | 59.48 ms | 10.72 | 486.6 MiB |
-| llama.cpp | Not measured | Not measured | Not measured | Not measured |
+The Qwen oracle is Hugging Face eager CPU F32 on the same expanded checkpoint.
+Every tested logit must satisfy `abs(engine-reference) <= 0.001 + 0.0001*abs(reference)`.
+The suite includes all-position comparisons on short, Unicode, chat and long
+prompts; cached/uncached/HF greedy agreement; fixed seeds; ordinary/plain-text HF
+tokenizer parity; and actual chat security, reset and streaming checks. Full results
+and counts are in [the Qwen reference report](bench/results/milestone2/qwen-reference.json).
 
-The llama.cpp comparison is scheduled for the later benchmark milestone; this
-table makes no relative performance claim. First-token timing excludes loading
-and tokenization. Subsequent steps still recompute the whole prefix. RSS includes
-resident mapping pages and process allocations. These are short-run measurements,
-not sustained or thermally characterized results.
+All **51,810,176** Qwen logits across **6 prompts**, including a prompt of **272 tokens**, pass.
+Maximum absolute error is **0.000675201416**. All **82 normal** and
+**82 plain-text** tokenizer cases match HF. Cached/uncached/HF greedy
+continuations, repeated fixed seeds, early streaming, reset, and both EOS IDs pass.
 
-All 56 tokenizer cases matched. Across six logit scenarios, all 5,628,784 logits
-passed `abs(engine-reference) <= 0.001 + 0.0001*abs(reference)` against Hugging Face
-eager CPU **F64**, loaded from the same unchanged F32 checkpoint. Maximum absolute
-error was **0.000501421**. Argmax and both greedy continuations matched exactly.
-The original short suite also passes against HF F32.
+The GPT-2 acceptance oracle remains HF eager CPU F64 on unchanged F32 weights,
+with the same tolerance. The original five short HF F32 comparisons remain required.
+Milestone 1's 64-token repetitive case had one supplementary HF F32 violation
+(maximum difference 0.002826691); HF F32 itself differed from HF F64 by up to
+0.002750207. This caveat has not been removed or hidden by the cache work. See the
+[original report](bench/results/milestone1/reference.json) and
+[current regression report](bench/results/milestone2/gpt2-reference.json).
 
-The added 64-token repetitive case has **one** supplementary HF F32 tolerance
-violation, with maximum absolute difference **0.002826691**. On that case HF F32
-itself differs from HF F64 by as much as **0.002750207**. The report retains this
-discrepancy; the full-suite acceptance oracle uses higher precision, with the
-original tolerance unchanged. We do not claim universal agreement with HF F32.
+Generation timings exclude loading and tokenization. First-token time includes
+prefill and selection; decode throughput covers subsequent tokens only. Benchmarks
+ignore EOS for a fixed output count, warm up with one prompt forward, and clear
+cache state before each repetition. Peak RSS is a process high-water mark including
+loading, tokenizer, conversion, activations and cache; Qwen's conversion peak is
+not its steady-state weight memory. The runs do not establish thermal behavior.
 
-![Per-case numerical error relative to the fixed acceptance threshold](bench/results/milestone1/reference.png)
+| Model / mode | Prompt / output tokens | Overall tokens/s | First token (ms) | Decode tokens/s | Peak RSS (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-2 uncached | 5 / 8 | 5.75 | 116.26 | 5.49 | 494.0 |
+| GPT-2 cached | 5 / 8 | 16.96 | 116.35 | 19.70 | 491.5 |
+| GPT-2 uncached | 512 / 128 | 0.0825 | 10422.87 | 0.0824 | 608.5 |
+| GPT-2 cached | 512 / 128 | 7.02 | 10415.26 | 16.24 | 600.6 |
+| Qwen2.5-0.5B-Instruct cached | 47 / 64 | 1.44 | 15600.57 | 2.19 | 2869.3 |
 
-Raw evidence: [CPU samples](bench/results/milestone1/cpu.json),
-[reference comparisons](bench/results/milestone1/reference.json),
-[hardware, commands, precision, and source hashes](bench/results/milestone1/metadata.json).
-`bench/run.sh` reproduces the measurements and chart into a new directory.
+Rates and first-token times are medians of three repetitions; RSS is the process
+peak. GPT-2's cached/uncached overall speed ratios are **2.95×** on the short
+workload and **85.11×** on the long workload, calculated from unrounded medians.
+Generated IDs agree across modes and repetitions. Caching does not remove prefill:
+the long prompt still takes roughly the same time to produce its first token.
+Raw samples, ranges and provenance are in [metadata.json](bench/results/milestone2/metadata.json);
+the audited test and measurement summary is in [summary.json](bench/results/milestone2/summary.json).
+The suite passed **284 native checks**, both reference suites and ASan/UBSan,
+with **zero warnings** in the clean Release build.
+
+![Measured CPU cache comparison](bench/results/milestone2/cpu-cache.png)
+
+| Competing engine | Status |
+| --- | --- |
+| llama.cpp | Not measured; matched checkpoint/quantization comparison is later work |
+
+No relative claim against another engine is made. The original uncached GPT-2
+baseline remains in [milestone 1](bench/results/milestone1/metadata.json).
+Its historical **11.23 tokens/s** exceeds this session's uncached result. A separate
+same-host recheck built the original milestone-1 commit and alternated it with the
+current code: **5.696 versus 5.697 tokens/s**, respectively, over six samples each,
+with identical output IDs. This recheck does not reproduce a code-induced slowdown.
+The historical difference has no established cause; power and temperature were not
+controlled or measured. See [the original/current recheck](bench/results/milestone2/milestone1-recheck.json).
 
 ## Limitations
 
-- No KV cache, Metal execution, lower-precision weights, quantization, sampling,
-  batching, serving API, or multi-turn chat.
-- No explicit SIMD, tiled matrix kernels, or thread pool; this is a naive
-  correctness baseline. Repeated full-prefix computation scales poorly.
-- Checkpoint context capacity is enforced without truncation or a sliding window.
-  Long-context correctness is not exhaustively established by the tested inputs.
-- Only the pinned GPT-2 checkpoint and tokenizer are validated. Inputs must be
-  valid UTF-8; individual decoded token pieces may contain incomplete UTF-8 bytes.
-- Weight files must remain unchanged while mapped. Loader checks do not defend
-  against another process truncating a live mapping.
-- Hosted CI, llama.cpp comparisons, and thermal behavior remain unverified.
-- Ashwathram's implementation review, quiz, and hands-on extension are pending.
+- CPU only: no Metal execution, FP16 compute, quantization, 8B inference, batching,
+  serving API, explicit SIMD, tiled kernels, thread pool or speculative decoding.
+- Naive per-token matrix operations make long CPU prefill and full-prefix
+  recomputation slow. Cache memory still grows with context length.
+- Only the pinned models and tokenizer configurations are validated. Qwen3,
+  sliding-window/scaled-RoPE variants, sharded weights and arbitrary architectures
+  are rejected or unsupported. Context limits are enforced without truncation;
+  tests do not establish full-capacity numerical accuracy on all inputs.
+- Qwen chat supports text system/user/assistant messages, not tools, images or a
+  general Jinja interpreter. No repetition penalty or min-p sampling yet.
+- NFC follows the macOS Unicode implementation. Inputs must be valid UTF-8;
+  individual streamed token pieces may end inside a code point.
+- F32 mmap backing files must remain unchanged while mapped; truncating them from
+  another process can still fault. BF16 expansion increases memory use.
+- Seed reproducibility is tested within the pinned numerical environment, not
+  across every compiler/platform or against HF's different random generator.
+- Hosted CI, llama.cpp comparisons and thermal-soak behavior remain unverified.
+- Ashwathram's implementation review is in progress; exercises and quizzes are pending.
 
 ## How this was built
 
-Codex wrote the implementation, tests, tooling, benchmark harness, and documentation.
-Ashwathram directed the scope and approved the plan. His milestone code review and
-documented hands-on change are still pending; this repository does not claim he
-implemented the core algorithms. The contribution record lives in
-[LEARNING.md](LEARNING.md), with the morning review at the top of [PROGRESS.md](PROGRESS.md).
+Codex wrote the code and tests, plus tooling, benchmarks and documentation.
+Ashwathram directed the scope and authorized build-first on November 18, 2026.
+His review is in progress. Per-milestone hands-on changes and quizzes are deferred
+and pending; no completed hands-on contribution or implementation of the core
+algorithms by Ashwathram is claimed. The contribution record is in
+[LEARNING.md](LEARNING.md); current status and the morning commit message are at
+the top of [PROGRESS.md](PROGRESS.md).
 
 ## References
 
-- [GPT-2 paper](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf): architecture and byte-level tokenization.
-- [Attention Is All You Need](https://arxiv.org/abs/1706.03762): scaled dot-product attention.
-- [Layer Normalization](https://arxiv.org/abs/1607.06450) and [GELU](https://arxiv.org/abs/1606.08415).
-- [Safetensors format](https://github.com/huggingface/safetensors#format) and [POSIX mmap](https://pubs.opengroup.org/onlinepubs/9799919799/functions/mmap.html).
-- [PCRE2 Unicode patterns](https://www.pcre.org/current/doc/html/pcre2pattern.html).
-- [Transformers GPT-2 reference](https://huggingface.co/docs/transformers/v4.53.3/model_doc/gpt2).
-- [Pinned checkpoint card](https://huggingface.co/openai-community/gpt2/blob/607a30d783dfa663caf39e06633721c8d4cfcd7e/README.md) and [upstream MIT license](https://github.com/openai/gpt-2/blob/9b63575ef42771a015060c964af2c3da4cf7c8ab/LICENSE).
+- [GPT-2 paper](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf), [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [LayerNorm](https://arxiv.org/abs/1607.06450), [GELU](https://arxiv.org/abs/1606.08415).
+- [Qwen2 technical report](https://arxiv.org/abs/2407.10671), [Qwen2.5 report](https://arxiv.org/abs/2412.15115), [RMSNorm](https://arxiv.org/abs/1910.07467), [RoPE](https://arxiv.org/abs/2104.09864), [GLU variants](https://arxiv.org/abs/2002.05202), [GQA](https://arxiv.org/abs/2305.13245).
+- [Nucleus sampling](https://arxiv.org/abs/1904.09751), [HF cache explanation](https://huggingface.co/docs/transformers/v4.53.3/cache_explanation), [chat templates](https://huggingface.co/docs/transformers/v4.53.3/chat_templating).
+- [Safetensors](https://github.com/huggingface/safetensors#format), [POSIX mmap](https://pubs.opengroup.org/onlinepubs/9799919799/functions/mmap.html), [PCRE2](https://www.pcre.org/current/doc/html/pcre2pattern.html), [Unicode normalization](https://www.unicode.org/reports/tr15/).
+- [Pinned GPT-2 card](https://huggingface.co/openai-community/gpt2/blob/607a30d783dfa663caf39e06633721c8d4cfcd7e/README.md) and [MIT license](https://github.com/openai/gpt-2/blob/9b63575ef42771a015060c964af2c3da4cf7c8ab/LICENSE).
+- [Pinned Qwen card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/README.md) and [Apache-2.0 license](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/LICENSE).
 
-Design tradeoffs: [DESIGN.md](DESIGN.md). Build evidence and suggested demo:
-[BUILDLOG.md](BUILDLOG.md).
+Tradeoffs: [DESIGN.md](DESIGN.md). Results and demo suggestions: [BUILDLOG.md](BUILDLOG.md).

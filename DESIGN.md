@@ -2,12 +2,13 @@
 
 ## Scope and dependency boundary
 
-Milestone 1 implements GPT-2 inference on one CPU thread. C++20 owns file parsing,
+The current engine implements GPT-2 and Qwen2.5 inference on one CPU thread. C++20 owns file parsing,
 tokenization, model arithmetic, and generation. nlohmann/json parses JSON; PCRE2
 only performs Unicode pre-tokenization. Neither is an ML library. PyTorch and
 Transformers are isolated in `tools/reference.py`; the engine never links them.
-Metal, modern model architectures, quantization, caching, and parallel execution
-are subsequent work subject to review, not part of this implementation.
+Metal, quantization, and parallel execution remain subsequent work. The sections
+through "Sources" record the milestone-1 design; the milestone-2 section below
+supersedes its original cache, precision-format and architecture boundaries.
 
 ## Mapped weights and ownership
 
@@ -121,3 +122,128 @@ This is a tested checkpoint implementation, not a claim to support every GPT-2 f
 - [POSIX mmap](https://pubs.opengroup.org/onlinepubs/9799919799/functions/mmap.html)
 - [PCRE2 pattern documentation](https://www.pcre.org/current/doc/html/pcre2pattern.html)
 - [Transformers GPT-2 documentation](https://huggingface.co/docs/transformers/v4.53.3/model_doc/gpt2)
+
+## Milestone 2: Qwen2.5 and request-owned caches
+
+The CPU path now supports the pinned Qwen2.5-0.5B-Instruct checkpoint in addition
+to GPT-2. `CpuModel` is a small command-line facade over two explicit architectures;
+it does not introduce a graph executor or a general backend framework. Their math
+and cache formats are shared where the semantics match. Metal and quantization
+remain later work. All engine inference still uses one CPU thread and no ML library.
+
+### BF16 and tensor layouts
+
+BF16 file values expand exactly into owned F32 buffers by placing their bits in
+the upper half of an IEEE F32 word. This preserves finite BF16 values, signed zero,
+subnormals, infinities and NaN payload bits; it is not a numerical cast from a
+16-bit integer. F32 tensors keep their original mapped byte views. Mixed-dtype
+files are legal. An all-BF16 file is unmapped after conversion, while peak process
+RSS still includes the period when the original mapping and expansions coexist.
+Converted buffers and mapping views both borrow the `SafeTensors` owner's lifetime.
+
+Qwen's linear weights use `[output,input]`, unlike GPT-2's `[input,output]` matrices.
+A separate straightforward dot-product kernel preserves the file layout. Repacking,
+BLAS, tiling and explicit SIMD were rejected for this correctness milestone.
+Weights, activations and cache remain F32; sums use F64, then round at operation
+boundaries. RoPE frequencies, angles, sine and cosine use F32 as in the HF reference.
+The actual pinned config determines QKV biases, tied embeddings, GQA dimensions,
+RMSNorm epsilon and RoPE base. Unsupported sliding windows, scaled RoPE and Qwen3
+configs fail explicitly rather than silently producing a different model.
+
+### Cache ownership, positions, and failure handling
+
+A `KVCache` belongs to one model instance and one request. Each layer appends
+position-encoded K and unmodified V in `[tokens,kv_heads,head_dim]` order. GQA maps
+a query head to `query_head / (query_heads / kv_heads)`; it never duplicates cached
+keys for each query head. This is both the attention semantics and the memory
+saving. Logical cache bytes are `2 * layers * tokens * kv_heads * head_dim * 4`;
+vector capacity and allocator overhead are excluded from that logical count.
+
+A cached call takes **only new tokens**. Its position offset is the number already
+cached. GPT-2 uses that offset for learned position embeddings; Qwen rotates new
+queries and keys at the absolute offset before storing the keys. A query at chunk
+row `t` sees exactly `offset+t+1` keys. This rule permits both prompt prefill and
+multi-token suffix chunks without attending to future rows in the chunk.
+
+Token IDs and the context budget are checked before mutation. Each layer appends
+its own K/V, and the cache's committed length advances only after the forward
+succeeds. An exception after mutation clears the cache so a half-written request
+cannot be reused. A cache from another model instance is rejected. Model lifetime
+must enclose cache use. `clear` retains vector capacity for reuse but resets the
+logical content. Recomputing a full prefix uses a fresh cache and the same math,
+which avoids a divergent second implementation of attention; chunk and generation
+tests still establish that reuse produces identical results.
+
+### Tokenization and the chat trust boundary
+
+Qwen's pinned tokenizer specifies NFC normalization and a different Unicode regex
+(single-digit splitting, case-insensitive contractions and different newlines).
+CoreFoundation supplies Unicode NFC; PCRE2 only splits; our byte alphabet and
+ranked BPE still perform the actual encoding. Qwen's merge file has no version
+header. Added-token metadata is parsed separately from the base vocabulary.
+No Jinja or upstream tokenizer execution occurs in the engine.
+
+The supported template is Qwen's text-only system/user/assistant conversation,
+including its default system message and assistant generation prefix. Tool calls
+and multimodal template branches are not implemented. The model pads its output
+matrix beyond the named tokenizer vocabulary; full-logit tests include every row,
+but generation excludes unnamed padded rows from sampling.
+
+`qwen_chat_prompt` inserts structural control IDs explicitly. It tokenizes the role
+name, newline and message content together with **all added-token recognition
+disabled**. Combining the newline with content matters for exact BPE at leading
+newlines. Typed `<|im_start|>`, `<|im_end|>`, `<|endoftext|>` and tool markers become
+ordinary byte-BPE text. Both the configured system message and user content follow
+this rule. Raw `tokenize`/`generate` are explicit lower-level tools and can recognize
+markers; `chat` cannot accept raw ID files. This prevents token-level boundary
+forgery, not semantic prompt injection or a model deciding to follow text it reads.
+
+Multi-turn chat retains exact token IDs, including generated tokens, and reuses
+the cache across turns. It does not decode and re-tokenize old model output, which
+could alter boundaries. The last sampled token has not entered the cache yet, so
+an EOS can be replaced by the canonical message-end marker before the next call.
+A response truncated at the output cap is explicitly closed. `/reset` clears the
+history and cache; EOF or `/exit` exits. Context overflow is rejected without
+silent truncation. Bytes are flushed after each selected non-EOS token; individual
+pieces can split a UTF-8 character, so concatenated output is the meaningful text.
+
+### Sampling and measurement contracts
+
+Temperature zero is greedy with the lowest-ID tie break. Otherwise apply temperature,
+keep top-k (zero means unrestricted), keep the smallest descending probability
+prefix reaching top-p, include its crossing token, then renormalize. Sorting ties
+uses token ID. Invalid/nonfinite arguments and logits fail explicitly. The sampler
+uses `mt19937_64` and an explicit high-53-bit mapping to `[0,1)`; it avoids the
+implementation-dependent mapping of `discrete_distribution`. Reproducibility means
+identical IDs for the same seed, logits, policy and numerical environment, not
+agreement with Hugging Face's different RNG. A chat session keeps its RNG state
+across turns, including `/reset`; resetting history does not reseed the sampler.
+
+`generate` and `chat` default to greedy cached inference. Nonzero sampling options
+are explicit and do not silently inherit `generation_config.json`'s repetition
+penalty. No repetition penalty is implemented. `bench` forces greedy fixed-length
+output and rejects sampling flags so EOS cannot shorten a measurement. Each
+benchmark mode has its own process; warmup is one prompt forward, with a fresh
+cache for each measured sample. First-token time includes prefill and token
+selection, excludes loading/tokenization, and is distinct from subsequent-token
+throughput. RSS is a process high-water mark, not steady-state weight memory.
+
+### Reference and completion boundaries
+
+`tools/qwen_reference.py` fixes the Qwen oracle to HF eager CPU F32 with exactly
+expanded BF16 weights. Every logit uses the predeclared bound
+`abs(actual-reference) <= 0.001 + 0.0001*abs(reference)`. No tolerance changes or
+input exclusions are permitted. It retains a failure record before stopping.
+Tests include ordinary and plain-text tokenization, template parity, actual chat
+marker injection, all-position logits including a long prompt, chunked cache
+bitwise comparisons, cached/uncached/HF greedy IDs, fixed seeds, multi-turn reset,
+and early streamed bytes. Native fixtures additionally cover numerical primitives,
+GQA head grouping, context boundaries, cache identity and malformed arguments.
+ASan/UBSan run native fixtures and real-checkpoint chat/generation smoke tests.
+The existing GPT-2 oracle and its documented F32/F64 caveat remain unchanged.
+
+The milestone-2 planning preflight inspects Qwen3-8B metadata only. It requires Q/K
+RMSNorm, bias-free attention projections, untied output weights, checkpoint shards,
+and a different chat template before it can be supported. See the pinned metadata
+inspection in `bench/results/milestone2/next-model-inspection.json`. No 8B inference,
+quantization, Metal implementation or Qwen3 correctness claim belongs to milestone 2.

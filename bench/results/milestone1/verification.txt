@@ -1,4 +1,4 @@
-WARNING: The directory '/Users/user/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+WARNING: The directory '../../Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
 No broken requirements found.
 Verified config.json
 Verified merges.txt
@@ -9,7 +9,7 @@ Verified README.md
 Verified LICENSE
 Executing workflow step 1 of 3: configure preset "reference"
 
--- Using the multi-header code from /Users/user/Projects/llm-engine/build/reference/_deps/json-src/include/
+-- Using the multi-header code from build/reference/_deps/json-src/include/
 -- 
 -- 
 -- PCRE2-10.46 configuration summary:
@@ -57,7 +57,7 @@ Executing workflow step 1 of 3: configure preset "reference"
 -- 
 -- Configuring done (0.3s)
 -- Generating done (0.0s)
--- Build files have been written to: /Users/user/Projects/llm-engine/build/reference
+-- Build files have been written to: build/reference
 
 Executing workflow step 2 of 3: build preset "reference"
 
@@ -69,7 +69,7 @@ Executing workflow step 2 of 3: build preset "reference"
 
 Executing workflow step 3 of 3: test preset "reference"
 
-Test project /Users/user/Projects/llm-engine/build/reference
+Test project build/reference
     Start 1: components
 1/2 Test #1: components .......................   Passed    0.01 sec
     Start 2: reference
@@ -80,7 +80,7 @@ Test project /Users/user/Projects/llm-engine/build/reference
 Total Test time (real) =  11.41 sec
 Executing workflow step 1 of 3: configure preset "sanitize"
 
--- Using the multi-header code from /Users/user/Projects/llm-engine/build/sanitize/_deps/json-src/include/
+-- Using the multi-header code from build/sanitize/_deps/json-src/include/
 -- 
 -- 
 -- PCRE2-10.46 configuration summary:
@@ -128,7 +128,7 @@ Executing workflow step 1 of 3: configure preset "sanitize"
 -- 
 -- Configuring done (0.2s)
 -- Generating done (0.0s)
--- Build files have been written to: /Users/user/Projects/llm-engine/build/sanitize
+-- Build files have been written to: build/sanitize
 
 Executing workflow step 2 of 3: build preset "sanitize"
 
@@ -140,7 +140,7 @@ Executing workflow step 2 of 3: build preset "sanitize"
 
 Executing workflow step 3 of 3: test preset "sanitize"
 
-Test project /Users/user/Projects/llm-engine/build/sanitize
+Test project build/sanitize
     Start 1: components
 1/1 Test #1: components .......................   Passed    0.06 sec
 

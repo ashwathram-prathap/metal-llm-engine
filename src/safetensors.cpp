@@ -45,16 +45,17 @@ std::size_t nonnegative(const nlohmann::json& v) {
 }
 }
 struct SafeTensors::Impl {
-    Mapping mapping;
+    std::unique_ptr<Mapping> mapping;
+    std::unordered_map<std::string, std::vector<float>> expanded;
     std::unordered_map<std::string, TensorView> tensors;
-    explicit Impl(const std::filesystem::path& path) : mapping(path) {
+    explicit Impl(const std::filesystem::path& path) : mapping(std::make_unique<Mapping>(path)) {
         static_assert(std::endian::native == std::endian::little);
         static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559);
         std::uint64_t header_length = 0;
-        std::memcpy(&header_length, mapping.data, 8);
-        if (header_length == 0 || header_length > 100'000'000 || header_length > mapping.size - 8)
+        std::memcpy(&header_length, mapping->data, 8);
+        if (header_length == 0 || header_length > 100'000'000 || header_length > mapping->size - 8)
             throw std::runtime_error("safetensors: invalid header length");
-        const auto begin = reinterpret_cast<const char*>(mapping.data + 8);
+        const auto begin = reinterpret_cast<const char*>(mapping->data + 8);
         if (*begin != '{') throw std::runtime_error("safetensors: header must begin with an object");
         std::vector<std::unordered_set<std::string>> keys;
         const auto header = nlohmann::json::parse(begin, begin + header_length,
@@ -67,7 +68,8 @@ struct SafeTensors::Impl {
                 return true;
             });
         const auto offset = 8 + static_cast<std::size_t>(header_length);
-        const auto available = mapping.size - offset;
+        const auto available = mapping->size - offset;
+        bool borrows_mapping = false;
         std::vector<std::pair<std::size_t, std::size_t>> ranges;
         for (const auto& [name, item] : header.items()) {
             if (name == "__metadata__") {
@@ -75,7 +77,9 @@ struct SafeTensors::Impl {
                 for (const auto& value : item) if (!value.is_string()) throw std::runtime_error("safetensors: metadata values must be strings");
                 continue;
             }
-            if (item.at("dtype") != "F32") throw std::runtime_error("safetensors: only F32 is supported in milestone 1");
+            const auto dtype = item.at("dtype").get<std::string>();
+            if (dtype != "F32" && dtype != "BF16") throw std::runtime_error("safetensors: supported dtypes are F32 and BF16");
+            const std::size_t element_bytes = dtype == "BF16" ? 2 : 4;
             if (!item.at("shape").is_array() || !item.at("data_offsets").is_array() || item.at("data_offsets").size() != 2)
                 throw std::runtime_error("safetensors: invalid shape/offsets");
             std::size_t count = 1;
@@ -90,9 +94,22 @@ struct SafeTensors::Impl {
             const auto first = nonnegative(item.at("data_offsets")[0]);
             const auto last = nonnegative(item.at("data_offsets")[1]);
             if (last < first || last > available || count > std::numeric_limits<std::size_t>::max() / sizeof(float)
-                || last - first != count * sizeof(float))
+                || last - first != count * element_bytes)
                 throw std::runtime_error("safetensors: invalid tensor range");
-            tensors.emplace(name, TensorView{std::move(shape), {mapping.data + offset + first, count}});
+            const auto* data = mapping->data + offset + first;
+            if (dtype == "BF16") {
+                auto& values = expanded[name];
+                values.resize(count);
+                for (std::size_t i = 0; i < count; ++i) {
+                    std::uint16_t bits;
+                    std::memcpy(&bits, data + 2 * i, 2);
+                    values[i] = std::bit_cast<float>(static_cast<std::uint32_t>(bits) << 16U);
+                }
+                tensors.emplace(name, TensorView{std::move(shape), FloatView(values)});
+            } else {
+                borrows_mapping = true;
+                tensors.emplace(name, TensorView{std::move(shape), {data, count}});
+            }
             ranges.emplace_back(first, last);
         }
         std::sort(ranges.begin(), ranges.end());
@@ -102,6 +119,8 @@ struct SafeTensors::Impl {
             cursor = last;
         }
         if (cursor != available) throw std::runtime_error("safetensors: unclaimed trailing data");
+        // An all-BF16 checkpoint no longer needs the original mapping after expansion.
+        if (!borrows_mapping) mapping.reset();
     }
 };
 SafeTensors::SafeTensors(const std::filesystem::path& path) : impl_(std::make_unique<Impl>(path)) {}

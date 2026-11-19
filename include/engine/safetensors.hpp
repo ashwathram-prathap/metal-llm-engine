@@ -13,7 +13,8 @@ struct TensorView {
     FloatView values;
 };
 
-// Views borrow the mapping: the SafeTensors owner must outlive every view.
+// Views borrow either the F32 mapping or owned BF16-to-F32 expansion buffers.
+// The SafeTensors owner must outlive every view.
 class SafeTensors {
 public:
     explicit SafeTensors(const std::filesystem::path& path);

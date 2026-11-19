@@ -1,0 +1,544 @@
+{
+  "recorded_at_utc": "2026-11-19T03:57:20Z",
+  "purpose": "same-host check of historical/current uncached code; no causal thermal claim",
+  "historical_source_commit": "ffc94a2d5138be0555d6c8a8a20880fcc43edcd2",
+  "hardware": {
+    "chip": "Apple M5",
+    "model": "Mac17,4",
+    "machine": "MacBook Air",
+    "memory": "24 GB",
+    "cpu_topology": "proc 10:4:0:6",
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2\nBuildVersion:\t\t26B123",
+    "architecture": "arm64"
+  },
+  "model": "openai-community/gpt2",
+  "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "precision": "F32 weights/activations; F64 reductions",
+  "quantization": "none",
+  "backend": "naive_cpu",
+  "engine_threads": 1,
+  "prompt_tokens": 5,
+  "output_tokens": 8,
+  "kv_cache": false,
+  "warmups_per_process": 1,
+  "repeats_per_process": 3,
+  "order": [
+    "milestone1",
+    "current",
+    "current",
+    "milestone1"
+  ],
+  "environment_control": "power and temperature not controlled or measured",
+  "timing_scope": "load/tokenization excluded; first token includes prefill + selection; decode is subsequent steps only",
+  "script_sha256": "7b8040a855bc8bcab0e18593d596a61246ed7db27427bc35d0c17e6f1dcc9958",
+  "summary": {
+    "milestone1": {
+      "median_tokens_per_second": 5.695903118767821,
+      "median_first_token_ms": 117.261417,
+      "measured_samples": 6
+    },
+    "current": {
+      "median_tokens_per_second": 5.697452359773474,
+      "median_first_token_ms": 117.09525,
+      "measured_samples": 6
+    }
+  },
+  "current_over_original_ratio": 1.0002719921623227,
+  "output_ids_identical": true,
+  "runs": [
+    {
+      "implementation": "milestone1",
+      "command": [
+        ".cache/milestone1-recheck/build/llm",
+        "bench",
+        "--model",
+        "models/gpt2",
+        "--prompt",
+        "The capital of France is",
+        "--max-new-tokens",
+        "8",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "raw": {
+        "backend": "naive_cpu",
+        "context_capacity": 1024,
+        "kv_cache": false,
+        "load_ms": 55.864167,
+        "peak_rss_bytes": 510443520,
+        "precision": "F32",
+        "prompt_ids": [
+          464,
+          3139,
+          286,
+          4881,
+          318
+        ],
+        "reduction_precision": "F64",
+        "repeats": 3,
+        "samples": [
+          {
+            "decode_ms": 1288.255209,
+            "elapsed_ms": 1406.778417,
+            "first_token_ms": 118.509666,
+            "generated_ids": [
+              262,
+              3139,
+              286,
+              262,
+              4141,
+              2066,
+              11,
+              290
+            ],
+            "step_ms": [
+              118.509666,
+              133.828375,
+              150.610209,
+              167.303291,
+              183.833125,
+              201.407208,
+              217.887417,
+              233.385584
+            ],
+            "tokens_per_second": 5.686752016753467
+          },
+          {
+            "decode_ms": 1285.6459590000002,
+            "elapsed_ms": 1403.327709,
+            "first_token_ms": 117.677084,
+            "generated_ids": [
+              262,
+              3139,
+              286,
+              262,
+              4141,
+              2066,
+              11,
+              290
+            ],
+            "step_ms": [
+              117.677084,
+              133.2445,
+              150.330958,
+              167.177,
+              184.476708,
+              199.698417,
+              216.883959,
+              233.834417
+            ],
+            "tokens_per_second": 5.700735436700481
+          },
+          {
+            "decode_ms": 1287.1186669999997,
+            "elapsed_ms": 1404.512083,
+            "first_token_ms": 117.3905,
+            "generated_ids": [
+              262,
+              3139,
+              286,
+              262,
+              4141,
+              2066,
+              11,
+              290
+            ],
+            "step_ms": [
+              117.3905,
+              133.651625,
+              150.718542,
+              167.581917,
+              184.087,
+              200.139209,
+              217.649583,
+              233.290791
+            ],
+            "tokens_per_second": 5.695928213669914
+          }
+        ],
+        "warmups": 1
+      },
+      "binary_sha256": "94f7e6d7bb65de39332be2cb932964455166c3b050fc887f696482e42133f686"
+    },
+    {
+      "implementation": "current",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--model",
+        "models/gpt2",
+        "--prompt",
+        "The capital of France is",
+        "--max-new-tokens",
+        "8",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1",
+        "--cache",
+        "false"
+      ],
+      "raw": {
+        "backend": "naive_cpu",
+        "checkpoint_precision": "F32",
+        "context_capacity": 1024,
+        "kv_cache": false,
+        "load_ms": 52.016042,
+        "peak_rss_bytes": 517947392,
+        "precision": "F32",
+        "prompt_ids": [
+          464,
+          3139,
+          286,
+          4881,
+          318
+        ],
+        "reduction_precision": "F64",
+        "repeats": 3,
+        "samples": [
+          {
+            "cache_logical_bytes": 0,
+            "cache_tokens": 0,
+            "decode_ms": 1293.605333,
+            "elapsed_ms": 1410.674042,
+            "first_token_ms": 117.04325,
+            "generated_ids": [
+              262,
+              3139,
+              286,
+              262,
+              4141,
+              2066,
+              11,
+              290
+            ],
+            "step_ms": [
+              117.04325,
+              134.811625,
+              150.815875,
+              168.674542,
+              185.475,
+              200.85225,
+              217.855208,
+              235.120833
+            ],
+            "tokens_per_second": 5.671047855008307
+          },
+          {
+            "cache_logical_bytes": 0,
+            "cache_tokens": 0,
+            "decode_ms": 1286.035667,
+            "elapsed_ms": 1403.250084,
+            "first_token_ms": 117.205042,
+            "generated_ids": [
+              262,
+              3139,
+              286,
+              262,
+              4141,
+              2066,
+              11,
+              290
+            ],
+            "step_ms": [
+              117.205042,
+              134.685958,
+              150.096292,
+              166.755208,
+              183.686792,
+              200.076167,
+              217.36975,
+              233.3655
+            ],
+            "tokens_per_second": 5.701050790031522
+          },
+          {
+            "cache_logical_bytes": 0,
+            "cache_tokens": 0,
+            "decode_ms": 1285.085292,
+            "elapsed_ms": 1402.239958,
+            "first_token_ms": 117.14725,
+            "generated_ids": [
+              262,
+              3139,
+              286,
+              262,
+              4141,
+              2066,
+              11,
+              290
+            ],
+            "step_ms": [
+              117.14725,
+              133.262667,
+              150.184833,
+              166.459167,
+              183.435791,
+              200.854667,
+              217.854375,
+              233.033792
+            ],
+            "tokens_per_second": 5.70515763322728
+          }
+        ],
+        "sampling": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0
+        },
+        "seed": 0,
+        "warmups": 1
+      },
+      "binary_sha256": "669d744d7f0b60643b8010732ba7f3413acdd56b14ad223eaa8d9e5bc746228f"
+    },
+    {
+      "implementation": "current",
+      "command": [
+        "build/release/llm",
+        "bench",
+        "--model",
+        "models/gpt2",
+        "--prompt",
+        "The capital of France is",
+        "--max-new-tokens",
+        "8",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1",
+        "--cache",
+        "false"
+      ],
+      "raw": {
+        "backend": "naive_cpu",
+        "checkpoint_precision": "F32",
+        "context_capacity": 1024,
+        "kv_cache": false,
+        "load_ms": 51.540375,
+        "peak_rss_bytes": 518045696,
+        "precision": "F32",
+        "prompt_ids": [
+          464,
+          3139,
+          286,
+          4881,
+          318
+        ],
+        "reduction_precision": "F64",
+        "repeats": 3,
+        "samples": [
+          {
+            "cache_logical_bytes": 0,
+            "cache_tokens": 0,
+            "decode_ms": 1290.181001,
+            "elapsed_ms": 1407.805167,
+            "first_token_ms": 117.609167,
+            "generated_ids": [
+              262,
+              3139,
+              286,
+              262,
+              4141,
+              2066,
+              11,
+              290
+            ],
+            "step_ms": [
+              117.609167,
+              133.791667,
+              150.471042,
+              168.082667,
+              183.828459,
+              201.46375,
+              218.1095,
+              234.433916
+            ],
+            "tokens_per_second": 5.6826045162540595
+          },
+          {
+            "cache_logical_bytes": 0,
+            "cache_tokens": 0,
+            "decode_ms": 1284.263709,
+            "elapsed_ms": 1400.95325,
+            "first_token_ms": 116.681,
+            "generated_ids": [
+              262,
+              3139,
+              286,
+              262,
+              4141,
+              2066,
+              11,
+              290
+            ],
+            "step_ms": [
+              116.681,
+              133.244167,
+              149.830833,
+              166.361625,
+              183.506917,
+              200.452167,
+              217.341875,
+              233.526125
+            ],
+            "tokens_per_second": 5.710397545385615
+          },
+          {
+            "cache_logical_bytes": 0,
+            "cache_tokens": 0,
+            "decode_ms": 1288.0469589999998,
+            "elapsed_ms": 1405.02375,
+            "first_token_ms": 116.96425,
+            "generated_ids": [
+              262,
+              3139,
+              286,
+              262,
+              4141,
+              2066,
+              11,
+              290
+            ],
+            "step_ms": [
+              116.96425,
+              134.05925,
+              150.049542,
+              166.755,
+              183.945625,
+              200.181417,
+              217.672625,
+              235.3835
+            ],
+            "tokens_per_second": 5.693853929515426
+          }
+        ],
+        "sampling": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0
+        },
+        "seed": 0,
+        "warmups": 1
+      },
+      "binary_sha256": "669d744d7f0b60643b8010732ba7f3413acdd56b14ad223eaa8d9e5bc746228f"
+    },
+    {
+      "implementation": "milestone1",
+      "command": [
+        ".cache/milestone1-recheck/build/llm",
+        "bench",
+        "--model",
+        "models/gpt2",
+        "--prompt",
+        "The capital of France is",
+        "--max-new-tokens",
+        "8",
+        "--repeat",
+        "3",
+        "--warmup",
+        "1"
+      ],
+      "raw": {
+        "backend": "naive_cpu",
+        "context_capacity": 1024,
+        "kv_cache": false,
+        "load_ms": 50.46375,
+        "peak_rss_bytes": 510607360,
+        "precision": "F32",
+        "prompt_ids": [
+          464,
+          3139,
+          286,
+          4881,
+          318
+        ],
+        "reduction_precision": "F64",
+        "repeats": 3,
+        "samples": [
+          {
+            "decode_ms": 1287.38675,
+            "elapsed_ms": 1404.524459,
+            "first_token_ms": 117.132334,
+            "generated_ids": [
+              262,
+              3139,
+              286,
+              262,
+              4141,
+              2066,
+              11,
+              290
+            ],
+            "step_ms": [
+              117.132334,
+              134.450417,
+              150.403,
+              168.644,
+              184.338625,
+              199.587542,
+              216.473958,
+              233.489208
+            ],
+            "tokens_per_second": 5.695878023865728
+          },
+          {
+            "decode_ms": 1285.224334,
+            "elapsed_ms": 1401.790917,
+            "first_token_ms": 116.547334,
+            "generated_ids": [
+              262,
+              3139,
+              286,
+              262,
+              4141,
+              2066,
+              11,
+              290
+            ],
+            "step_ms": [
+              116.547334,
+              133.538792,
+              149.91975,
+              167.879167,
+              184.281667,
+              199.880958,
+              215.954875,
+              233.769125
+            ],
+            "tokens_per_second": 5.706985188005752
+          },
+          {
+            "decode_ms": 1323.4947100000002,
+            "elapsed_ms": 1440.403583,
+            "first_token_ms": 116.896916,
+            "generated_ids": [
+              262,
+              3139,
+              286,
+              262,
+              4141,
+              2066,
+              11,
+              290
+            ],
+            "step_ms": [
+              116.896916,
+              133.472375,
+              150.645375,
+              196.421834,
+              188.032667,
+              201.664,
+              217.219542,
+              236.038917
+            ],
+            "tokens_per_second": 5.553998958637692
+          }
+        ],
+        "warmups": 1
+      },
+      "binary_sha256": "94f7e6d7bb65de39332be2cb932964455166c3b050fc887f696482e42133f686"
+    }
+  ]
+}

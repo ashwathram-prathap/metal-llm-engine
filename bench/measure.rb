@@ -18,11 +18,11 @@ def median(values)
 end
 
 output = ARGV.fetch(0)
-engine = File.expand_path('build/release/llm')
-model = File.expand_path('models/gpt2')
+engine = 'build/release/llm'
+model = 'models/gpt2'
 prompt = 'The capital of France is'
 command = [engine, 'bench', '--model', model, '--prompt', prompt,
-           '--max-new-tokens', '8', '--repeat', '3', '--warmup', '1']
+           '--max-new-tokens', '8', '--repeat', '3', '--warmup', '1', '--cache', 'false']
 raw = JSON.parse(capture(*command))
 samples = raw.fetch('samples')
 raise 'nondeterministic benchmark' unless samples.map { |s| s.fetch('generated_ids') }.uniq.length == 1

@@ -1,0 +1,13 @@
+{
+  "status": "Deferred hands-on exercise; no min-p implementation is claimed",
+  "operation_order": "temperature, top-k, min-p cutoff relative to highest remaining probability, top-p, renormalize",
+  "cases": [
+    {"probabilities_before_filters": [0.6, 0.25, 0.1, 0.05], "min_p": 0.2, "top_k": 0, "top_p": 1.0, "expected": [0.7058823529411765, 0.29411764705882354, 0.0, 0.0]},
+    {"probabilities_before_filters": [0.5, 0.25, 0.25], "min_p": 0.49, "top_k": 0, "top_p": 1.0, "expected": [0.5, 0.25, 0.25]},
+    {"probabilities_before_filters": [0.4, 0.4, 0.2], "min_p": 1.0, "top_k": 0, "top_p": 1.0, "expected": [0.5, 0.5, 0.0]},
+    {"probabilities_before_filters": [0.6, 0.25, 0.1, 0.05], "min_p": 0.0, "top_k": 0, "top_p": 1.0, "expected": [0.6, 0.25, 0.1, 0.05]},
+    {"probabilities_before_filters": [0.6, 0.25, 0.1, 0.05], "min_p": 0.2, "top_k": 2, "top_p": 0.7, "expected": [1.0, 0.0, 0.0, 0.0]}
+  ],
+  "required_validation": ["min_p finite and in [0,1]", "temperature zero remains greedy", "same seed reproduces token IDs", "top probability always retained", "ties at cutoff retained", "all existing tests pass"],
+  "numeric_tolerance": 0.000001
+}

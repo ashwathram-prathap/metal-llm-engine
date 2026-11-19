@@ -1,0 +1,143 @@
+-- The C compiler identification is AppleClang 21.0.0.21000401
+-- The CXX compiler identification is AppleClang 21.0.0.21000401
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Using the multi-header code from .cache/json/include/
+-- Found BZip2: /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libbz2.tbd (found version "1.0.8")
+-- Looking for BZ2_bzCompressInit
+-- Looking for BZ2_bzCompressInit - found
+-- Found ZLIB: /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libz.tbd (found version "1.2.12")
+-- Found Readline: /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include
+-- Found Editline: /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/editline
+-- Looking for assert.h
+-- Looking for assert.h - found
+-- Looking for dirent.h
+-- Looking for dirent.h - found
+-- Looking for sys/stat.h
+-- Looking for sys/stat.h - found
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for windows.h
+-- Looking for windows.h - not found
+-- Looking for bcopy
+-- Looking for bcopy - found
+-- Looking for memfd_create
+-- Looking for memfd_create - not found
+-- Looking for memmove
+-- Looking for memmove - found
+-- Looking for secure_getenv
+-- Looking for secure_getenv - not found
+-- Looking for strerror
+-- Looking for strerror - found
+-- Performing Test HAVE_REALPATH
+-- Performing Test HAVE_REALPATH - Success
+-- Performing Test HAVE_ATTRIBUTE_UNINITIALIZED
+-- Performing Test HAVE_ATTRIBUTE_UNINITIALIZED - Success
+-- Performing Test HAVE_VISIBILITY
+-- Performing Test HAVE_VISIBILITY - Success
+-- Performing Test HAVE_BUILTIN_ASSUME
+-- Performing Test HAVE_BUILTIN_ASSUME - Failed
+-- Performing Test HAVE_BUILTIN_MUL_OVERFLOW
+-- Performing Test HAVE_BUILTIN_MUL_OVERFLOW - Success
+-- Performing Test HAVE_BUILTIN_UNREACHABLE
+-- Performing Test HAVE_BUILTIN_UNREACHABLE - Success
+-- Performing Test INTEL_CET_ENABLED
+-- Performing Test INTEL_CET_ENABLED - Failed
+-- 
+-- 
+-- PCRE2-10.46 configuration summary:
+-- 
+--   Install prefix .................... : /usr/local
+--   C compiler ........................ : /usr/bin/cc
+--   C compiler flags .................. : -O3 -DNDEBUG
+-- 
+--   Build type ........................ : Release
+--   Build 8 bit PCRE2 library ......... : ON
+--   Build 16 bit PCRE2 library ........ : OFF
+--   Build 32 bit PCRE2 library ........ : OFF
+--   Include debugging code ............ : IfDebugBuild
+--   Enable JIT compiling support ...... : OFF
+--   Use SELinux allocator in JIT ...... : IGNORE
+--   Enable Unicode support ............ : ON
+--   Newline char/sequence ............. : LF
+--   \R matches only ANYCRLF ........... : OFF
+--   \C is disabled .................... : OFF
+--   EBCDIC coding ..................... : OFF
+--   EBCDIC coding with NL=0x25 ........ : OFF
+--   Rebuild char tables ............... : OFF
+--   Internal link size ................ : 2
+--   Maximum variable lookbehind ....... : 255
+--   Parentheses nest limit ............ : 250
+--   Heap limit ........................ : 20000000
+--   Match limit ....................... : 10000000
+--   Match depth limit ................. : MATCH_LIMIT
+--   Build shared libs ................. : OFF
+--   Build static libs ................. : ON
+--      with PIC enabled ............... : OFF
+--   Build pcre2grep ................... : OFF
+--   Enable JIT in pcre2grep ........... : ON
+--   Enable callouts in pcre2grep ...... : ON
+--   Enable callout fork in pcre2grep .. : ON
+--   Buffer size for pcre2grep ......... : 20480
+--   Build tests (implies pcre2test .... : OFF
+--                and pcre2grep)
+--   Link pcre2grep with libz .......... : ON
+--   Link pcre2grep with libbz2 ........ : ON
+--   Link pcre2test with libeditline ... : OFF
+--   Link pcre2test with libreadline ... : ON
+--   Support Valgrind .................. : OFF
+--   Use %zu and %td ................... : AUTO
+-- 
+-- Configuring done (6.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: .cache/milestone1-recheck/build
+[  5%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_auto_possess.c.o
+[  5%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/pcre2_chartables.c.o
+[  8%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_chkdint.c.o
+[ 10%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_compile.c.o
+[ 13%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_compile_class.c.o
+[ 16%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_config.c.o
+[ 18%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_context.c.o
+[ 21%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_convert.c.o
+[ 24%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_dfa_match.c.o
+[ 27%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_error.c.o
+[ 29%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_extuni.c.o
+[ 32%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_find_bracket.c.o
+[ 35%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_jit_compile.c.o
+[ 37%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_maketables.c.o
+[ 40%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_match.c.o
+[ 43%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_match_data.c.o
+[ 45%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_newline.c.o
+[ 48%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_ord2utf.c.o
+[ 51%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_pattern_info.c.o
+[ 54%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_script_run.c.o
+[ 56%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_serialize.c.o
+[ 59%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_string_utils.c.o
+[ 62%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_study.c.o
+[ 64%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_substitute.c.o
+[ 67%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_substring.c.o
+[ 70%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_tables.c.o
+[ 72%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_ucd.c.o
+[ 75%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_valid_utf.c.o
+[ 78%] Building C object _deps/pcre2-build/CMakeFiles/pcre2-8-static.dir/src/pcre2_xclass.c.o
+[ 81%] Linking C static library libpcre2-8.a
+[ 81%] Built target pcre2-8-static
+[ 91%] Building CXX object CMakeFiles/engine.dir/src/math.cpp.o
+[ 91%] Building CXX object CMakeFiles/engine.dir/src/gpt2.cpp.o
+[ 91%] Building CXX object CMakeFiles/engine.dir/src/tokenizer.cpp.o
+[ 91%] Building CXX object CMakeFiles/engine.dir/src/safetensors.cpp.o
+[ 94%] Linking CXX static library libengine.a
+[ 94%] Built target engine
+[ 97%] Building CXX object CMakeFiles/llm.dir/src/main.cpp.o
+[100%] Linking CXX executable llm
+[100%] Built target llm
