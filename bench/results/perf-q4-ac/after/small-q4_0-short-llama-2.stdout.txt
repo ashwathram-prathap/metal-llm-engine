@@ -1,0 +1,2 @@
+Caching attention keys and values significantly speeds up language model generation by reducing the computational overhead of re-computing these values each time the model needs to generate a new sequence. This is because the model can reuse the same attention keys and values from previous generations, thus reducing the need to recompute them each time. This
+
