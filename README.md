@@ -8,11 +8,11 @@ direction. My code review is in progress; hands-on changes and quizzes remain
 pending.
 
 The Q4 decode optimization changes how the GPU reads and unpacks weights. On my
-M5 Air, the measured 7B 47/64 decode rate changed from **7.251 to 23.550
-tokens/s (3.248×)**; the llama.cpp rerun measured **27.557 tokens/s**.
-**These new runs used Battery Power with Low Power Mode off. The requested AC
-validation was not met.** I keep the earlier AC results separate and make no
-claim about a battery-versus-AC effect.
+M5 Air on AC power, the 7B 47/64 decode rate went from **7.126 to 22.333
+tokens/s (3.13×)**; llama.cpp measured **27.181 tokens/s** in the same rerun.
+The "before" number is from the earlier milestone 4 session, also on AC, so the
+two halves were not measured back to back. A matched before/after pair on
+battery is reported below.
 
 ## Build, test and run
 
@@ -137,6 +137,22 @@ mismatch in [BUILDLOG](BUILDLOG.md); I do not claim every prompt matches HF F32.
 
 ## Q4 decode measurements
 
+#### AC power (20 November rerun)
+
+| Model | Prompt/output | Before decode tok/s | After decode tok/s | Speedup | llama.cpp decode tok/s | After total tok/s |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen 0.5B | 47/64 | 89.261 | 222.207 | 2.489x | 269.923 | 175.962 |
+| Qwen 0.5B | 512/128 | 84.965 | 183.503 | 2.160x | 219.143 | 76.657 |
+| Qwen 7B | 47/64 | 7.126 | 22.333 | 3.134x | 27.181 | 15.406 |
+| Qwen 7B | 512/128 | 6.986 | 21.330 | 3.053x | 23.055 | 6.090 |
+
+Medians of three repetitions. "Before" is from
+[milestone 4](bench/results/milestone4/benchmark-table.md); "after" and llama.cpp
+are from the [raw AC rerun](bench/results/perf-q4-ac/after).
+The optimized 7B 47/64 run peaked at 4.10 GiB physical footprint.
+
+#### Battery power (matched before/after, 19 November)
+
 | Model | Prompt/output | Before decode tok/s | After decode tok/s | Speedup | llama.cpp rerun decode tok/s | After total tok/s |
 |---|---:|---:|---:|---:|---:|---:|
 | Qwen 0.5B | 47/64 | 89.316 | 222.186 | 2.488x | 273.996 | 176.077 |
@@ -182,8 +198,8 @@ sharing inputs across two rows and shortening accumulation chains. These are
 payload rates, not DRAM-counter measurements. Profiling isolates dispatches and
 changes scheduling; I measure throughput separately with profiling disabled.
 
-At 47/64, the 7B decode gap is now 1.17× in llama.cpp's favor; at 512/128 it is
-1.16×. I still see a larger total-throughput gap on the long prompt, where prefill
+On AC, the 7B decode gap at 47/64 is now 1.22× in llama.cpp's favor; at 512/128
+it is 1.08×. I still see a larger total-throughput gap on the long prompt, where prefill
 matters.
 My engine still uses generic tiled FP32 prefill and separate attention operations;
 llama.cpp has more tuned shapes, fused operations and auto flash attention. The
@@ -195,8 +211,7 @@ have not implemented matrix-unit prefill or fused attention in this change.
 
 I keep [milestone 4's AC results](bench/results/milestone4/benchmark-table.md)
 separate: its 7B 47/64 decode rates were 6.592 FP16, 7.126 Q4 and 27.449 llama.cpp
-tokens/s. These are historical measurements of the earlier kernel, not this
-session's matched battery comparison.
+tokens/s. These are measurements of the earlier kernel.
 
 | Model | FP16 perplexity | Q4_0 perplexity |
 |---|---:|---:|
@@ -227,7 +242,7 @@ bash bench/milestone4.sh
 export PERF_Q4_RESULTS=bench/runs/perf-q4-rerun
 bash bench/perf_q4.sh before
 bash bench/perf_q4.sh after
-# This session explicitly selected --battery for both phases.
+# The 19 November matched pair used --battery for both phases.
 
 # Full acceptance plus both 7B reference suites and byte audits; no setup installs.
 bash bench/verify_perf_q4.sh
@@ -263,7 +278,7 @@ for ideas. The implementation was written independently.
   loading, memory-pressure recovery and out-of-core inference are absent.
 - Long-context 7B use beyond the measured workloads, a literal 8B checkpoint,
   hosted CI and Xcode GUI capture inspection remain unverified.
-- This session did not meet the requested AC power condition. My code review,
+- The AC before/after figures come from two different sessions. My code review,
   exercises and quizzes remain pending; no core implementation is credited to me.
 
 ## How this was built
