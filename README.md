@@ -277,7 +277,8 @@ for ideas. The implementation was written independently.
 - Runtime model files must remain unchanged while mapped. Direct sharded runtime
   loading, memory-pressure recovery and out-of-core inference are absent.
 - Long-context 7B use beyond the measured workloads, a literal 8B checkpoint,
-  hosted CI and Xcode GUI capture inspection remain unverified.
+  and Xcode GUI capture inspection remain unverified. Hosted CI runs the CPU
+  component tests only, not the Metal kernels or the model reference tests.
 - The AC before/after figures come from two different sessions. My code review,
   exercises and quizzes remain pending; no core implementation is credited to me.
 
