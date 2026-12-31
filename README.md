@@ -62,7 +62,7 @@ CPU is the default backend. `--backend metal` applies to Qwen chat, generation,
 logits and benchmarks; GPU errors do not silently fall back to CPU. For an
 explicitly narrower CPU build/test I use `-DENGINE_METAL=OFF` and
 `bash tools/test_all.sh --cpu-only`. The macOS GitHub Actions configuration builds
-and tests CPU Release and sanitizer modes; I have not verified a hosted CI run.
+and tests CPU Release and sanitizer modes; it first passed on December 31, 2026.
 
 ## Architecture and features
 
