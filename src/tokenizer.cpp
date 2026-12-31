@@ -36,6 +36,8 @@ std::string normalize_nfc(std::string_view text) {
     std::string result(static_cast<std::size_t>(bytes), '\0');
     CFStringGetBytes(normalized.get(), range, kCFStringEncodingUTF8, 0, false,
         reinterpret_cast<UInt8*>(result.data()), bytes, nullptr);
+    // CoreFoundation drops one leading byte order mark; NFC never changes U+FEFF, so put it back.
+    if (text.starts_with("\xef\xbb\xbf")) result.insert(0, "\xef\xbb\xbf");
     return result;
 }
 }

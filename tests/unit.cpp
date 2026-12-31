@@ -2,6 +2,7 @@
 #include "engine/math.hpp"
 #include "engine/safetensors.hpp"
 #include "engine/tokenizer.hpp"
+#include <chrono>
 #include <cmath>
 #include <cstdlib>
 #include <filesystem>
@@ -11,6 +12,7 @@
 #include <nlohmann/json.hpp>
 #include <random>
 #include <stdexcept>
+#include <utility>
 
 namespace {
 using nlohmann::json;
@@ -58,7 +60,54 @@ void loader(const std::filesystem::path& dir) {
     }) { write_tensor_file(p, bad.dump(), {2, -3}); rejects([&] { engine::SafeTensors file(p); }); }
     auto overlap = valid; overlap["y"] = valid["x"];
     write_tensor_file(p, overlap.dump(), {2, -3}); rejects([&] { engine::SafeTensors file(p); });
+    int allocations = 0;
+    const engine::TensorAllocator allocate = [&](const std::string&, std::size_t count) {
+        ++allocations; auto values = std::make_shared<std::vector<float>>(count); return engine::TensorAllocation{values, *values}; };
+    const engine::PackedAllocator packed = [&](const std::string&, engine::WeightStorage, std::size_t bytes) {
+        ++allocations; auto values = std::make_shared<std::vector<std::byte>>(bytes); return engine::PackedAllocation{values, *values}; };
+    for (const auto* dtype : {"F32", "F16"}) {
+        const json tensor = {{"dtype", dtype}, {"shape", {dtype == std::string("F32") ? 2 : 4}}, {"data_offsets", {0, 8}}};
+        write_tensor_file(p, json{{"x", tensor}}.dump(), {2, -3}); { engine::SafeTensors file(p, allocate, packed); }
+        check(std::exchange(allocations, 0) == 1, "one allocation for one tensor");
+        write_tensor_file(p, json{{"x", tensor}, {"y", tensor}}.dump(), {2, -3}); rejects([&] { engine::SafeTensors file(p, allocate, packed); });
+        check(allocations == 0, "overlapping tensors rejected before allocation");
+    }
     write_tensor_file(p, "{\"x\":{},\"x\":{}}", {}); rejects([&] { engine::SafeTensors file(p); });
+    // JSON allows no raw NUL, and only spaces may pad the header.
+    const std::string nul(1, '\0');
+    for (const auto& tail : {nul, nul + "junk", nul + "{\"x\":1}", " " + nul + " ", nul + nul + nul}) {
+        write_tensor_file(p, valid.dump() + tail, {2, -3}); rejects([&] { engine::SafeTensors file(p); });
+    }
+    write_tensor_file(p, R"({"__metadata__":{"note":"\u0000"},)" + valid.dump().substr(1) + "   ", {2, -3});
+    { engine::SafeTensors file(p); near(file.at("x").values[1], -3); } // An escaped NUL is legal.
+    // Names repeat at any depth and after unescaping, but may recur in separate objects.
+    for (const auto* repeated : {R"({"x":{"a":1,"a":2}})", R"({"x":{"y":[{"a":1},{"b":{},"b":1}]}})", R"({"\u0078":{},"x":{}})", R"({"":1,"":1})"}) {
+        write_tensor_file(p, repeated, {});
+        try { engine::SafeTensors file(p); check(false, "duplicate name accepted"); }
+        catch (const std::exception& e) { check(std::string(e.what()).find("duplicate") != std::string::npos, "duplicate name reported"); }
+    }
+    write_tensor_file(p, R"({"x":{"dtype":"F32","shape":[2],"data_offsets":[0,8],"more":[{"x":1},{"x":{"x":2}}]}})", {2, -3});
+    { engine::SafeTensors file(p); near(file.at("x").values[1], -3); }
+    // Load time must grow with the header, not its square, so compare it with one plain parse.
+    json many = json::object();
+    for (int i = 0; i < 50'000; ++i) many["t" + std::to_string(i)] = {{"dtype", "F32"}, {"shape", {0}}, {"data_offsets", {0, 0}}};
+    const auto header = many.dump();
+    write_tensor_file(p, header, {});
+    const auto seconds = [](auto f) {
+        const auto start = std::chrono::steady_clock::now(); f();
+        return std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+    };
+    const auto parse = seconds([&] { check(json::parse(header).size() == 50'000, "many names"); });
+    const auto load = seconds([&] { engine::SafeTensors file(p); check(file.tensors().size() == 50'000, "many tensors"); });
+    check(load < 30 * parse, "header load time grows too fast");
+    // Nesting is limited by the header size, not by the stack.
+    for (const auto& [open, close] : {std::pair<std::string, std::string>{"[", "]"}, {"{\"a\":", "}"}}) {
+        std::string nested = "{\"__metadata__\":{\"a\":";
+        for (int i = 0; i < 200'000; ++i) nested += open;
+        nested += "\"\"";
+        for (int i = 0; i < 200'000; ++i) nested += close;
+        write_tensor_file(p, nested + "}}", {}); rejects([&] { engine::SafeTensors file(p); });
+    }
     write_tensor_file(p, valid.dump(), {2, -3, 4}); rejects([&] { engine::SafeTensors file(p); });
     std::ofstream(p, std::ios::binary) << "short"; rejects([&] { engine::SafeTensors file(p); });
     { std::ofstream out(p, std::ios::binary); std::uint64_t huge = 100'000'001; out.write(reinterpret_cast<char*>(&huge), 8); }

@@ -44,6 +44,26 @@ std::size_t nonnegative(const nlohmann::json& v) {
     if (n > std::numeric_limits<std::size_t>::max()) throw std::runtime_error("safetensors: integer overflow");
     return static_cast<std::size_t>(n);
 }
+struct UniqueKeys : nlohmann::json_sax<nlohmann::json> {
+    std::vector<std::unordered_set<std::string>> keys;
+    bool null() override { return true; }
+    bool boolean(bool) override { return true; }
+    bool number_integer(number_integer_t) override { return true; }
+    bool number_unsigned(number_unsigned_t) override { return true; }
+    bool number_float(number_float_t, const string_t&) override { return true; }
+    bool string(string_t&) override { return true; }
+    bool binary(binary_t&) override { return true; }
+    bool start_object(std::size_t) override { keys.emplace_back(); return true; }
+    bool key(string_t& name) override {
+        if (!keys.back().insert(name).second) throw std::runtime_error("safetensors: duplicate JSON key");
+        return true;
+    }
+    bool end_object() override { keys.pop_back(); return true; }
+    bool start_array(std::size_t) override { return true; }
+    bool end_array() override { return true; }
+    // Stop here; the full parse that follows reports the syntax error.
+    bool parse_error(std::size_t, const std::string&, const nlohmann::detail::exception&) override { return false; }
+};
 }
 struct SafeTensors::Impl {
     std::unique_ptr<Mapping> mapping;
@@ -60,27 +80,30 @@ struct SafeTensors::Impl {
             throw std::runtime_error("safetensors: invalid header length");
         const auto begin = reinterpret_cast<const char*>(mapping->data + 8);
         if (*begin != '{') throw std::runtime_error("safetensors: header must begin with an object");
-        std::vector<std::unordered_set<std::string>> keys;
-        const auto header = nlohmann::json::parse(begin, begin + header_length,
-            [&keys](int, nlohmann::json::parse_event_t event, nlohmann::json& value) {
-                using E = nlohmann::json::parse_event_t;
-                if (event == E::object_start) keys.emplace_back();
-                if (event == E::key && !keys.back().insert(value.get<std::string>()).second)
-                    throw std::runtime_error("safetensors: duplicate JSON key");
-                if (event == E::object_end) keys.pop_back();
-                return true;
-            });
+        // The parser takes a NUL for the end of input and would ignore whatever follows it.
+        if (std::memchr(begin, 0, header_length)) throw std::runtime_error("safetensors: NUL byte in header");
+        // A separate pass finds repeated names: a parse callback would rescan the
+        // parent object after every child, which is quadratic in the tensor count.
+        UniqueKeys unique;
+        (void)nlohmann::json::sax_parse(begin, begin + header_length, &unique);
+        const auto header = nlohmann::json::parse(begin, begin + header_length);
         const auto offset = 8 + static_cast<std::size_t>(header_length);
         const auto available = mapping->size - offset;
         // Packed GPU payloads are read directly into shared storage. Touching a
         // second mmap copy of all large-model weights would inflate the load peak.
         std::ifstream packed_input;
         if (packed) { packed_input.open(path, std::ios::binary); if (!packed_input) throw std::runtime_error("cannot read packed weights"); }
-        const auto metadata = header.value("__metadata__", nlohmann::json::object());
+        // Copying a json value recurses once per nesting level, so refer to the metadata in place.
+        const auto no_metadata = nlohmann::json::object();
+        const auto& metadata = header.contains("__metadata__") ? header.at("__metadata__") : no_metadata;
         const bool q4 = metadata.value("llm_engine_quantization", std::string{}) == "q4_0_v1";
         const auto q4_columns = q4 ? nlohmann::json::parse(metadata.at("llm_engine_q4_columns").get<std::string>()) : nlohmann::json::object();
         bool borrows_mapping = false;
+        struct Entry { std::string name, dtype; std::vector<std::size_t> shape; std::size_t first, last, count, columns; };
+        std::vector<Entry> entries;
         std::vector<std::pair<std::size_t, std::size_t>> ranges;
+        // Check every tensor before allocating any: overlapping claims could
+        // otherwise make a small file demand many times its own size.
         for (const auto& [name, item] : header.items()) {
             if (name == "__metadata__") {
                 if (!item.is_object()) throw std::runtime_error("safetensors: invalid metadata");
@@ -107,17 +130,28 @@ struct SafeTensors::Impl {
             if (last < first || last > available || count > std::numeric_limits<std::size_t>::max() / sizeof(float)
                 || last - first != count * element_bytes)
                 throw std::runtime_error("safetensors: invalid tensor range");
+            std::size_t columns = 0;
+            if (dtype == "U8") {
+                columns = nonnegative(q4_columns.at(name));
+                if (shape.size() != 3 || !shape[0] || shape[2] != q4_block_bytes || shape[1] != q4_row_bytes(columns) / q4_block_bytes
+                    || shape[0] > std::numeric_limits<std::size_t>::max() / columns)
+                    throw std::runtime_error("invalid packed Q4 shape");
+                shape = {shape[0], columns}; count = shape[0] * columns;
+            }
+            ranges.emplace_back(first, last);
+            entries.push_back({name, dtype, std::move(shape), first, last, count, columns});
+        }
+        std::sort(ranges.begin(), ranges.end());
+        std::size_t cursor = 0;
+        for (const auto& [first, last] : ranges) {
+            if (first != cursor) throw std::runtime_error("safetensors: overlapping tensors or data holes");
+            cursor = last;
+        }
+        if (cursor != available) throw std::runtime_error("safetensors: unclaimed trailing data");
+        for (auto& [name, dtype, shape, first, last, count, columns] : entries) {
             const auto* data = mapping->data + offset + first;
             if (dtype == "F16" || dtype == "U8") {
                 const auto storage = dtype == "F16" ? WeightStorage::f16 : WeightStorage::q4_0;
-                std::size_t columns = 0;
-                if (storage == WeightStorage::q4_0) {
-                    columns = nonnegative(q4_columns.at(name));
-                    if (shape.size() != 3 || !shape[0] || shape[2] != q4_block_bytes || shape[1] != q4_row_bytes(columns) / q4_block_bytes
-                        || shape[0] > std::numeric_limits<std::size_t>::max() / columns)
-                        throw std::runtime_error("invalid packed Q4 shape");
-                    shape = {shape[0], columns}; count = shape[0] * columns;
-                }
                 if (packed) {
                     auto allocation = packed(name, storage, last - first);
                     if (!allocation.owner || allocation.bytes.size() != last - first || (last != first && !allocation.bytes.data()))
@@ -154,15 +188,7 @@ struct SafeTensors::Impl {
                 borrows_mapping = true;
                 tensors.emplace(name, TensorView{std::move(shape), {data, count}});
             }
-            ranges.emplace_back(first, last);
         }
-        std::sort(ranges.begin(), ranges.end());
-        std::size_t cursor = 0;
-        for (const auto& [first, last] : ranges) {
-            if (first != cursor) throw std::runtime_error("safetensors: overlapping tensors or data holes");
-            cursor = last;
-        }
-        if (cursor != available) throw std::runtime_error("safetensors: unclaimed trailing data");
         // An all-BF16 checkpoint no longer needs the original mapping after expansion.
         if (!borrows_mapping) mapping.reset();
     }
