@@ -303,3 +303,8 @@ history was rewritten to remove them, so commit IDs differ from my private origi
 - [metal-cpp](https://developer.apple.com/metal/cpp/), [Metal Shading Language](https://developer.apple.com/metal/Metal-Shading-Language-Specification.pdf).
 - [Studied llama.cpp Q4 Metal kernel at the pinned revision](https://github.com/ggml-org/llama.cpp/blob/b1b770d90d94cad9e9ea5b993bdbc383a522fb28/ggml/src/ggml-metal/kernels/mul_mv.metal),
   [WikiText](https://arxiv.org/abs/1609.07843).
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The WikiText-2 sample in `bench/data/` keeps its own
+[CC BY-SA 3.0 terms](bench/data/README.md).
