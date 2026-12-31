@@ -289,9 +289,9 @@ I planned the milestones, chose the models and benchmarks, directed the build wi
 My review is in progress. No component rewrite or hands-on exercise is listed as
 completed.
 
-I track decisions in [DESIGN](DESIGN.md), study questions and answers in
-private LEARNING notes, verification status in private PROGRESS notes, and factual
-results with recording suggestions in [BUILDLOG](BUILDLOG.md).
+I track decisions in [DESIGN](DESIGN.md) and factual results in
+[BUILDLOG](BUILDLOG.md). This public copy leaves out my personal study notes; its
+history was rewritten to remove them, so commit IDs differ from my private original.
 
 ## References
 
