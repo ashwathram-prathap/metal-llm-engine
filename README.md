@@ -4,7 +4,7 @@ My C++20 LLM inference project: GPT-2 on CPU and Qwen2.5 on Apple Silicon, using
 
 I use this project to learn how loading, tokenization, attention, GPU kernels and
 quantization fit together. Codex wrote the implementation and tests under my
-direction. My code review is in progress; hands-on changes and quizzes remain
+direction. Claude wrote five later fixes. My code review is in progress; hands-on changes and quizzes remain
 pending.
 
 The Q4 decode optimization changes how the GPU reads and unpacks weights. On my
@@ -284,7 +284,7 @@ for ideas. The implementation was written independently.
 
 ## How this was built
 
-I planned the milestones, chose the models and benchmarks, directed the build with Codex (an AI coding agent), and ran the GPU validation and benchmark runs on my Mac. Codex wrote the implementation and tests. I am now learning each component in depth, and as I rewrite components myself, this section will list them.
+I planned the milestones, chose the models and benchmarks, directed the build with Codex (an AI coding agent), and ran the GPU validation and benchmark runs on my Mac. Codex wrote the implementation and tests. Claude wrote five fixes to model loading and tokenization on December 31, 2026, with their tests. I am now learning each component in depth, and as I rewrite components myself, this section will list them.
 
 My review is in progress. No component rewrite or hands-on exercise is listed as
 completed.
