@@ -4,7 +4,9 @@ permissions:
   contents: read
 jobs:
   components:
-    runs-on: macos-14
+    # Standard Apple Silicon runner. CPU tests only (ENGINE_METAL=OFF): the Metal
+    # kernels and the model-weight reference tests are not run here; run those on a Mac.
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Release build and CPU component tests
