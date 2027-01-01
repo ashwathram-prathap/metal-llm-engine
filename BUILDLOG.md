@@ -63,18 +63,6 @@ Rerun the original/optimized sources with `bash bench/perf_q4.sh before|after`
 `ruby bench/summarize_perf_q4.rb` and `ruby bench/audit_perf_q4.rb`.
 Generate the PNG with `bench/chart_perf_q4.swift`, which reads recorded JSON.
 
-Suggested 25-second recording: show the before/after chart for five seconds,
-run the README's 7B greedy chat command, then show the measured decode row and
-passing audit. Keep the Battery Power label visible. This is a recording plan,
-not a claim that a video has been recorded or published.
-
-Suggested factual post: “I directed a Q4 decode optimization with Codex on my
-M5 Air. On the fixed 7B 47/64 workload, decode went from 7.251 to
-23.550 tok/s; llama.cpp measured 27.557. The packed weights match byte
-for byte. Tests pass at the original tolerances. These runs were on battery,
-and AC verification is still pending. Codex wrote the implementation and tests;
-I am studying the components.” Nothing has been published or pushed.
-
 ## November 19, 2026 — verified Q4 and the 7B run
 
 The original C++ converter and Metal kernels now run Qwen2.5-7B-Instruct
@@ -125,23 +113,12 @@ See [the audit summary](bench/results/milestone4/summary.json),
 [metadata](bench/results/milestone4/metadata.json) and
 [soak summary](bench/results/milestone4/soak-summary.json).
 
-Suggested 20–30 second recording: show the pinned 7B model and Q4 manifest;
-run the README single-turn Metal chat command; then show the measured FP16/Q4
-and llama.cpp rows and the sustained-run chart. Use the saved measurements
-as labels, not a new unlabeled live speed claim. No recording is claimed made.
-
-Suggested factual post: “Codex built a C++20/Metal Qwen2.5 engine under my
-direction. The 7,615,616,512-parameter Q4 model measured 6.272
-tokens/s and 4.093 GiB peak footprint at 47/64 on my M5 Air.
-llama.cpp was faster at 25.851 tokens/s. Tests pass; my code
-review is in progress.”
-
 ## November 19, 2026 — direct Metal Qwen verified on the M5
 
 The complete milestone-3 machine acceptance command now passes. The previous
 execution environment could compile shaders but could not expose the GPU; this
 session ran the existing corrected backend on the real M5. The first external
-RoPE failure and its fix remain documented in DESIGN and LEARNING. No tolerance
+RoPE failure and its fix remain documented in DESIGN. No tolerance
 was loosened and no case was removed.
 
 The first overnight driver passed numerical checks and measurements but failed
@@ -190,19 +167,7 @@ bundle is retained in the ignored cache with a committed integrity inventory.
 No Xcode GUI review is claimed. Earlier blocked evidence is preserved under
 `bench/results/milestone3-blocked-20261118/`.
 
-Suggested 25-second recording: run the GPU single-turn “Say hello” demo, show the
-full PASS line, then display the CPU/Metal chart and its prompt/output lengths.
-This is a recording suggestion; nothing was recorded or published.
-
-Suggested factual post: “My C++ Qwen backend now passes the full CPU/Metal/Hugging
-Face checks on my M5 Air. The measured CPU and GPU workloads use identical prompt
-and output IDs, with power conditions and raw timings recorded. Codex wrote the
-implementation and tests; my review is in progress.” Use the table's measured
-rates if adding numbers to the post.
-
-Ashwathram's review, exercises and quizzes remain pending. Part A authorizes a
-local milestone-3 commit only; no merge or push. Milestone 4 follows only after
-this evidence is committed.
+Ashwathram's review, exercises and quizzes remain pending.
 
 ## November 18, 2026 — Metal implementation compiled; GPU acceptance blocked
 
@@ -269,17 +234,6 @@ The pinned models are unchanged: GPT-2 revision
 `7ae557604adf67be50417f59c2c2f167def9a775`.
 
 ![Recorded CPU results and blocked GPU measurements](bench/results/milestone3-blocked-20261118/cpu-metal.png)
-
-Suggested 25-second recording: show the clean-build result and CPU acceptance
-summary, then the device-probe failure and the measured chart. Label Metal
-“compiled, GPU validation pending.” This is a suggestion for an honest progress
-update, not a recorded GPU demo. Nothing was recorded or published.
-
-Suggested factual post: “I have a direct Metal Qwen backend compiled, but GPU
-access is blocked in this execution environment, so I cannot claim it works yet.
-CPU reference tests and sanitizers pass. The original GPT-2 workload now measures
-11.25 tokens/sec under recorded power conditions, close to the earlier 11.23.
-Codex wrote the implementation and tests; my review is in progress.”
 
 Hands-on work, quiz answers and human review remain pending. No milestone-4 work,
 Git metadata write, commit or push was performed by Codex.
@@ -367,19 +321,6 @@ not controlled or measured. Raw data:
 
 ![CPU cache comparison from measured JSON](bench/results/milestone2/cpu-cache.png)
 
-Suggested 25-second recording: show the chat command with `--system 'Be concise.'`,
-`--prompt 'Say hello.'` and `--max-new-tokens 8`; capture the streamed response.
-Then show the PASS summary and the cache comparison chart. The demo prompt differs
-from the measurement prompt, so label the chart's workload separately. This is a
-recording suggestion, not a claim that a demo was recorded or published.
-
-Suggested factual post: “My C++ engine now runs Qwen2.5 CPU chat and passes over
-51 million logit comparisons against Hugging Face. On my M5 Air, GPT-2 KV caching
-raises overall throughput from 0.0825 to 7.02 tokens/sec for a 512-token prompt and
-128 output tokens. Qwen's recorded 47/64-token workload runs at 1.44 tokens/sec.
-Codex wrote the code and tests; I directed the scope, and my review is in progress.
-Raw results and limitations are documented.” Nothing has been published.
-
 Codex wrote the implementation and tests. Ashwathram directed the scope and chose
 build-first; his review is in progress. Hands-on changes and quizzes remain
 pending. Nothing was committed, pushed, merged, published or sent externally by
@@ -431,15 +372,3 @@ checkpoint, runs reference tests, generates the PNG, and measures the CPU engine
 sequentially. Evidence: [reference report](bench/results/milestone1/reference.json),
 [raw CPU samples](bench/results/milestone1/cpu.json), and
 [metadata with source hashes](bench/results/milestone1/metadata.json).
-
-Suggested 25-second screen recording: show the generation command from README,
-run the tokenizer on a Unicode prompt, then show the reference PASS line and the
-benchmark summary. End on the numerical chart. Display the F32-storage/F64-reduction
-policy; do not suggest the short run proves sustained performance. This is a
-recording suggestion, not a claim that a demo GIF has been recorded.
-
-Suggested factual post: “My GPT-2 CPU engine now passes full-logit checks against
-a high-precision Hugging Face reference. On my M5 Air, the fixed short workload
-runs at 11.23 tokens/sec. Codex wrote the implementation and tests; I directed the
-scope, and my code review and hands-on extension are next. Raw data and the F32
-reference caveat are documented.” Nothing has been published or pushed.
